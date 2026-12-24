@@ -1,0 +1,192 @@
+{
+  "format": "descriptive-r4-coverage-v1",
+  "mode": "metadata_only",
+  "checkedUtc": [
+    "2026-12-24T14:17:44Z",
+    "2026-12-24T14:18:33Z"
+  ],
+  "r4Sha256": "c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2",
+  "setHash": "Distinct strings sorted by ASCII, joined with LF, no trailing LF, SHA-256",
+  "sharedSnapshots": {
+    "verified": 51,
+    "revisionSetSha256": "2954fe8f8f03a010b493cb8f2cb9865e9e07bbbaa21b1e0272e45d805ab732e8",
+    "sameRevisionSetInArchive": true
+  },
+  "mapCounts": {
+    "r4": 18487,
+    "shared": 18677,
+    "both": 18380,
+    "sharedOnly": 297,
+    "r4Only": 107
+  },
+  "r4MinusSharedByNamespace": {
+    "mapIds": {
+      "count": 107,
+      "sha256": "a680b62ed63285babfce51ccc40a86a14c171670cf739e2491c8998252343838"
+    },
+    "openDotaSeriesIds": {
+      "count": 44,
+      "sha256": "09515a1a1ed7e5abb9f920853982f2d89029aef0115184f12d88eabe2db02f68"
+    },
+    "pandaScoreMeetingIds": {
+      "count": 22,
+      "sha256": "c6ba305f31593a0a4d3f50bbe255bd6b63204b2913817358d5a3aca72b20f151"
+    }
+  },
+  "registry": {
+    "verifiedDirectoryEntries": 2619,
+    "directoryMapHits": 0,
+    "matchesHits": 0
+  },
+  "archive": {
+    "allowed": 18677,
+    "acceptedPro": 2838,
+    "hits": {
+      "descriptive_feed_allowed_maps": 0,
+      "descriptive_feed_items": 0,
+      "matches": 0,
+      "provider_ingest_receipts": 0,
+      "match_players": 0,
+      "reviewed_map_patch": 0
+    }
+  },
+  "playerHistory": {
+    "scope": "dl30-player-history-map-scope-r1.json",
+    "scopeSha256": "ef02dbd6596e47c7b09da975b6953e4a1740dd729b3de47d6f5dc77904e32cbf",
+    "audit": "coverage-2026-12-03T02-18-44-740Z.json",
+    "auditSha256": "63008ddfe05adc1a5d724e75673ff4d3f9c98f18bb5c0d76d1f2e09e4338c769",
+    "verifiedReceiptCount": 7,
+    "startedAtFrom": "2026-01-01T00:00:00Z",
+    "endedBefore": "2026-12-01T00:00:00Z",
+    "tiers": [
+      "professional",
+      "premium"
+    ],
+    "mapCount": 49,
+    "selectedAccounts": 44,
+    "teams": 11,
+    "accountMapLinks": 236,
+    "atLeastNineSelectedAccounts": [
+      { "mapId": "9077639918", "accounts": 10 },
+      { "mapId": "9077739037", "accounts": 10 },
+      { "mapId": "9077793101", "accounts": 10 },
+      { "mapId": "9077861870", "accounts": 10 },
+      { "mapId": "9072926687", "accounts": 9 },
+      { "mapId": "9074237061", "accounts": 9 },
+      { "mapId": "9074292923", "accounts": 9 },
+      { "mapId": "9074378722", "accounts": 9 },
+      { "mapId": "9077247543", "accounts": 9 },
+      { "mapId": "9077341933", "accounts": 9 },
+      { "mapId": "9077497263", "accounts": 9 }
+    ],
+    "bySelectedPlayer": [
+      { "selectionTeam": "Team Nemesis", "name": "Jabz", "mapIds": [ "8647380420", "8647421375", "8647466067" ] },
+      { "selectionTeam": "Team Nemesis", "name": "JaCkky", "mapIds": [ "8647380420", "8647421375", "8647466067" ] },
+      { "selectionTeam": "Team Nemesis", "name": "Ken", "mapIds": [ "8781402200", "8781429756" ] },
+      { "selectionTeam": "OG", "name": "Skem", "mapIds": [ "9074237061", "9074292923", "9074378722" ] },
+      { "selectionTeam": "OG", "name": "TOPSON", "mapIds": [ "9074237061", "9074292923", "9074378722" ] },
+      { "selectionTeam": "OG", "name": "Natsumi-", "mapIds": [ "9074237061", "9074292923", "9074378722" ] },
+      { "selectionTeam": "OG", "name": "SSS", "mapIds": [ "9074237061", "9074292923", "9074378722" ] },
+      { "selectionTeam": "OG", "name": "OneJey", "mapIds": [ "8778143073", "8778215966", "8779320448", "8779409470", "8779506831", "8780810284", "8780882799", "8781780279", "8781879925", "8782036445", "8782104100", "8785673088", "8785826443", "8785899094", "8788753093", "8788845470", "9074237061", "9074292923", "9074378722" ] },
+      { "selectionTeam": "Inner Circle x Insanity", "name": "Ethereal", "mapIds": [ "9081935477", "9082097469" ] },
+      { "selectionTeam": "Inner Circle x Insanity", "name": "Norma", "mapIds": [ "9081935477", "9082097469" ] },
+      { "selectionTeam": "Inner Circle x Insanity", "name": "Fernans", "mapIds": [ "9081935477", "9082097469" ] },
+      { "selectionTeam": "Inner Circle x Insanity", "name": "yowaai", "mapIds": [ "9081935477", "9082097469" ] },
+      { "selectionTeam": "Inner Circle x Insanity", "name": "Hyuga", "mapIds": [ "9081935477", "9082097469" ] },
+      { "selectionTeam": "GamerLegion", "name": "Bignum", "mapIds": [ "9077247543", "9077341933", "9077497263", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "GamerLegion", "name": "Speeed", "mapIds": [ "9077247543", "9077341933", "9077497263", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "GamerLegion", "name": "Fayde", "mapIds": [ "9077247543", "9077341933", "9077497263", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "GamerLegion", "name": "Yuma", "mapIds": [ "9077247543", "9077341933", "9077497263", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "GamerLegion", "name": "RCY", "mapIds": [ "9077247543", "9077341933", "9077497263", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "Natus Vincere", "name": "gotthejuice", "mapIds": [ "9073320280", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "Natus Vincere", "name": "Riddys", "mapIds": [ "9073320280", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "Natus Vincere", "name": "pma", "mapIds": [ "9073320280", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "Natus Vincere", "name": "daze", "mapIds": [ "9073320280", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "Natus Vincere", "name": "Niku", "mapIds": [ "9073320280", "9077639918", "9077739037", "9077793101", "9077861870" ] },
+      { "selectionTeam": "HULIGANI", "name": "TA2000", "mapIds": [ "8779320448", "8779409470", "8779506831", "9072926687", "9085620814", "9085741878", "9085857623" ] },
+      { "selectionTeam": "HULIGANI", "name": "Mirage`", "mapIds": [ "8782036445", "8782104100", "8785998445", "8786096203", "8786190347", "8788753093", "8788845470", "9072926687", "9085620814", "9085741878", "9085857623" ] },
+      { "selectionTeam": "HULIGANI", "name": "Rein", "mapIds": [ "9072926687", "9085620814", "9085741878", "9085857623" ] },
+      { "selectionTeam": "HULIGANI", "name": "queezy", "mapIds": [ "9072926687", "9085620814", "9085741878", "9085857623" ] },
+      { "selectionTeam": "HULIGANI", "name": "elmo", "mapIds": [ "8785673088", "8785826443", "8785899094", "9072926687", "9085620814", "9085741878", "9085857623" ] },
+      { "selectionTeam": "Froglings", "name": "xsvampire", "mapIds": [ "9072926687", "9074237061", "9074292923", "9074378722", "9088316044", "9088414151" ] },
+      { "selectionTeam": "Froglings", "name": "SaberLight", "mapIds": [ "9072926687", "9074237061", "9074292923", "9074378722", "9088316044", "9088414151" ] },
+      { "selectionTeam": "Froglings", "name": "Stojkov", "mapIds": [ "9072926687", "9074237061", "9074292923", "9074378722", "9088316044", "9088414151" ] },
+      { "selectionTeam": "Yellow Submarine", "name": "Vazya", "mapIds": [ "8782036445", "8782104100", "8785998445", "8786096203", "8786190347", "8788753093", "8788845470" ] },
+      { "selectionTeam": "Yellow Submarine", "name": "aik", "mapIds": [ "9077247543", "9077341933", "9077497263" ] },
+      { "selectionTeam": "Yellow Submarine", "name": "Rain", "mapIds": [ "9077247543", "9077341933", "9077497263" ] },
+      { "selectionTeam": "Yellow Submarine", "name": "Rincyq", "mapIds": [ "9077247543", "9077341933", "9077497263" ] },
+      { "selectionTeam": "Yellow Submarine", "name": "mrls", "mapIds": [ "8785673088", "8785826443", "8785899094", "9077247543", "9077341933", "9077497263" ] },
+      { "selectionTeam": "CyberHero", "name": "Ainkrad", "mapIds": [ "9074459510", "9074604699", "9074689290", "9074759850", "9084295832", "9084367346" ] },
+      { "selectionTeam": "CyberHero", "name": "bb3px", "mapIds": [ "9074459510", "9074604699", "9074689290", "9074759850", "9084295832", "9084367346" ] },
+      { "selectionTeam": "CyberHero", "name": "WoE", "mapIds": [ "9074459510", "9074604699", "9074689290", "9074759850", "9084295832", "9084367346" ] },
+      { "selectionTeam": "CyberHero", "name": "Wein", "mapIds": [ "9074459510", "9074604699", "9074689290", "9074759850", "9084295832", "9084367346" ] },
+      { "selectionTeam": "CyberHero", "name": "Htrd", "mapIds": [ "9074459510", "9074604699", "9074689290", "9074759850", "9084295832", "9084367346" ] },
+      { "selectionTeam": "PlayTime", "name": "MoOz", "mapIds": [ "8781780279", "8781879925" ] },
+      { "selectionTeam": "PlayTime", "name": "SLATEM$", "mapIds": [ "8780810284", "8780882799" ] },
+      { "selectionTeam": "LEGION", "name": "DarkLord^", "mapIds": [ "8778143073", "8778215966", "8779320448", "8779409470", "8779506831", "8780810284", "8780882799", "8781780279", "8781879925", "8782036445", "8782104100", "8785673088", "8785826443", "8785899094", "8788753093", "8788845470", "9072926687", "9074237061", "9074292923", "9074378722" ] }
+    ]
+  },
+  "epl": {
+    "leagueId": "19944",
+    "mapCount": 24,
+    "archiveReport": {
+      "file": "epl-bo3-archive-coverage-20261209.json",
+      "sha256": "38caf72e013c54693d79628a5e69e192c1b0bd30d7fbe0b76b5d73ec80b59037",
+      "fixtures": [
+        { "seriesId": "1177200", "meetingId": "1859677", "mapIds": [ "9127819434", "9127927622" ] },
+        { "seriesId": "1177237", "meetingId": "1859678", "mapIds": [ "9128092724", "9128339053" ] },
+        { "seriesId": "1177287", "meetingId": "1859694", "mapIds": [ "9128514650", "9128672997", "9128791703" ] }
+      ]
+    },
+    "screen": {
+      "file": "conditional-series-screen-20261211.json",
+      "sha256": "b168e47ee4e5c3d0e11c56286420da1514c4b6889be733d085fff4eff3e2d9d3",
+      "series": [
+        { "seriesId": "1177459", "mapIds": [ "9129847824", "9129989078" ] },
+        { "seriesId": "1177504", "mapIds": [ "9130123058", "9130310447", "9130454305" ] },
+        { "seriesId": "1177578", "mapIds": [ "9130636800", "9130795913" ] },
+        { "seriesId": "1177632", "mapIds": [ "9130916121", "9131096384" ] },
+        { "seriesId": "1177732", "mapIds": [ "9131970591", "9132088866", "9132227564" ] },
+        { "seriesId": "1177780", "mapIds": [ "9132383064", "9132566583" ] },
+        { "seriesId": "1177833", "mapIds": [ "9132840203", "9133038725" ] }
+      ]
+    },
+    "withheld": { "seriesId": "1177881", "mapId": "9133326955", "otherLeagueId": "18941", "otherMapIdOutsideDifference": "9133527652" }
+  },
+  "unattributedMapIds": [
+    "7111428103",
+    "7111528886",
+    "7112577127",
+    "7112643045",
+    "7112719211",
+    "7216836954",
+    "7216960232",
+    "7505108336",
+    "7505165808",
+    "7505226495",
+    "7506723850",
+    "7506784990",
+    "8415554219",
+    "8415651174",
+    "8416613540",
+    "8416740504",
+    "8416835682",
+    "8529964980",
+    "8530087454",
+    "8530151824",
+    "8875757609",
+    "8875824584",
+    "9083423934",
+    "9083517318",
+    "9083595476",
+    "9083659785",
+    "9091138476",
+    "9091236030",
+    "9091521748",
+    "9091638344",
+    "9094100803",
+    "9094196499",
+    "9128901788",
+    "9129053431"
+  ]
+}
