@@ -1,0 +1,372 @@
+{
+  "format": "organization-account-review-v1",
+  "stage": "22648",
+  "rosterSnapshotAt": "2026-12-24T19:05:45.879864+00:00",
+  "archiveSnapshotAt": "2026-12-24T19:05:46.542275+00:00",
+  "leagueReceipts": [
+    {
+      "league": "20277",
+      "checkedAt": "2026-12-24T18:12:27.649Z",
+      "digest": "d131c4816bbb9922a0378672b1a88ebc8c90e2e13ed7e5f1f0921ff383829dc2"
+    }
+  ],
+  "summary": {
+    "singles": 10,
+    "observed": 6,
+    "absent": 1,
+    "unassessed": 3
+  },
+  "teams": [
+    {
+      "team": "137428",
+      "name": "Cloud Rising",
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "fetchedAt": "2026-12-24T18:37:20.516+00:00",
+      "singles": 2,
+      "observed": 2,
+      "unassessed": 0,
+      "absent": 0,
+      "groups": [
+        {
+          "organization": "9886289",
+          "source": "opendota",
+          "league": "19893",
+          "maps": 2,
+          "days": 1,
+          "distinctFives": 1,
+          "all": 1,
+          "some": 0,
+          "none": 1,
+          "evidence": [
+            {
+              "map": "8852623851",
+              "side": "radiant",
+              "started": "2026-06-15T06:35:50.000Z",
+              "observed": "2026-11-06T14:14:49.939Z",
+              "digest": "43a562da3dea08df4456e1a107145926f921b4592d3f481ee2adf0f6578bffd3"
+            },
+            {
+              "map": "8852665706",
+              "side": "radiant",
+              "started": "2026-06-15T07:45:37.000Z",
+              "observed": "2026-11-06T14:14:51.411Z",
+              "digest": "76389d2f7fa9a399e87cde51d1180bc74459b3eaba92c6c3986b8719f4ebc7c8"
+            }
+          ]
+        },
+        {
+          "organization": "9886289",
+          "source": "valve",
+          "league": "20277",
+          "maps": 14,
+          "days": 6,
+          "distinctFives": 1,
+          "all": 2,
+          "some": 0,
+          "none": 0,
+          "evidence": [
+            {
+              "map": "9136754453",
+              "side": "dire",
+              "started": "2026-12-12T05:17:18.000Z",
+              "observed": "2026-12-24T02:42:28.721Z",
+              "digest": "a8ce5ba1465f1433fd315ffaf0d3c91b434d5646a98e638756ef9e7011c106d2"
+            },
+            {
+              "map": "9147118730",
+              "side": "dire",
+              "started": "2026-12-16T07:27:13.000Z",
+              "observed": "2026-12-24T01:12:24.350Z",
+              "digest": "16a225263fba9ce8f87bc808c90b0b966fe9d3356bb215a781e67693b546d7e0"
+            },
+            {
+              "map": "9147312204",
+              "side": "dire",
+              "started": "2026-12-16T10:07:15.000Z",
+              "observed": "2026-12-24T00:42:33.827Z",
+              "digest": "cf599532344be3273c936908513e209fe5a696caf7c7524072a44e42bb597aa1"
+            },
+            {
+              "map": "9149286135",
+              "side": "dire",
+              "started": "2026-12-17T07:09:38.000Z",
+              "observed": "2026-12-24T00:12:28.504Z",
+              "digest": "b85f9d3009e2eedcf88f186f8567827bb3e18e0601a17edcc087e93820ebbe5c"
+            },
+            {
+              "map": "9149352599",
+              "side": "dire",
+              "started": "2026-12-17T08:10:32.000Z",
+              "observed": "2026-12-24T00:12:29.233Z",
+              "digest": "c0fc7060dbb61768fce93142be3a0826f4d9d5b82d984ae840cf42fa73f7ce0c"
+            },
+            {
+              "map": "9149447650",
+              "side": "dire",
+              "started": "2026-12-17T09:33:21.000Z",
+              "observed": "2026-12-24T00:12:30.284Z",
+              "digest": "6a18c81d8da373c11ee5d689610fd43b80537c23bed6f97c92fb3f153016c271"
+            },
+            {
+              "map": "9151270447",
+              "side": "dire",
+              "started": "2026-12-18T04:09:17.000Z",
+              "observed": "2026-12-23T23:42:35.255Z",
+              "digest": "e67a3ebdd1520cb96caf11be01df844bd9ac6709a956d0b506ef31c3093ad23c"
+            },
+            {
+              "map": "9151326918",
+              "side": "radiant",
+              "started": "2026-12-18T04:57:39.000Z",
+              "observed": "2026-12-23T23:42:36.210Z",
+              "digest": "aff6a6ce3e9b364d9a62dfadcd089bfc990a8970d49938ed984784c2a2894f4e"
+            },
+            {
+              "map": "9158654127",
+              "side": "dire",
+              "started": "2026-12-21T04:15:55.000Z",
+              "observed": "2026-12-23T22:42:30.628Z",
+              "digest": "f50a58fc7df3028bd2372f8694d11165ee8d2a34d6bc0fdd133c65f433e9a0c0"
+            },
+            {
+              "map": "9158703461",
+              "side": "dire",
+              "started": "2026-12-21T05:08:46.000Z",
+              "observed": "2026-12-23T22:42:31.761Z",
+              "digest": "9d4e891d382a142334f8353cfd5e8ac9c91a8e9169c0b4bc17c0d1a6aadecd66"
+            },
+            {
+              "map": "9158765108",
+              "side": "dire",
+              "started": "2026-12-21T06:17:01.000Z",
+              "observed": "2026-12-23T22:42:32.525Z",
+              "digest": "a61737f535b3476b491b61a056b949b3c9e14e75f493e875136be9d322f229c4"
+            },
+            {
+              "map": "9160761362",
+              "side": "dire",
+              "started": "2026-12-22T04:18:28.000Z",
+              "observed": "2026-12-23T22:42:29.851Z",
+              "digest": "d4c188a9585df73d12b8fbfbd546bc0d630fe50a1358f15a6fea7dfd065e9b09"
+            },
+            {
+              "map": "9160811682",
+              "side": "dire",
+              "started": "2026-12-22T05:13:23.000Z",
+              "observed": "2026-12-23T22:42:28.073Z",
+              "digest": "0578d1ffda218f8f26ac5611834ac933cd6474c54fe3479884fa8b8303722f4c"
+            },
+            {
+              "map": "9160874240",
+              "side": "dire",
+              "started": "2026-12-22T06:24:32.000Z",
+              "observed": "2026-12-23T22:42:28.852Z",
+              "digest": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team": "139152",
+      "name": "Novus Gaming",
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "fetchedAt": "2026-12-24T18:37:20.516+00:00",
+      "singles": 3,
+      "observed": 2,
+      "unassessed": 0,
+      "absent": 1,
+      "groups": [
+        {
+          "organization": "10233176",
+          "source": "opendota",
+          "league": "20389",
+          "maps": 2,
+          "days": 1,
+          "distinctFives": 1,
+          "all": 2,
+          "some": 0,
+          "none": 1,
+          "evidence": [
+            {
+              "map": "9046963442",
+              "side": "dire",
+              "started": "2026-10-16T02:11:23.000Z",
+              "observed": "2026-12-23T13:14:11.439Z",
+              "digest": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906"
+            },
+            {
+              "map": "9047006372",
+              "side": "dire",
+              "started": "2026-10-16T03:22:10.000Z",
+              "observed": "2026-12-23T13:14:09.135Z",
+              "digest": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team": "139413",
+      "name": "Resp Gaming",
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "fetchedAt": "2026-12-24T18:37:20.516+00:00",
+      "singles": 2,
+      "observed": 2,
+      "unassessed": 0,
+      "absent": 0,
+      "groups": [
+        {
+          "organization": "10252235",
+          "source": "valve",
+          "league": "20277",
+          "maps": 3,
+          "days": 2,
+          "distinctFives": 2,
+          "all": 2,
+          "some": 0,
+          "none": 0,
+          "evidence": [
+            {
+              "map": "9151560250",
+              "side": "radiant",
+              "started": "2026-12-18T08:40:59.000Z",
+              "observed": "2026-12-23T23:12:28.963Z",
+              "digest": "7ec1a3b9e1e94e5f25b25c419dd7725174dba5cba048d17c9eedde88247ac843"
+            },
+            {
+              "map": "9160811682",
+              "side": "radiant",
+              "started": "2026-12-22T05:13:23.000Z",
+              "observed": "2026-12-23T22:42:28.073Z",
+              "digest": "0578d1ffda218f8f26ac5611834ac933cd6474c54fe3479884fa8b8303722f4c"
+            },
+            {
+              "map": "9160874240",
+              "side": "radiant",
+              "started": "2026-12-22T06:24:32.000Z",
+              "observed": "2026-12-23T22:42:28.852Z",
+              "digest": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b"
+            }
+          ]
+        },
+        {
+          "organization": "10340711",
+          "source": "valve",
+          "league": "20277",
+          "maps": 13,
+          "days": 7,
+          "distinctFives": 2,
+          "all": 2,
+          "some": 0,
+          "none": 0,
+          "evidence": [
+            {
+              "map": "9129837769",
+              "side": "radiant",
+              "started": "2026-12-09T10:12:44.000Z",
+              "observed": "2026-12-24T03:12:33.531Z",
+              "digest": "f2e39c21605783e719dc2bb4eb7a0cfb56f0eb12c73717574316b660e1d063a3"
+            },
+            {
+              "map": "9129941079",
+              "side": "dire",
+              "started": "2026-12-09T11:20:40.000Z",
+              "observed": "2026-12-24T03:12:34.800Z",
+              "digest": "3a374ec8c3f3eda9a67a0a0b74f09055ffaad68a05c1a2711933cd7a3a85e113"
+            },
+            {
+              "map": "9131971980",
+              "side": "dire",
+              "started": "2026-12-10T10:07:59.000Z",
+              "observed": "2026-12-24T02:42:30.451Z",
+              "digest": "06160f89130d956cb4db86e49e369379aa5f6dd98c703673ad2a1c28a98e8cd0"
+            },
+            {
+              "map": "9132090358",
+              "side": "dire",
+              "started": "2026-12-10T11:13:23.000Z",
+              "observed": "2026-12-24T03:12:30.829Z",
+              "digest": "5fc0e7cc53fc2d4b289bb01575208f338677277cf672356ccac203f6d0038840"
+            },
+            {
+              "map": "9139799125",
+              "side": "dire",
+              "started": "2026-12-13T07:11:28.000Z",
+              "observed": "2026-12-24T02:12:30.538Z",
+              "digest": "4d7ccc0b7c17751009e1cb612c443e64d04b6cd9431797d12985179ce9344c88"
+            },
+            {
+              "map": "9139932804",
+              "side": "radiant",
+              "started": "2026-12-13T08:14:03.000Z",
+              "observed": "2026-12-24T02:42:25.649Z",
+              "digest": "f83c810ed27286d8d789e103edeb4238ab2f7c2afc0c05c1b3dc4ab5e329d6f6"
+            },
+            {
+              "map": "9144655059",
+              "side": "radiant",
+              "started": "2026-12-15T04:05:58.000Z",
+              "observed": "2026-12-24T01:12:28.347Z",
+              "digest": "64d6b2d04e8079a14da331354add00fb6f4b581d9ca935db2362ad6962bb6e76"
+            },
+            {
+              "map": "9144730794",
+              "side": "dire",
+              "started": "2026-12-15T05:18:20.000Z",
+              "observed": "2026-12-24T01:12:29.329Z",
+              "digest": "18d3255a53dca75098bdc18bd0ac51bdc6ae6d6342d12ba7f7541296b1adffa4"
+            },
+            {
+              "map": "9146925247",
+              "side": "dire",
+              "started": "2026-12-16T04:09:16.000Z",
+              "observed": "2026-12-24T01:12:25.418Z",
+              "digest": "c351806073d07d1f4c38441a71f51fd51f1f381cfd87216c2c48a45d620fca47"
+            },
+            {
+              "map": "9146979090",
+              "side": "radiant",
+              "started": "2026-12-16T05:03:56.000Z",
+              "observed": "2026-12-24T01:12:26.345Z",
+              "digest": "aa89ff002272bef5c96e404274b314127f2d44ab2aaf5f0196cd61e6e2de2bee"
+            },
+            {
+              "map": "9147045554",
+              "side": "dire",
+              "started": "2026-12-16T06:15:25.000Z",
+              "observed": "2026-12-24T01:12:27.321Z",
+              "digest": "b3a0b8e2857d4e08c4c7e558b2032649eb6a1ee6ad68f94df7d87795ab5a478c"
+            },
+            {
+              "map": "9151447722",
+              "side": "radiant",
+              "started": "2026-12-18T07:09:34.000Z",
+              "observed": "2026-12-23T23:42:34.228Z",
+              "digest": "4a34b5a412f0dc8d4509dd086bf5a1cec5d20df78ca34c7165f08de4d4daf0b4"
+            },
+            {
+              "map": "9160761362",
+              "side": "radiant",
+              "started": "2026-12-22T04:18:28.000Z",
+              "observed": "2026-12-23T22:42:29.851Z",
+              "digest": "d4c188a9585df73d12b8fbfbd546bc0d630fe50a1358f15a6fea7dfd065e9b09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team": "139694",
+      "name": "Yakult Brothers.QuestionMark",
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "fetchedAt": "2026-12-24T18:37:20.516+00:00",
+      "singles": 3,
+      "observed": 0,
+      "unassessed": 3,
+      "absent": 0,
+      "groups": []
+    }
+  ],
+  "automaticLinks": 0
+}
