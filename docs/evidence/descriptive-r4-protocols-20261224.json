@@ -1,0 +1,284 @@
+{
+  "format": "descriptive-r4-protocols-v1",
+  "registrationSha256": "9a1a8755b41df717fa3230ae567acf2ed1961e022aa07c782c50c1dae5c55a89",
+  "snapshotSha256": "35df38978ec8d53a14bcb02efac1904e8661a7ac313629bd87e385cfe6c61cb0",
+  "catalogueSha256": "d00912a45a6f98a23f3fc865fb8d4ba3622af7eea11a9f891425006702a95a39",
+  "auditSha256": "63008ddfe05adc1a5d724e75673ff4d3f9c98f18bb5c0d76d1f2e09e4338c769",
+  "packetSha256": "4880631cf02dcb173ff2e5ae48b814b3ee8c8097babb88afcd00a17ed8428ff8",
+  "linkedAccounts": 36,
+  "accountLinks": 154,
+  "maps": [
+    {
+      "id": "8778143073",
+      "league": "19532",
+      "series": "1088442",
+      "fetchedAt": "2026-12-24T16:56:29.232Z",
+      "artifact": "d85bc29b11cb9db26fdf657cbe934f0ad36828b884f67bb542bc2c2c1ce74159",
+      "accountLinks": 2
+    },
+    {
+      "id": "8778215966",
+      "league": "19532",
+      "series": "1088442",
+      "fetchedAt": "2026-12-24T16:56:32.618Z",
+      "artifact": "1dae0675a5ca67f79f6fe8d3d57a0135d0f7542d050b97d12fc02d5f1ec4cea3",
+      "accountLinks": 2
+    },
+    {
+      "id": "8779320448",
+      "league": "19532",
+      "series": "1088788",
+      "fetchedAt": "2026-12-24T16:56:35.948Z",
+      "artifact": "f9bff8f9988743349a6e5ebe4fde954f8da76c9b0ce5569de44462449fafb3c2",
+      "accountLinks": 3
+    },
+    {
+      "id": "8779409470",
+      "league": "19532",
+      "series": "1088788",
+      "fetchedAt": "2026-12-24T16:56:39.280Z",
+      "artifact": "02622529c8729052554b0ac5dd95719b06f1ab9c7bfd3bece887188b335a4342",
+      "accountLinks": 3
+    },
+    {
+      "id": "8779506831",
+      "league": "19532",
+      "series": "1088788",
+      "fetchedAt": "2026-12-24T16:56:42.662Z",
+      "artifact": "e014c986f498446363906b25e5da722072bba7b84b6eab09ef8696a2516dfcf2",
+      "accountLinks": 3
+    },
+    {
+      "id": "8780810284",
+      "league": "19532",
+      "series": "1089177",
+      "fetchedAt": "2026-12-24T16:56:45.816Z",
+      "artifact": "6b131f66cdd6cd638e92b53e5df3b407656b882c1db65a4529055df852953bf1",
+      "accountLinks": 3
+    },
+    {
+      "id": "8780882799",
+      "league": "19532",
+      "series": "1089177",
+      "fetchedAt": "2026-12-24T16:56:50.307Z",
+      "artifact": "d88abacbfb3577a30a6623988b98e55de6a0fc06125a60e61a69c958ac58f8e8",
+      "accountLinks": 3
+    },
+    {
+      "id": "8781402200",
+      "league": "19532",
+      "series": "1089370",
+      "fetchedAt": "2026-12-24T16:56:53.641Z",
+      "artifact": "360f49645c1426ffbccc69235f69cb6dc3c92a6a3a2f84c81d9346ccb708037c",
+      "accountLinks": 1
+    },
+    {
+      "id": "8781429756",
+      "league": "19532",
+      "series": "1089370",
+      "fetchedAt": "2026-12-24T16:56:56.822Z",
+      "artifact": "53f1a4dbfe4d2eb65b20d065937ae7ba1eeee5a8c32921a82136e240347b46c5",
+      "accountLinks": 1
+    },
+    {
+      "id": "8781780279",
+      "league": "19532",
+      "series": "1089478",
+      "fetchedAt": "2026-12-24T16:57:00.043Z",
+      "artifact": "c63807e09f389056d9a9bd0cdeee5b1e6bf402248dab9dca4b86953ab5833551",
+      "accountLinks": 3
+    },
+    {
+      "id": "8781879925",
+      "league": "19532",
+      "series": "1089478",
+      "fetchedAt": "2026-12-24T16:57:03.106Z",
+      "artifact": "82782697a48c0e778987b4ccc0f6b92badf963fdf5e68886016a897eb1cbbab5",
+      "accountLinks": 3
+    },
+    {
+      "id": "8782036445",
+      "league": "19532",
+      "series": "1089557",
+      "fetchedAt": "2026-12-24T16:57:06.448Z",
+      "artifact": "511500b69b20c6ed5849556186d2264ae2e9baa1b4a07bb3640fad041d32528d",
+      "accountLinks": 4
+    },
+    {
+      "id": "8782104100",
+      "league": "19532",
+      "series": "1089557",
+      "fetchedAt": "2026-12-24T16:57:09.862Z",
+      "artifact": "5417cf43a6f38202d24246b6101481422a6b26e880bb544fb1f2aa4137c1cb03",
+      "accountLinks": 4
+    },
+    {
+      "id": "8785673088",
+      "league": "19532",
+      "series": "1090652",
+      "fetchedAt": "2026-12-24T16:57:12.935Z",
+      "artifact": "6c9ce98bf8dab0d40ae56401af3e9f3cf0de55092bf151fa9b433fd6c2b5df2b",
+      "accountLinks": 4
+    },
+    {
+      "id": "8785826443",
+      "league": "19532",
+      "series": "1090652",
+      "fetchedAt": "2026-12-24T16:57:15.839Z",
+      "artifact": "1979eb580b57c49d6091f1fcb2827ee98320b6f8fd32e2f718221f90d24b1c30",
+      "accountLinks": 4
+    },
+    {
+      "id": "8785899094",
+      "league": "19532",
+      "series": "1090652",
+      "fetchedAt": "2026-12-24T16:57:18.840Z",
+      "artifact": "7e43470ed415896cbdb5a4acde4b1c5e8560e071f4d73b467a8b3081395f0e9c",
+      "accountLinks": 4
+    },
+    {
+      "id": "8785998445",
+      "league": "19532",
+      "series": "1090810",
+      "fetchedAt": "2026-12-24T16:57:22.246Z",
+      "artifact": "2fa9361dfba9afb0e8f23d6223780d0b0c3f0000f65707f451b220c0338eda70",
+      "accountLinks": 2
+    },
+    {
+      "id": "8786096203",
+      "league": "19532",
+      "series": "1090810",
+      "fetchedAt": "2026-12-24T16:57:25.681Z",
+      "artifact": "6db2030f3568cdebbf3448c4cd80c43c22a52d56f6c002170521983bbf36c11f",
+      "accountLinks": 2
+    },
+    {
+      "id": "8786190347",
+      "league": "19532",
+      "series": "1090810",
+      "fetchedAt": "2026-12-24T16:57:29.333Z",
+      "artifact": "b0232967a9456a60b66e74bbef53e795500cfb0f9e0092ad4e1dfbdae0ed27c5",
+      "accountLinks": 2
+    },
+    {
+      "id": "8788753093",
+      "league": "19532",
+      "series": "1091717",
+      "fetchedAt": "2026-12-24T16:57:32.866Z",
+      "artifact": "efe8cdd91d8f95a01b7bd45d5b2894ce7fe15218c4ef4c8e390e41e59c0e4af8",
+      "accountLinks": 4
+    },
+    {
+      "id": "8788845470",
+      "league": "19532",
+      "series": "1091717",
+      "fetchedAt": "2026-12-24T16:57:36.094Z",
+      "artifact": "b3d28bed73b8cfacabe87073d3d5bacfec46d369a6505874dc63fcdeae1ae270",
+      "accountLinks": 4
+    },
+    {
+      "id": "9077247543",
+      "league": "19944",
+      "series": "1164604",
+      "fetchedAt": "2026-12-24T16:57:40.034Z",
+      "artifact": "dddd2895a96b647f7b6fc8ae928c8ac2784e14fac66f90a11bad32e5b8dc05f2",
+      "accountLinks": 9
+    },
+    {
+      "id": "9077341933",
+      "league": "19944",
+      "series": "1164604",
+      "fetchedAt": "2026-12-24T16:57:43.623Z",
+      "artifact": "b6a9a6af6d3e4354a12ac3ac36b64e4a2d26263f3d431d6f047838ff777bc607",
+      "accountLinks": 9
+    },
+    {
+      "id": "9077497263",
+      "league": "19944",
+      "series": "1164604",
+      "fetchedAt": "2026-12-24T16:57:47.026Z",
+      "artifact": "85c18dcbbeb0dd4126ac22ac1350bb702c66ee84d584ae62903741f650d55290",
+      "accountLinks": 9
+    },
+    {
+      "id": "9077639918",
+      "league": "19944",
+      "series": "1164713",
+      "fetchedAt": "2026-12-24T16:57:50.411Z",
+      "artifact": "5d0c718d9cdbad7ccae1d41cf4b8ebf10bb7a36fddcd5e1368aaa8db63b1bbe3",
+      "accountLinks": 10
+    },
+    {
+      "id": "9077739037",
+      "league": "19944",
+      "series": "1164713",
+      "fetchedAt": "2026-12-24T16:57:54.140Z",
+      "artifact": "e32f464fc5e2eeb46d1ca312f635310e6b3255fc61ed9a3bea7683d6621f35fc",
+      "accountLinks": 10
+    },
+    {
+      "id": "9077793101",
+      "league": "19944",
+      "series": "1164713",
+      "fetchedAt": "2026-12-24T16:57:57.389Z",
+      "artifact": "8aad82999e26255c5d539afa13da707faab0a313f27d1983d9e24409d37a3e1c",
+      "accountLinks": 10
+    },
+    {
+      "id": "9077861870",
+      "league": "19944",
+      "series": "1164713",
+      "fetchedAt": "2026-12-24T16:58:00.560Z",
+      "artifact": "c7ca69f984628ad43bdf6caa0679a74c6c033b6bb34bf7345af64fbd120cf4f4",
+      "accountLinks": 10
+    },
+    {
+      "id": "9081935477",
+      "league": "20511",
+      "series": "1166016",
+      "fetchedAt": "2026-12-24T16:58:03.915Z",
+      "artifact": "d537ee590c4648b04a54b42e224d18ddc6871bf735ac3968ab2076eb020ef106",
+      "accountLinks": 5
+    },
+    {
+      "id": "9082097469",
+      "league": "20511",
+      "series": "1166016",
+      "fetchedAt": "2026-12-24T16:58:07.413Z",
+      "artifact": "036e12843740942bb130e40253f37dc2a01d981e38d01ff64d5d5950c050d70c",
+      "accountLinks": 5
+    },
+    {
+      "id": "9084295832",
+      "league": "20511",
+      "series": "1166758",
+      "fetchedAt": "2026-12-24T16:58:10.823Z",
+      "artifact": "a175a48898c1edea011bde949ccbfabf1f7e2a445ae46cc6281fd16db3f8fd66",
+      "accountLinks": 5
+    },
+    {
+      "id": "9084367346",
+      "league": "20511",
+      "series": "1166758",
+      "fetchedAt": "2026-12-24T16:58:14.207Z",
+      "artifact": "233378a0e53b79fc9c580e13f08b246af8350fc46581d44c9ed79353641747d5",
+      "accountLinks": 5
+    },
+    {
+      "id": "9088316044",
+      "league": "20511",
+      "series": "1167802",
+      "fetchedAt": "2026-12-24T16:58:17.575Z",
+      "artifact": "913c3d764b895ab3429b44b8b94c59ada29b9eaa367d50a94797519471cb37dd",
+      "accountLinks": 3
+    },
+    {
+      "id": "9088414151",
+      "league": "20511",
+      "series": "1167802",
+      "fetchedAt": "2026-12-24T16:58:20.492Z",
+      "artifact": "2e0031b6c2b2e42c6f981d29450bd9e24f9fcb36e94f9652e152168d86913982",
+      "accountLinks": 3
+    }
+  ]
+}
