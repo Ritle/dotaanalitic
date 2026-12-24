@@ -1,0 +1,316 @@
+{
+  "format": "descriptive-r4-meeting-review-v1",
+  "historySha": "80fe8177ea595a8c34bfd972bf4aed39abdec9891d30cbf7de1720a296c7b3c9",
+  "inputsSha": "e626f8ca77e0262e93ccd7a212ff90b419bd8ab5514d460ac0ad7f648ea65c4d",
+  "oldSnapshot": "03dfd1bd5a09603224d1a3a4d4c16b7105277c9afad891c4d32b71b7f135d32f",
+  "aclSha": "752f044b50e20e8b3640ae3444aa6aebe5f91e0d4baf0fc131b190ba68d9314c",
+  "checkedMeetings": {
+    "count": 860,
+    "sha256": "7934df53ed34125b34c4f23066edfc470a53256ca64282bd34ed3f6c479f5ae0"
+  },
+  "batchRequests": 32,
+  "hintRequests": 30,
+  "delayCheck": {
+    "extraSeconds": 7200,
+    "extraRequests": 15,
+    "series": "1167802",
+    "meetingId": "1806970",
+    "otherSeries": "1167834",
+    "aliasConfidence": "same_pair_close_clocks",
+    "otherLeague": "1win Essence"
+  },
+  "disjointPairs": 12900,
+  "risks": [],
+  "eplWindow": {
+    "name": "development_test",
+    "from": "2026-09-01T00:00:00.000Z",
+    "until": "2026-11-05T00:00:00.000Z"
+  },
+  "decisions": [
+    {
+      "league": "19532",
+      "series": "1088442",
+      "mapIds": [
+        "8778143073",
+        "8778215966"
+      ],
+      "start": "2026-04-19T15:55:07.000Z",
+      "end": "2026-04-19T17:15:01.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1088788",
+      "mapIds": [
+        "8779320448",
+        "8779409470",
+        "8779506831"
+      ],
+      "start": "2026-04-20T14:58:34.000Z",
+      "end": "2026-04-20T17:47:35.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1089177",
+      "mapIds": [
+        "8780810284",
+        "8780882799"
+      ],
+      "start": "2026-04-21T18:04:25.000Z",
+      "end": "2026-04-21T19:38:30.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1089370",
+      "mapIds": [
+        "8781402200",
+        "8781429756"
+      ],
+      "start": "2026-04-22T09:03:48.000Z",
+      "end": "2026-04-22T09:52:53.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1089478",
+      "mapIds": [
+        "8781780279",
+        "8781879925"
+      ],
+      "start": "2026-04-22T14:57:47.000Z",
+      "end": "2026-04-22T16:54:27.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1089557",
+      "mapIds": [
+        "8782036445",
+        "8782104100"
+      ],
+      "start": "2026-04-22T18:21:29.000Z",
+      "end": "2026-04-22T20:10:34.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1090652",
+      "mapIds": [
+        "8785673088",
+        "8785826443",
+        "8785899094"
+      ],
+      "start": "2026-04-25T13:25:49.000Z",
+      "end": "2026-04-25T16:33:22.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1090810",
+      "mapIds": [
+        "8785998445",
+        "8786096203",
+        "8786190347"
+      ],
+      "start": "2026-04-25T17:14:23.000Z",
+      "end": "2026-04-25T20:11:16.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19532",
+      "series": "1091717",
+      "mapIds": [
+        "8788753093",
+        "8788845470"
+      ],
+      "start": "2026-04-27T15:55:46.000Z",
+      "end": "2026-04-27T17:18:16.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "19944",
+      "series": "1163711",
+      "mapIds": [
+        "9074237061",
+        "9074292923",
+        "9074378722"
+      ],
+      "start": "2026-11-03T10:07:15.000Z",
+      "end": "2026-11-03T12:59:46.000Z",
+      "status": "hold_h3",
+      "hint": {
+        "meetingId": "1756308",
+        "knownTeams": 0,
+        "startWithin15m": true,
+        "endWithin15m": false,
+        "endOver15Through120mLater": true,
+        "disjoint": false,
+        "confirmed": false
+      }
+    },
+    {
+      "league": "19944",
+      "series": "1164604",
+      "mapIds": [
+        "9077247543",
+        "9077341933",
+        "9077497263"
+      ],
+      "start": "2026-11-05T14:02:36.000Z",
+      "end": "2026-11-05T17:42:37.000Z",
+      "status": "preview",
+      "hint": {
+        "meetingId": "1756313",
+        "knownTeams": 2,
+        "startWithin15m": true,
+        "endWithin15m": false,
+        "endOver15Through120mLater": true,
+        "disjoint": false,
+        "confirmed": false
+      }
+    },
+    {
+      "league": "19944",
+      "series": "1164713",
+      "mapIds": [
+        "9077639918",
+        "9077739037",
+        "9077793101",
+        "9077861870"
+      ],
+      "start": "2026-11-05T18:41:49.000Z",
+      "end": "2026-11-05T22:34:51.000Z",
+      "status": "preview",
+      "hint": {
+        "meetingId": "1756314",
+        "knownTeams": 1,
+        "startWithin15m": true,
+        "endWithin15m": false,
+        "endOver15Through120mLater": true,
+        "disjoint": false,
+        "confirmed": false
+      }
+    },
+    {
+      "league": "20511",
+      "series": "1166016",
+      "mapIds": [
+        "9081935477",
+        "9082097469"
+      ],
+      "start": "2026-11-08T15:57:07.000Z",
+      "end": "2026-11-08T18:19:41.000Z",
+      "status": "preview",
+      "hint": {
+        "meetingId": "1791745",
+        "knownTeams": 2,
+        "startWithin15m": true,
+        "endWithin15m": false,
+        "endOver15Through120mLater": true,
+        "disjoint": false,
+        "confirmed": false
+      }
+    },
+    {
+      "league": "20511",
+      "series": "1166758",
+      "mapIds": [
+        "9084295832",
+        "9084367346"
+      ],
+      "start": "2026-11-10T13:04:54.000Z",
+      "end": "2026-11-10T14:38:42.000Z",
+      "status": "preview",
+      "hint": null
+    },
+    {
+      "league": "20511",
+      "series": "1167802",
+      "mapIds": [
+        "9088316044",
+        "9088414151"
+      ],
+      "start": "2026-11-13T14:26:58.000Z",
+      "end": "2026-11-13T15:55:21.000Z",
+      "status": "preview",
+      "hint": {
+        "meetingId": "1791798",
+        "knownTeams": 2,
+        "startWithin15m": true,
+        "endWithin15m": false,
+        "endOver15Through120mLater": true,
+        "disjoint": false,
+        "confirmed": false
+      }
+    }
+  ],
+  "preview": {
+    "mapIds": [
+      "8778143073",
+      "8778215966",
+      "8779320448",
+      "8779409470",
+      "8779506831",
+      "8780810284",
+      "8780882799",
+      "8781402200",
+      "8781429756",
+      "8781780279",
+      "8781879925",
+      "8782036445",
+      "8782104100",
+      "8785673088",
+      "8785826443",
+      "8785899094",
+      "8785998445",
+      "8786096203",
+      "8786190347",
+      "8788753093",
+      "8788845470",
+      "9077247543",
+      "9077341933",
+      "9077497263",
+      "9077639918",
+      "9077739037",
+      "9077793101",
+      "9077861870",
+      "9081935477",
+      "9082097469",
+      "9084295832",
+      "9084367346",
+      "9088316044",
+      "9088414151"
+    ],
+    "openDotaSeriesIds": [
+      "1088442",
+      "1088788",
+      "1089177",
+      "1089370",
+      "1089478",
+      "1089557",
+      "1090652",
+      "1090810",
+      "1091717",
+      "1164604",
+      "1164713",
+      "1166016",
+      "1166758",
+      "1167802"
+    ],
+    "pandaScoreMeetingIds": []
+  },
+  "registrationAllowed": false,
+  "protocolReadAllowed": false,
+  "publicationAllowed": false
+}
