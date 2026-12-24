@@ -1,0 +1,1735 @@
+{
+  "format": "participant-profile-review-v1",
+  "checkedAt": "2026-12-24T19:56:56.163Z",
+  "profileCount": 39,
+  "profileErrors": 0,
+  "steamAccounts": 13,
+  "limitation": "Current profile and projected Steam spellings are review hints, not confirmed PandaScore identity or future attendance. Map receipts are the frozen caches from the preceding review.",
+  "registrySource": {
+    "endpoint": "/proPlayers",
+    "fetchedAt": "2026-12-24T19:35:55.714Z",
+    "payloadSha256": "777ebb14c0a6934eedb69e7de790ec453a5470233c9e3887cc283d23296f1a65"
+  },
+  "teams": [
+    {
+      "team": "Koma Club",
+      "participants": [
+        {
+          "accountId": "165671428",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9165848393",
+            "teamId": "10241688",
+            "startedAt": "2026-12-24T14:51:15.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "165671428",
+            "cached": false,
+            "status": "read",
+            "name": "Koma",
+            "source": {
+              "endpoint": "/players/165671428",
+              "fetchedAt": "2026-12-24T19:55:26.951Z",
+              "payloadSha256": "d95203b9e31b532e9602ad0fd81aba6db1207b7c26c16fc5997f526cea95aa87"
+            }
+          }
+        },
+        {
+          "accountId": "166937875",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9165848393",
+            "teamId": "10241688",
+            "startedAt": "2026-12-24T14:51:15.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "166937875",
+            "cached": false,
+            "status": "read",
+            "name": "三島 由紀夫",
+            "source": {
+              "endpoint": "/players/166937875",
+              "fetchedAt": "2026-12-24T19:55:27.790Z",
+              "payloadSha256": "2baa559800346cee65238fe05917e97a5bb621e501d1efeca013a1437e21928c"
+            }
+          }
+        },
+        {
+          "accountId": "213543897",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9165848393",
+            "teamId": "10241688",
+            "startedAt": "2026-12-24T14:51:15.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "213543897",
+            "cached": false,
+            "status": "read",
+            "name": "сука я бы жил!",
+            "source": {
+              "endpoint": "/players/213543897",
+              "fetchedAt": "2026-12-24T19:55:29.167Z",
+              "payloadSha256": "62668214308169310d7aba6b17e3d48d9ff02fe9847b26da4ad376bd6c8e65a7"
+            }
+          }
+        },
+        {
+          "accountId": "145638195",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9165848393",
+            "teamId": "10241688",
+            "startedAt": "2026-12-24T14:51:15.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "145638195",
+            "cached": false,
+            "status": "read",
+            "name": "Пиво",
+            "source": {
+              "endpoint": "/players/145638195",
+              "fetchedAt": "2026-12-24T19:55:30.486Z",
+              "payloadSha256": "6f7f282f183ec262b6aef50de5d4c5cbf82136d919fb722a80f6026ff9cd515e"
+            }
+          }
+        },
+        {
+          "accountId": "86785083",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9165848393",
+            "teamId": "10241688",
+            "startedAt": "2026-12-24T14:51:15.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "86785083",
+            "cached": false,
+            "status": "read",
+            "name": "master_sprite",
+            "source": {
+              "endpoint": "/players/86785083",
+              "fetchedAt": "2026-12-24T19:55:31.840Z",
+              "payloadSha256": "18a0efd5cd8fe62cf3049730f884a55dbef63e04e55c61d9ee39f8676a4c96ec"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "AfterLife",
+          "providerPlayerId": "9454",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": [
+            {
+              "accountId": "86785083",
+              "checkedAt": "2026-12-24T03:20:47.725+03:00"
+            }
+          ]
+        },
+        {
+          "name": "YuraPivo",
+          "providerPlayerId": "67836",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "mary_day",
+          "providerPlayerId": "69581",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Koma Club",
+        "fives": 1,
+        "players": [
+          {
+            "name": "AfterLife",
+            "labels": [
+              {
+                "accountId": "86785083",
+                "name": "AfterLife",
+                "source": "steam_alias",
+                "observedAt": "2026-12-24T00:20:47.725Z"
+              }
+            ]
+          },
+          {
+            "name": "YuraPivo",
+            "labels": []
+          },
+          {
+            "name": "mary_day",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "Daxak Club",
+      "participants": [
+        {
+          "accountId": "1674223965",
+          "registry": [],
+          "maps": 10,
+          "lastMap": {
+            "id": "9163360440",
+            "teamId": "10241769",
+            "startedAt": "2026-12-23T11:38:58.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T12:42:23.417Z",
+              "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+            }
+          },
+          "profile": {
+            "accountId": "1674223965",
+            "cached": false,
+            "status": "read",
+            "name": "hostage of perfection",
+            "source": {
+              "endpoint": "/players/1674223965",
+              "fetchedAt": "2026-12-24T19:55:33.184Z",
+              "payloadSha256": "166a28464d57fcb79ada3d7a11476c40a64f4c3956c07088dafeb9e3042a72e0"
+            }
+          }
+        },
+        {
+          "accountId": "1337215347",
+          "registry": [],
+          "maps": 10,
+          "lastMap": {
+            "id": "9163360440",
+            "teamId": "10241769",
+            "startedAt": "2026-12-23T11:38:58.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T12:42:23.417Z",
+              "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+            }
+          },
+          "profile": {
+            "accountId": "1337215347",
+            "cached": false,
+            "status": "read",
+            "name": "ёмаё",
+            "source": {
+              "endpoint": "/players/1337215347",
+              "fetchedAt": "2026-12-24T19:55:34.545Z",
+              "payloadSha256": "350527b5a3d80c63812b76e3bdba48a1d37051c8d7ca069f881a4e5dcab75dfa"
+            }
+          }
+        },
+        {
+          "accountId": "314385372",
+          "registry": [],
+          "maps": 10,
+          "lastMap": {
+            "id": "9163360440",
+            "teamId": "10241769",
+            "startedAt": "2026-12-23T11:38:58.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T12:42:23.417Z",
+              "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+            }
+          },
+          "profile": {
+            "accountId": "314385372",
+            "cached": false,
+            "status": "read",
+            "name": "overthinking.#💢",
+            "source": {
+              "endpoint": "/players/314385372",
+              "fetchedAt": "2026-12-24T19:55:35.909Z",
+              "payloadSha256": "10d3dd5ce6a4f7b541a14402b815ef81e1b1cc1fd1113f7592f89a97edf293a9"
+            }
+          }
+        },
+        {
+          "accountId": "154921394",
+          "registry": [
+            "GrOOm"
+          ],
+          "maps": 10,
+          "lastMap": {
+            "id": "9163360440",
+            "teamId": "10241769",
+            "startedAt": "2026-12-23T11:38:58.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T12:42:23.417Z",
+              "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+            }
+          },
+          "profile": {
+            "accountId": "154921394",
+            "cached": false,
+            "status": "read",
+            "name": "GrOOm",
+            "source": {
+              "endpoint": "/players/154921394",
+              "fetchedAt": "2026-12-24T19:55:37.248Z",
+              "payloadSha256": "14d717fec414d479ca2b71ce05750364a55412b2407b7d919d6ded7bb336f064"
+            }
+          }
+        },
+        {
+          "accountId": "177411785",
+          "registry": [
+            "Daxao"
+          ],
+          "maps": 10,
+          "lastMap": {
+            "id": "9163360440",
+            "teamId": "10241769",
+            "startedAt": "2026-12-23T11:38:58.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T12:42:23.417Z",
+              "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+            }
+          },
+          "profile": {
+            "accountId": "177411785",
+            "cached": false,
+            "status": "read",
+            "name": "Daxao",
+            "source": {
+              "endpoint": "/players/177411785",
+              "fetchedAt": "2026-12-24T19:55:38.609Z",
+              "payloadSha256": "73538f6c8a07aba0f67f501f5b08313052cb6e56dc6b0d74ab9b3e808a8102f7"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "Daxak",
+          "providerPlayerId": "15395",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "Нексюша",
+          "providerPlayerId": "61992",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "Unique",
+          "providerPlayerId": "66169",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "rouszztrash",
+          "providerPlayerId": "69578",
+          "stage": "22708",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Daxak Club",
+        "fives": 1,
+        "players": [
+          {
+            "name": "Daxak",
+            "labels": []
+          },
+          {
+            "name": "Нексюша",
+            "labels": []
+          },
+          {
+            "name": "Unique",
+            "labels": []
+          },
+          {
+            "name": "rouszztrash",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "GPK Club",
+      "participants": [
+        {
+          "accountId": "1813002283",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9166184287",
+            "teamId": "10241728",
+            "startedAt": "2026-12-24T17:26:17.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T18:42:23.247Z",
+              "payloadSha256": "03c6f3fc2d897ac662caf2719d68af5dedc57858d3f05dd62ae6c8a9c6002f5c"
+            }
+          },
+          "profile": null
+        },
+        {
+          "accountId": "480412663",
+          "registry": [
+            "gpk~"
+          ],
+          "maps": 9,
+          "lastMap": {
+            "id": "9166184287",
+            "teamId": "10241728",
+            "startedAt": "2026-12-24T17:26:17.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T18:42:23.247Z",
+              "payloadSha256": "03c6f3fc2d897ac662caf2719d68af5dedc57858d3f05dd62ae6c8a9c6002f5c"
+            }
+          },
+          "profile": {
+            "accountId": "480412663",
+            "cached": false,
+            "status": "read",
+            "name": "gpk~",
+            "source": {
+              "endpoint": "/players/480412663",
+              "fetchedAt": "2026-12-24T19:55:39.965Z",
+              "payloadSha256": "65c8edda68e968e840fe28bb47d399dd5360007ac8b03655d407f282b20b8f17"
+            }
+          }
+        },
+        {
+          "accountId": "163412639",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9166184287",
+            "teamId": "10241728",
+            "startedAt": "2026-12-24T17:26:17.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T18:42:23.247Z",
+              "payloadSha256": "03c6f3fc2d897ac662caf2719d68af5dedc57858d3f05dd62ae6c8a9c6002f5c"
+            }
+          },
+          "profile": {
+            "accountId": "163412639",
+            "cached": false,
+            "status": "read",
+            "name": "SEVER",
+            "source": {
+              "endpoint": "/players/163412639",
+              "fetchedAt": "2026-12-24T19:55:41.314Z",
+              "payloadSha256": "077b8a13a935bad6b1fcda2dbea1eaeb60771c3dc8675568992f7e381fdf7bca"
+            }
+          }
+        },
+        {
+          "accountId": "1115202362",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9166184287",
+            "teamId": "10241728",
+            "startedAt": "2026-12-24T17:26:17.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T18:42:23.247Z",
+              "payloadSha256": "03c6f3fc2d897ac662caf2719d68af5dedc57858d3f05dd62ae6c8a9c6002f5c"
+            }
+          },
+          "profile": {
+            "accountId": "1115202362",
+            "cached": false,
+            "status": "read",
+            "name": "вероничка",
+            "source": {
+              "endpoint": "/players/1115202362",
+              "fetchedAt": "2026-12-24T19:55:42.646Z",
+              "payloadSha256": "6b5826c3956c515b3f5923d83bd31b651a5b749292323518068a3f009f784f27"
+            }
+          }
+        },
+        {
+          "accountId": "114142900",
+          "registry": [],
+          "maps": 9,
+          "lastMap": {
+            "id": "9166184287",
+            "teamId": "10241728",
+            "startedAt": "2026-12-24T17:26:17.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T18:42:23.247Z",
+              "payloadSha256": "03c6f3fc2d897ac662caf2719d68af5dedc57858d3f05dd62ae6c8a9c6002f5c"
+            }
+          },
+          "profile": {
+            "accountId": "114142900",
+            "cached": false,
+            "status": "read",
+            "name": "firefly on my grave",
+            "source": {
+              "endpoint": "/players/114142900",
+              "fetchedAt": "2026-12-24T19:55:44.006Z",
+              "payloadSha256": "c0250e23007105bd6c9efc6d9bb8d710ba82125203ddcf60bb6e95877c79f0c6"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "Gaethje",
+          "providerPlayerId": "21079",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "poisonika",
+          "providerPlayerId": "69577",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "GPK Club",
+        "fives": 1,
+        "players": [
+          {
+            "name": "Gaethje",
+            "labels": []
+          },
+          {
+            "name": "poisonika",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "Recrent Club",
+      "participants": [
+        {
+          "accountId": "155162307",
+          "registry": [
+            "Smiling Knight"
+          ],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164239377",
+            "teamId": "10241776",
+            "startedAt": "2026-12-23T18:21:37.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T19:42:23.095Z",
+              "payloadSha256": "550ff2ac7736a48b6338a29f0c75742525bc180f520b5f84f8e655e0d5e80cc0"
+            }
+          },
+          "profile": {
+            "accountId": "155162307",
+            "cached": false,
+            "status": "read",
+            "name": "Smiling Knight",
+            "source": {
+              "endpoint": "/players/155162307",
+              "fetchedAt": "2026-12-24T19:55:45.376Z",
+              "payloadSha256": "62f29618ba66508a569e5c39160d80b4d1e1fd7e2f66c570dbcf7ff0ee33c7da"
+            }
+          }
+        },
+        {
+          "accountId": "113589506",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164239377",
+            "teamId": "10241776",
+            "startedAt": "2026-12-23T18:21:37.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T19:42:23.095Z",
+              "payloadSha256": "550ff2ac7736a48b6338a29f0c75742525bc180f520b5f84f8e655e0d5e80cc0"
+            }
+          },
+          "profile": null
+        },
+        {
+          "accountId": "147408273",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164239377",
+            "teamId": "10241776",
+            "startedAt": "2026-12-23T18:21:37.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T19:42:23.095Z",
+              "payloadSha256": "550ff2ac7736a48b6338a29f0c75742525bc180f520b5f84f8e655e0d5e80cc0"
+            }
+          },
+          "profile": {
+            "accountId": "147408273",
+            "cached": false,
+            "status": "read",
+            "name": "kolya_kaban68",
+            "source": {
+              "endpoint": "/players/147408273",
+              "fetchedAt": "2026-12-24T19:55:46.710Z",
+              "payloadSha256": "78ea99a7f2ebc3f0097db0927297fc8f2058c1ac33992bfbe977853c9963b1e4"
+            }
+          }
+        },
+        {
+          "accountId": "1057776020",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164239377",
+            "teamId": "10241776",
+            "startedAt": "2026-12-23T18:21:37.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T19:42:23.095Z",
+              "payloadSha256": "550ff2ac7736a48b6338a29f0c75742525bc180f520b5f84f8e655e0d5e80cc0"
+            }
+          },
+          "profile": {
+            "accountId": "1057776020",
+            "cached": false,
+            "status": "read",
+            "name": "Shi Tsu pact",
+            "source": {
+              "endpoint": "/players/1057776020",
+              "fetchedAt": "2026-12-24T19:55:48.048Z",
+              "payloadSha256": "bcdf46893c3b77eefb595bf060842e24c939fbfb669af25ad6d3e2aa976c1d24"
+            }
+          }
+        },
+        {
+          "accountId": "49292857",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164239377",
+            "teamId": "10241776",
+            "startedAt": "2026-12-23T18:21:37.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-23T19:42:23.095Z",
+              "payloadSha256": "550ff2ac7736a48b6338a29f0c75742525bc180f520b5f84f8e655e0d5e80cc0"
+            }
+          },
+          "profile": {
+            "accountId": "49292857",
+            "cached": false,
+            "status": "read",
+            "name": "Omae",
+            "source": {
+              "endpoint": "/players/49292857",
+              "fetchedAt": "2026-12-24T19:55:49.411Z",
+              "payloadSha256": "919597b11fafd72e9678b948027ee32f55e133ac464d6662f05557f203ada60f"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "ktAmOp",
+          "providerPlayerId": "39741",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "Earthq",
+          "providerPlayerId": "59037",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": [
+            {
+              "accountId": "1057776020",
+              "checkedAt": "2026-12-24T02:06:44.339+03:00"
+            }
+          ]
+        },
+        {
+          "name": "nosense",
+          "providerPlayerId": "62492",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Recrent Club",
+        "fives": 1,
+        "players": [
+          {
+            "name": "ktAmOp",
+            "labels": []
+          },
+          {
+            "name": "Earthq",
+            "labels": [
+              {
+                "accountId": "1057776020",
+                "name": "Earthq",
+                "source": "steam_alias",
+                "observedAt": "2026-12-23T23:06:44.339Z"
+              }
+            ]
+          },
+          {
+            "name": "nosense",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "Rostikfacekid Club",
+      "participants": [
+        {
+          "accountId": "300504856",
+          "registry": [],
+          "maps": 11,
+          "lastMap": {
+            "id": "9165777206",
+            "teamId": "10240261",
+            "startedAt": "2026-12-24T14:20:24.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "300504856",
+            "cached": false,
+            "status": "read",
+            "name": "зомби курят растения",
+            "source": {
+              "endpoint": "/players/300504856",
+              "fetchedAt": "2026-12-24T19:55:50.756Z",
+              "payloadSha256": "2495bce94e57a0d6061e4a80a807e17c573b52dca02dba0476e6811a23e40edb"
+            }
+          }
+        },
+        {
+          "accountId": "1296693692",
+          "registry": [],
+          "maps": 11,
+          "lastMap": {
+            "id": "9165777206",
+            "teamId": "10240261",
+            "startedAt": "2026-12-24T14:20:24.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "1296693692",
+            "cached": false,
+            "status": "read",
+            "name": "1234игрок",
+            "source": {
+              "endpoint": "/players/1296693692",
+              "fetchedAt": "2026-12-24T19:55:52.123Z",
+              "payloadSha256": "89fdf60fa2641db069c8a3b8a9aa7d95439fb104faa27551a48835b699fbb990"
+            }
+          }
+        },
+        {
+          "accountId": "194979527",
+          "registry": [
+            "shigetsu"
+          ],
+          "maps": 11,
+          "lastMap": {
+            "id": "9165777206",
+            "teamId": "10240261",
+            "startedAt": "2026-12-24T14:20:24.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "194979527",
+            "cached": false,
+            "status": "read",
+            "name": "shigetsu",
+            "source": {
+              "endpoint": "/players/194979527",
+              "fetchedAt": "2026-12-24T19:55:53.508Z",
+              "payloadSha256": "57d1d75354e392c066c0f40fc0cc1da20b7366e7f58cd782ea0e2bc41d1342d6"
+            }
+          }
+        },
+        {
+          "accountId": "910596685",
+          "registry": [],
+          "maps": 11,
+          "lastMap": {
+            "id": "9165777206",
+            "teamId": "10240261",
+            "startedAt": "2026-12-24T14:20:24.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "910596685",
+            "cached": false,
+            "status": "read",
+            "name": "good_mma",
+            "source": {
+              "endpoint": "/players/910596685",
+              "fetchedAt": "2026-12-24T19:55:54.814Z",
+              "payloadSha256": "bc4c4d160cd7b5febbf0a9c183258f827f64c59123eb8655416d0fa84fae8537"
+            }
+          }
+        },
+        {
+          "accountId": "191734430",
+          "registry": [],
+          "maps": 11,
+          "lastMap": {
+            "id": "9165777206",
+            "teamId": "10240261",
+            "startedAt": "2026-12-24T14:20:24.000Z",
+            "source": {
+              "provider": "opendota",
+              "fetchedAt": "2026-12-24T16:42:26.238Z",
+              "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+            }
+          },
+          "profile": {
+            "accountId": "191734430",
+            "cached": false,
+            "status": "read",
+            "name": "noki4ngel",
+            "source": {
+              "endpoint": "/players/191734430",
+              "fetchedAt": "2026-12-24T19:55:56.174Z",
+              "payloadSha256": "2d19236de776513dc72bcdf0bf59c8c998b1b6a2328956fa62be1f9f108f2dec"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "Avice",
+          "providerPlayerId": "59023",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "MMA",
+          "providerPlayerId": "59104",
+          "stage": "22707",
+          "profileMatches": [
+            "910596685"
+          ],
+          "steamMatches": [
+            {
+              "accountId": "910596685",
+              "checkedAt": "2026-12-24T03:15:47.292+03:00"
+            }
+          ]
+        },
+        {
+          "name": "uglyfacekid",
+          "providerPlayerId": "62450",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "blindzone",
+          "providerPlayerId": "62451",
+          "stage": "22707",
+          "profileMatches": [],
+          "steamMatches": [
+            {
+              "accountId": "300504856",
+              "checkedAt": "2026-12-24T03:12:43.197+03:00"
+            }
+          ]
+        }
+      ],
+      "formCheck": {
+        "team": "Rostikfacekid Club",
+        "fives": 1,
+        "players": [
+          {
+            "name": "Avice",
+            "labels": []
+          },
+          {
+            "name": "MMA",
+            "labels": [
+              {
+                "accountId": "910596685",
+                "name": "MMA",
+                "source": "steam_alias",
+                "observedAt": "2026-12-24T00:15:47.292Z"
+              }
+            ]
+          },
+          {
+            "name": "uglyfacekid",
+            "labels": []
+          },
+          {
+            "name": "blindzone",
+            "labels": [
+              {
+                "accountId": "300504856",
+                "name": "blindzone",
+                "source": "steam_alias",
+                "observedAt": "2026-12-24T00:12:43.197Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "team": "Resp Gaming",
+      "participants": [
+        {
+          "accountId": "1101855381",
+          "registry": [
+            "Kismet"
+          ],
+          "maps": 16,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "10252235",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": null
+        },
+        {
+          "accountId": "137895298",
+          "registry": [
+            "ButterflyEffect"
+          ],
+          "maps": 16,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "10252235",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "137895298",
+            "cached": false,
+            "status": "read",
+            "name": "ButterflyEffect",
+            "source": {
+              "endpoint": "/players/137895298",
+              "fetchedAt": "2026-12-24T19:55:57.545Z",
+              "payloadSha256": "ed3628185ef78ca21653ef1f403529a80f5bc2e3014d0bfbc8d1a4e58e8886e1"
+            }
+          }
+        },
+        {
+          "accountId": "165178538",
+          "registry": [
+            "ss"
+          ],
+          "maps": 5,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "10252235",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "165178538",
+            "cached": false,
+            "status": "read",
+            "name": "ss",
+            "source": {
+              "endpoint": "/players/165178538",
+              "fetchedAt": "2026-12-24T19:55:58.899Z",
+              "payloadSha256": "0f37957a6678bf9d317b034ecddb09cb5680ffd995493d35daa53fcfcaa9f58d"
+            }
+          }
+        },
+        {
+          "accountId": "303615577",
+          "registry": [
+            "Jy"
+          ],
+          "maps": 16,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "10252235",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "303615577",
+            "cached": false,
+            "status": "read",
+            "name": "Jy",
+            "source": {
+              "endpoint": "/players/303615577",
+              "fetchedAt": "2026-12-24T19:56:00.256Z",
+              "payloadSha256": "28c516661e579f8869a8c548a44ecf20eaf0b4dc48400821dcf1c52e303f8ee3"
+            }
+          }
+        },
+        {
+          "accountId": "97822451",
+          "registry": [
+            "Juju"
+          ],
+          "maps": 16,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "10252235",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "97822451",
+            "cached": false,
+            "status": "read",
+            "name": "Juju",
+            "source": {
+              "endpoint": "/players/97822451",
+              "fetchedAt": "2026-12-24T19:56:01.629Z",
+              "payloadSha256": "5ede4196dd436c2418de4297369ae7aefe2c4b85f6f985c5532700802ed6b89f"
+            }
+          }
+        },
+        {
+          "accountId": "152095304",
+          "registry": [],
+          "maps": 11,
+          "lastMap": {
+            "id": "9151560250",
+            "teamId": "10252235",
+            "startedAt": "2026-12-18T08:40:59.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1180020",
+              "fetchedAt": "2026-12-23T23:12:28.963Z",
+              "payloadSha256": "7ec1a3b9e1e94e5f25b25c419dd7725174dba5cba048d17c9eedde88247ac843",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "152095304",
+            "cached": false,
+            "status": "read",
+            "name": "peanut",
+            "source": {
+              "endpoint": "/players/152095304",
+              "fetchedAt": "2026-12-24T19:56:02.984Z",
+              "payloadSha256": "d1e741973f4f94abf457e80aabdeb1ebd7f90166bc842e0162f04c9c2f12ac7b"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "生死",
+          "providerPlayerId": "30575",
+          "stage": "22648",
+          "profileMatches": [],
+          "steamMatches": [
+            {
+              "accountId": "165178538",
+              "checkedAt": "2026-12-24T02:33:47.16+03:00"
+            }
+          ]
+        },
+        {
+          "name": "Crash",
+          "providerPlayerId": "52474",
+          "stage": "22648",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Resp Gaming",
+        "fives": 2,
+        "players": [
+          {
+            "name": "生死",
+            "labels": [
+              {
+                "accountId": "165178538",
+                "name": "生死",
+                "source": "steam_alias",
+                "observedAt": "2026-12-23T23:33:47.160Z"
+              }
+            ]
+          },
+          {
+            "name": "Crash",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "Cloud Rising",
+      "participants": [
+        {
+          "accountId": "373667079",
+          "registry": [
+            "Yumeyume-"
+          ],
+          "maps": 14,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "9886289",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "373667079",
+            "cached": false,
+            "status": "read",
+            "name": "Yumeyume-",
+            "source": {
+              "endpoint": "/players/373667079",
+              "fetchedAt": "2026-12-24T19:56:04.341Z",
+              "payloadSha256": "b5db558e2bf3c76336f7ae75d8f0314422883fed32d04e543e8728884182ae7d"
+            }
+          }
+        },
+        {
+          "accountId": "355409883",
+          "registry": [],
+          "maps": 14,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "9886289",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "355409883",
+            "cached": false,
+            "status": "read",
+            "name": "毁灭",
+            "source": {
+              "endpoint": "/players/355409883",
+              "fetchedAt": "2026-12-24T19:56:05.700Z",
+              "payloadSha256": "aee9db73d325c6ce835725ceec558ba0847f6876f7727e881ab61180f4bca33d"
+            }
+          }
+        },
+        {
+          "accountId": "307291170",
+          "registry": [
+            "Q7"
+          ],
+          "maps": 14,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "9886289",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "307291170",
+            "cached": false,
+            "status": "read",
+            "name": "Q7",
+            "source": {
+              "endpoint": "/players/307291170",
+              "fetchedAt": "2026-12-24T19:56:07.048Z",
+              "payloadSha256": "b342e2bf2b84df81f3c616508f7a4f1bd7fa27a3049d7cc21433a062d6f40c5b"
+            }
+          }
+        },
+        {
+          "accountId": "435460860",
+          "registry": [
+            "根"
+          ],
+          "maps": 14,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "9886289",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": {
+            "accountId": "435460860",
+            "cached": false,
+            "status": "read",
+            "name": "根",
+            "source": {
+              "endpoint": "/players/435460860",
+              "fetchedAt": "2026-12-24T19:56:08.455Z",
+              "payloadSha256": "9dc55a4e3b62f9262134bacb2188d2b9b8cb2b57827c91b622109f0666db52e7"
+            }
+          }
+        },
+        {
+          "accountId": "191597529",
+          "registry": [
+            "Q"
+          ],
+          "maps": 14,
+          "lastMap": {
+            "id": "9160874240",
+            "teamId": "9886289",
+            "startedAt": "2026-12-22T06:24:32.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20277",
+              "seriesId": "1181192",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+              "scope": "league_roster_only"
+            }
+          },
+          "profile": null
+        }
+      ],
+      "players": [
+        {
+          "name": "根性 Nanami",
+          "providerPlayerId": "52541",
+          "stage": "22648",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "N1nelie",
+          "providerPlayerId": "57770",
+          "stage": "22648",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Cloud Rising",
+        "fives": 1,
+        "players": [
+          {
+            "name": "根性 Nanami",
+            "labels": []
+          },
+          {
+            "name": "N1nelie",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "Eclipse",
+      "participants": [
+        {
+          "accountId": "340701445",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164112351",
+            "teamId": "10382117",
+            "startedAt": "2026-12-23T17:20:25.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181522",
+              "fetchedAt": "2026-12-24T14:12:39.735Z",
+              "payloadSha256": "6861c061fa11fb0dd8db00c43f4c4de71ef57087ec2514d262e5ebe3aa393680",
+              "scope": "roster_review_only",
+              "fixtureId": "1885051"
+            }
+          },
+          "profile": null
+        },
+        {
+          "accountId": "107013189",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164112351",
+            "teamId": "10382117",
+            "startedAt": "2026-12-23T17:20:25.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181522",
+              "fetchedAt": "2026-12-24T14:12:39.735Z",
+              "payloadSha256": "6861c061fa11fb0dd8db00c43f4c4de71ef57087ec2514d262e5ebe3aa393680",
+              "scope": "roster_review_only",
+              "fixtureId": "1885051"
+            }
+          },
+          "profile": {
+            "accountId": "107013189",
+            "cached": false,
+            "status": "read",
+            "name": "Egoisto",
+            "source": {
+              "endpoint": "/players/107013189",
+              "fetchedAt": "2026-12-24T19:56:09.782Z",
+              "payloadSha256": "89eddd0226134bb13e41bebb4520f6010433c229f9dd0c940575cb2707ea195c"
+            }
+          }
+        },
+        {
+          "accountId": "309345956",
+          "registry": [
+            "Volshebnik"
+          ],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164112351",
+            "teamId": "10382117",
+            "startedAt": "2026-12-23T17:20:25.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181522",
+              "fetchedAt": "2026-12-24T14:12:39.735Z",
+              "payloadSha256": "6861c061fa11fb0dd8db00c43f4c4de71ef57087ec2514d262e5ebe3aa393680",
+              "scope": "roster_review_only",
+              "fixtureId": "1885051"
+            }
+          },
+          "profile": {
+            "accountId": "309345956",
+            "cached": false,
+            "status": "read",
+            "name": "Volshebnik",
+            "source": {
+              "endpoint": "/players/309345956",
+              "fetchedAt": "2026-12-24T19:56:11.116Z",
+              "payloadSha256": "411a118026107da3ec39aaa4aa729cce28c8b458d7f82557e4c11faf99fea30d"
+            }
+          }
+        },
+        {
+          "accountId": "71966310",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164112351",
+            "teamId": "10382117",
+            "startedAt": "2026-12-23T17:20:25.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181522",
+              "fetchedAt": "2026-12-24T14:12:39.735Z",
+              "payloadSha256": "6861c061fa11fb0dd8db00c43f4c4de71ef57087ec2514d262e5ebe3aa393680",
+              "scope": "roster_review_only",
+              "fixtureId": "1885051"
+            }
+          },
+          "profile": {
+            "accountId": "71966310",
+            "cached": false,
+            "status": "read",
+            "name": "Yurecnumber1",
+            "source": {
+              "endpoint": "/players/71966310",
+              "fetchedAt": "2026-12-24T19:56:12.475Z",
+              "payloadSha256": "26191cf720a78d5d32b369c5fda0e13f211bd13c06292d23a62d2c0411f1e3b8"
+            }
+          }
+        },
+        {
+          "accountId": "1806140917",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9164112351",
+            "teamId": "10382117",
+            "startedAt": "2026-12-23T17:20:25.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181522",
+              "fetchedAt": "2026-12-24T14:12:39.735Z",
+              "payloadSha256": "6861c061fa11fb0dd8db00c43f4c4de71ef57087ec2514d262e5ebe3aa393680",
+              "scope": "roster_review_only",
+              "fixtureId": "1885051"
+            }
+          },
+          "profile": {
+            "accountId": "1806140917",
+            "cached": false,
+            "status": "read",
+            "name": "aragotto-",
+            "source": {
+              "endpoint": "/players/1806140917",
+              "fetchedAt": "2026-12-24T19:56:13.888Z",
+              "payloadSha256": "556cc7a3bcbf8a944c9d0334d5670804dfa0a86a8a3cbaf7c3d964f7adb0d8d5"
+            }
+          }
+        }
+      ],
+      "players": [
+        {
+          "name": "Thedarkestwne",
+          "providerPlayerId": "68353",
+          "stage": "22704",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "unknownslayer",
+          "providerPlayerId": "69575",
+          "stage": "22704",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "noragami aragotto",
+          "providerPlayerId": "69576",
+          "stage": "22704",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Eclipse",
+        "fives": 1,
+        "players": [
+          {
+            "name": "Thedarkestwne",
+            "labels": []
+          },
+          {
+            "name": "unknownslayer",
+            "labels": []
+          },
+          {
+            "name": "noragami aragotto",
+            "labels": []
+          }
+        ]
+      }
+    },
+    {
+      "team": "Troll Division",
+      "participants": [
+        {
+          "accountId": "1599596492",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9163209630",
+            "teamId": "10355981",
+            "startedAt": "2026-12-23T09:57:06.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181412",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "payloadSha256": "dae852489df57a2c3144a5c307c34d95856bf7967911be5617b3d9a41247fd76",
+              "scope": "roster_review_only",
+              "fixtureId": "1885050"
+            }
+          },
+          "profile": {
+            "accountId": "1599596492",
+            "cached": false,
+            "status": "read",
+            "name": "we are all trash",
+            "source": {
+              "endpoint": "/players/1599596492",
+              "fetchedAt": "2026-12-24T19:56:15.228Z",
+              "payloadSha256": "eda26729749d4f21997bc828d46d547a98fc9690da6a3fc886f31e4f96e9ff2b"
+            }
+          }
+        },
+        {
+          "accountId": "1140134683",
+          "registry": [
+            "smertin"
+          ],
+          "maps": 8,
+          "lastMap": {
+            "id": "9163209630",
+            "teamId": "10355981",
+            "startedAt": "2026-12-23T09:57:06.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181412",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "payloadSha256": "dae852489df57a2c3144a5c307c34d95856bf7967911be5617b3d9a41247fd76",
+              "scope": "roster_review_only",
+              "fixtureId": "1885050"
+            }
+          },
+          "profile": null
+        },
+        {
+          "accountId": "165390194",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9163209630",
+            "teamId": "10355981",
+            "startedAt": "2026-12-23T09:57:06.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181412",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "payloadSha256": "dae852489df57a2c3144a5c307c34d95856bf7967911be5617b3d9a41247fd76",
+              "scope": "roster_review_only",
+              "fixtureId": "1885050"
+            }
+          },
+          "profile": {
+            "accountId": "165390194",
+            "cached": false,
+            "status": "read",
+            "name": "SEA SHEPHERD",
+            "source": {
+              "endpoint": "/players/165390194",
+              "fetchedAt": "2026-12-24T19:56:16.580Z",
+              "payloadSha256": "839238b653129a5c07bac66d45ce557ab337f04bbe03597a091823c2b75258c1"
+            }
+          }
+        },
+        {
+          "accountId": "1060950662",
+          "registry": [],
+          "maps": 8,
+          "lastMap": {
+            "id": "9163209630",
+            "teamId": "10355981",
+            "startedAt": "2026-12-23T09:57:06.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181412",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "payloadSha256": "dae852489df57a2c3144a5c307c34d95856bf7967911be5617b3d9a41247fd76",
+              "scope": "roster_review_only",
+              "fixtureId": "1885050"
+            }
+          },
+          "profile": {
+            "accountId": "1060950662",
+            "cached": false,
+            "status": "read",
+            "name": "йоу",
+            "source": {
+              "endpoint": "/players/1060950662",
+              "fetchedAt": "2026-12-24T19:56:17.924Z",
+              "payloadSha256": "09580ef6394654815f38fcf3d8873bd91645f8301aa8ea903ef87047dfb6c44b"
+            }
+          }
+        },
+        {
+          "accountId": "228516683",
+          "registry": [
+            "Dominic"
+          ],
+          "maps": 8,
+          "lastMap": {
+            "id": "9163209630",
+            "teamId": "10355981",
+            "startedAt": "2026-12-23T09:57:06.000Z",
+            "source": {
+              "provider": "valve",
+              "leagueId": "20212",
+              "seriesId": "1181412",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "payloadSha256": "dae852489df57a2c3144a5c307c34d95856bf7967911be5617b3d9a41247fd76",
+              "scope": "roster_review_only",
+              "fixtureId": "1885050"
+            }
+          },
+          "profile": null
+        }
+      ],
+      "players": [
+        {
+          "name": "Dinozavrik",
+          "providerPlayerId": "33880",
+          "stage": "22704",
+          "profileMatches": [],
+          "steamMatches": [
+            {
+              "accountId": "165390194",
+              "checkedAt": "2026-12-24T02:32:47.1+03:00"
+            }
+          ]
+        },
+        {
+          "name": "Supremacy",
+          "providerPlayerId": "56139",
+          "stage": "22704",
+          "profileMatches": [],
+          "steamMatches": []
+        },
+        {
+          "name": "mikio`sora",
+          "providerPlayerId": "69142",
+          "stage": "22704",
+          "profileMatches": [],
+          "steamMatches": []
+        }
+      ],
+      "formCheck": {
+        "team": "Troll Division",
+        "fives": 1,
+        "players": [
+          {
+            "name": "Dinozavrik",
+            "labels": [
+              {
+                "accountId": "165390194",
+                "name": "Dinozavrik",
+                "source": "steam_alias",
+                "observedAt": "2026-12-23T23:32:47.100Z"
+              }
+            ]
+          },
+          {
+            "name": "Supremacy",
+            "labels": []
+          },
+          {
+            "name": "mikio`sora",
+            "labels": []
+          }
+        ]
+      }
+    }
+  ],
+  "queue": {
+    "checkedAt": "2026-12-24T22:58:27.736543+03:00",
+    "records": 43,
+    "states": {
+      "no_match": 30,
+      "matched": 13
+    },
+    "allFresh": true,
+    "paused": false
+  }
+}
