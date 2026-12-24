@@ -1,0 +1,1939 @@
+{
+  "format": "team-roster-consolidation-v1",
+  "checkedAt": "2026-12-24T20:23:53.434Z",
+  "authorityCheckedAt": "2026-12-24T23:19:18.727555+03:00",
+  "summary": {
+    "teams": 11,
+    "players": 55,
+    "confirmed": 1,
+    "singleHints": 26,
+    "unresolved": 28,
+    "completeCandidateFives": 0,
+    "conflicts": 0
+  },
+  "evidence": [
+    {
+      "path": "docs/evidence/catalogue-alias-coverage-20261224.json",
+      "sha256": "37b066c6162bd37a5cbb08bdf0edb04eaabac45edd8bbc9c55135d414d5aeb59"
+    },
+    {
+      "path": "docs/evidence/remaining-roster-fresh-review-20261224.json",
+      "sha256": "ff6f8ee69e9ee5daeb1d481774a19dd426c3d31963e6a34a8ba2c88652ac24df"
+    },
+    {
+      "path": "docs/evidence/remaining-roster-map-review-20261224.json",
+      "sha256": "058b7eab9124abd9d16d8fceab6a1d6271f7e66262966af2e11151fdf42fd9f5"
+    },
+    {
+      "path": "docs/evidence/individual-roster-search-20261224.json",
+      "sha256": "639f50b0cc3be79ee0b2fff29ba06f8db7550f15ee7bffbec23fa78b67fad3e4"
+    },
+    {
+      "path": "docs/evidence/participant-profiles-20261224.json",
+      "sha256": "c293e651428907ca402e0bb5c41a245b023a42cc5ce3d07eb3f733381a732729"
+    },
+    {
+      "path": "docs/evidence/participant-stratz-review-20261224.json",
+      "sha256": "4042f322839078f2abd07e80f0e88c78da3b9736751da835d30a8fd19c24fb32"
+    }
+  ],
+  "limitation": "Map support and nickname observations are owner review hints. Current rosters and saved links were reread; map and profile evidence remains frozen to the dated source observations. No identities or lineups saved.",
+  "teams": [
+    {
+      "stage": "22708",
+      "team": "139811",
+      "name": "Koma Club",
+      "rosterSha256": "3c2501937ff3ecdb35bf5390c0905a683c0595df7a07489c13f4324c9d5726a1",
+      "rosterFetchedAt": "2026-12-24T20:09:20.582Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:09:20.693807+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 3,
+      "unresolved": 2,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "9454",
+          "name": "AfterLife",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 21,
+          "catalogueCandidateIds": [
+            "173551291",
+            "1113272048",
+            "351459052",
+            "995230936",
+            "407563520",
+            "161702298",
+            "790076773",
+            "148057324",
+            "81563853",
+            "986728336",
+            "113260601",
+            "62112655",
+            "428811744",
+            "93264891",
+            "150109595",
+            "1027630427",
+            "312703650",
+            "413173274",
+            "147147809",
+            "418183843",
+            "216513233"
+          ],
+          "supported": [
+            {
+              "accountId": "86785083",
+              "bases": [
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241688",
+                  "leagueId": "20680",
+                  "mapId": "9165848393",
+                  "startedAt": "2026-12-24T14:51:15.000Z",
+                  "fetchedAt": "2026-12-24T16:42:26.238Z",
+                  "maps": 9
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "25377",
+          "name": "Koma",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "165671428"
+          ],
+          "supported": [
+            {
+              "accountId": "165671428",
+              "bases": [
+                "catalogue_or_search",
+                "current_profile",
+                "stratz_pro_name"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241688",
+                  "leagueId": "20680",
+                  "mapId": "9165848393",
+                  "startedAt": "2026-12-24T14:51:15.000Z",
+                  "fetchedAt": "2026-12-24T16:42:26.238Z",
+                  "maps": 9
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "59013",
+          "name": "Саша",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 2,
+          "catalogueCandidateIds": [
+            "1506739232",
+            "1807875382"
+          ],
+          "supported": [
+            {
+              "accountId": "213543897",
+              "bases": [
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241688",
+                  "leagueId": "20680",
+                  "mapId": "9165848393",
+                  "startedAt": "2026-12-24T14:51:15.000Z",
+                  "fetchedAt": "2026-12-24T16:42:26.238Z",
+                  "maps": 9
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "67836",
+          "name": "YuraPivo",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "707421576"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "69581",
+          "name": "mary_day",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 8,
+          "catalogueCandidateIds": [
+            "1302477798",
+            "769695008",
+            "1732196324",
+            "664440998",
+            "1175191586",
+            "1144816033",
+            "804118884",
+            "389522335"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22708",
+      "team": "138719",
+      "name": "Daxak Club",
+      "rosterSha256": "3c2501937ff3ecdb35bf5390c0905a683c0595df7a07489c13f4324c9d5726a1",
+      "rosterFetchedAt": "2026-12-24T20:09:20.582Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:09:20.63285+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 2,
+      "unresolved": 3,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "15395",
+          "name": "Daxak",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 25,
+          "catalogueCandidateIds": [
+            "1022335745",
+            "682184818",
+            "1238377313",
+            "301210871",
+            "1104865414",
+            "1078429470",
+            "1177783042",
+            "298588429",
+            "189979583",
+            "169921007",
+            "1166144052",
+            "1079461028",
+            "828742938",
+            "211739885",
+            "386803506",
+            "259807692",
+            "1143893595",
+            "363892073",
+            "1631401880",
+            "247526711",
+            "1453349450",
+            "329123457",
+            "1569431509",
+            "193944791",
+            "127906934"
+          ],
+          "supported": [
+            {
+              "accountId": "177411785",
+              "bases": [
+                "stratz_pro_name"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241769",
+                  "leagueId": "20680",
+                  "mapId": "9163360440",
+                  "startedAt": "2026-12-23T11:38:58.000Z",
+                  "fetchedAt": "2026-12-23T12:42:23.417Z",
+                  "maps": 10
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "51935",
+          "name": "GrOOm",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "154921394"
+          ],
+          "supported": [
+            {
+              "accountId": "154921394",
+              "bases": [
+                "catalogue_or_search",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241769",
+                  "leagueId": "20680",
+                  "mapId": "9163360440",
+                  "startedAt": "2026-12-23T11:38:58.000Z",
+                  "fetchedAt": "2026-12-23T12:42:23.417Z",
+                  "maps": 10
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "61992",
+          "name": "Нексюша",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 7,
+          "catalogueCandidateIds": [
+            "1169151207",
+            "177388234",
+            "1407163525",
+            "1571093056",
+            "1255115396",
+            "1886616153",
+            "825296059"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "66169",
+          "name": "Unique",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 22,
+          "catalogueCandidateIds": [
+            "108221023",
+            "125455489",
+            "995757375",
+            "272710436",
+            "141691913",
+            "167224719",
+            "1407631766",
+            "481800429",
+            "328564510",
+            "1485659025",
+            "231517249",
+            "425075139",
+            "486676480",
+            "361150397",
+            "143665812",
+            "745067573",
+            "1272697733",
+            "93688676",
+            "794742476",
+            "870677042",
+            "1592301722",
+            "1784629195"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "69578",
+          "name": "rouszztrash",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 4,
+          "catalogueCandidateIds": [
+            "785827965",
+            "1674972956",
+            "712881851",
+            "770341842"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22707",
+      "team": "139810",
+      "name": "GPK Club",
+      "rosterSha256": "f90ed2ab3c989b6060017505560c7fd246395ea4e76098c2472c984d307aa284",
+      "rosterFetchedAt": "2026-12-24T20:07:20.466Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:07:20.595461+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 2,
+      "unresolved": 3,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "21079",
+          "name": "Gaethje",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 19,
+          "catalogueCandidateIds": [
+            "100006666",
+            "1606392326",
+            "133859933",
+            "200564095",
+            "1100673268",
+            "1096213429",
+            "1079252739",
+            "1077487378",
+            "237030094",
+            "423868321",
+            "457449873",
+            "641844285",
+            "252564176",
+            "750179310",
+            "244213340",
+            "726743583",
+            "1913183781",
+            "723712725",
+            "253686064"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "23103",
+          "name": "gpk",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 3,
+          "catalogueCandidateIds": [
+            "480412663",
+            "1682875054",
+            "1863279872"
+          ],
+          "supported": [
+            {
+              "accountId": "480412663",
+              "bases": [
+                "catalogue_or_search",
+                "steam_alias",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241728",
+                  "leagueId": "20680",
+                  "mapId": "9166184287",
+                  "startedAt": "2026-12-24T17:26:17.000Z",
+                  "fetchedAt": "2026-12-24T18:42:23.247Z",
+                  "maps": 9
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "40906",
+          "name": "Alagon",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "1143275789"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "68647",
+          "name": "convulsx",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 2,
+          "catalogueCandidateIds": [
+            "1813002283",
+            "1109026965"
+          ],
+          "supported": [
+            {
+              "accountId": "1813002283",
+              "bases": [
+                "catalogue_or_search",
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241728",
+                  "leagueId": "20680",
+                  "mapId": "9166184287",
+                  "startedAt": "2026-12-24T17:26:17.000Z",
+                  "fetchedAt": "2026-12-24T18:42:23.247Z",
+                  "maps": 9
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "69577",
+          "name": "poisonika",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "794644204"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22707",
+      "team": "139232",
+      "name": "Recrent Club",
+      "rosterSha256": "f90ed2ab3c989b6060017505560c7fd246395ea4e76098c2472c984d307aa284",
+      "rosterFetchedAt": "2026-12-24T20:07:20.466Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:07:20.571456+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 3,
+      "unresolved": 2,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "10778",
+          "name": "Smiling Knight",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "155162307"
+          ],
+          "supported": [
+            {
+              "accountId": "155162307",
+              "bases": [
+                "catalogue_or_search",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241776",
+                  "leagueId": "20680",
+                  "mapId": "9164239377",
+                  "startedAt": "2026-12-23T18:21:37.000Z",
+                  "fetchedAt": "2026-12-23T19:42:23.095Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "39741",
+          "name": "ktAmOp",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "not_found",
+          "catalogueCandidateCount": 0,
+          "catalogueCandidateIds": [],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "59037",
+          "name": "Earthq",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "1054417657"
+          ],
+          "supported": [
+            {
+              "accountId": "1057776020",
+              "bases": [
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241776",
+                  "leagueId": "20680",
+                  "mapId": "9164239377",
+                  "startedAt": "2026-12-23T18:21:37.000Z",
+                  "fetchedAt": "2026-12-23T19:42:23.095Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "62456",
+          "name": "Recrent",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 18,
+          "catalogueCandidateIds": [
+            "108402410",
+            "113589506",
+            "1030449869",
+            "907634205",
+            "284920674",
+            "149155021",
+            "1082732260",
+            "425468980",
+            "1026317082",
+            "133999822",
+            "22838609",
+            "1153648703",
+            "1679803709",
+            "388805434",
+            "1838648518",
+            "1863734959",
+            "1418181684",
+            "792444441"
+          ],
+          "supported": [
+            {
+              "accountId": "113589506",
+              "bases": [
+                "catalogue_or_search",
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10241776",
+                  "leagueId": "20680",
+                  "mapId": "9164239377",
+                  "startedAt": "2026-12-23T18:21:37.000Z",
+                  "fetchedAt": "2026-12-23T19:42:23.095Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "62492",
+          "name": "nosense",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 24,
+          "catalogueCandidateIds": [
+            "409774128",
+            "217398419",
+            "84461901",
+            "725398884",
+            "1007199610",
+            "438077845",
+            "1531674237",
+            "323594467",
+            "1450110133",
+            "140883985",
+            "828875984",
+            "213871885",
+            "376993350",
+            "285795850",
+            "1816249828",
+            "360674569",
+            "103591510",
+            "67830543",
+            "280975874",
+            "1022734060",
+            "1479231383",
+            "1423765821",
+            "1268025503",
+            "1270678775"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22707",
+      "team": "138721",
+      "name": "Rostikfacekid Club",
+      "rosterSha256": "f90ed2ab3c989b6060017505560c7fd246395ea4e76098c2472c984d307aa284",
+      "rosterFetchedAt": "2026-12-24T20:07:20.466Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:07:20.516521+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 1,
+      "singleHints": 2,
+      "unresolved": 2,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "37182",
+          "name": "Shigetsu",
+          "pc1Confirmed": [
+            "194979527"
+          ],
+          "vpsConfirmed": [
+            "194979527"
+          ],
+          "conflict": false,
+          "catalogueStatus": "linked",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "194979527"
+          ],
+          "supported": [
+            {
+              "accountId": "194979527",
+              "bases": [
+                "catalogue_or_search",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10240261",
+                  "leagueId": "20680",
+                  "mapId": "9165777206",
+                  "startedAt": "2026-12-24T14:20:24.000Z",
+                  "fetchedAt": "2026-12-24T16:42:26.238Z",
+                  "maps": 11
+                }
+              ]
+            }
+          ],
+          "review": "confirmed"
+        },
+        {
+          "providerPlayerId": "59023",
+          "name": "Avice",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 20,
+          "catalogueCandidateIds": [
+            "1074493926",
+            "1935299522",
+            "1900674954",
+            "1480290845",
+            "300961481",
+            "266099872",
+            "150079614",
+            "1560809690",
+            "728596921",
+            "806458201",
+            "1472231108",
+            "928753977",
+            "1051086921",
+            "1866655113",
+            "1059545417",
+            "1707125497",
+            "376907689",
+            "1739199480",
+            "1419427532",
+            "979354732"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "59104",
+          "name": "MMA",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 24,
+          "catalogueCandidateIds": [
+            "1310374591",
+            "187941240",
+            "1064492493",
+            "227256825",
+            "97904595",
+            "293545004",
+            "206632313",
+            "913062334",
+            "1427785640",
+            "701941632",
+            "1839490382",
+            "21469633",
+            "797124211",
+            "61280744",
+            "126304836",
+            "1855011911",
+            "150540963",
+            "1118706594",
+            "1659633906",
+            "1563177745",
+            "279407074",
+            "169324645",
+            "114560819",
+            "272065984"
+          ],
+          "supported": [
+            {
+              "accountId": "910596685",
+              "bases": [
+                "steam_alias",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10240261",
+                  "leagueId": "20680",
+                  "mapId": "9165777206",
+                  "startedAt": "2026-12-24T14:20:24.000Z",
+                  "fetchedAt": "2026-12-24T16:42:26.238Z",
+                  "maps": 11
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "62450",
+          "name": "uglyfacekid",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 24,
+          "catalogueCandidateIds": [
+            "726115623",
+            "1094308482",
+            "1200145076",
+            "407047469",
+            "1522245898",
+            "1614949919",
+            "73402988",
+            "1612898222",
+            "133858818",
+            "1123761429",
+            "1188717682",
+            "461710994",
+            "1094225057",
+            "1736913033",
+            "795434879",
+            "805128577",
+            "917233300",
+            "796559905",
+            "1825997142",
+            "1555260345",
+            "799742444",
+            "742626872",
+            "1926712798",
+            "1282493003"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "62451",
+          "name": "blindzone",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 9,
+          "catalogueCandidateIds": [
+            "1205632408",
+            "1245865115",
+            "1573756377",
+            "120161122",
+            "148530578",
+            "1266641824",
+            "177601582",
+            "730710456",
+            "827422167"
+          ],
+          "supported": [
+            {
+              "accountId": "300504856",
+              "bases": [
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "opendota",
+                  "teamId": "10240261",
+                  "leagueId": "20680",
+                  "mapId": "9165777206",
+                  "startedAt": "2026-12-24T14:20:24.000Z",
+                  "fetchedAt": "2026-12-24T16:42:26.238Z",
+                  "maps": 11
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "139694",
+      "name": "Yakult Brothers.QuestionMark",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "rosterFetchedAt": "2026-12-24T20:09:39.079Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:13:20.679407+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 0,
+      "unresolved": 5,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "9639",
+          "name": "Poloson",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "76904792"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "10181",
+          "name": "Beyond",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "139031324"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "10294",
+          "name": "Emo",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 4,
+          "catalogueCandidateIds": [
+            "202217968",
+            "1174621879",
+            "1570077235",
+            "364481959"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "10295",
+          "name": "Dust",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "199222238"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "19018",
+          "name": "QYQX",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "136421659"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "139413",
+      "name": "Resp Gaming",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "rosterFetchedAt": "2026-12-24T20:09:39.079Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:13:20.651731+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 4,
+      "unresolved": 1,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "18554",
+          "name": "ButterflyEffect",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "137895298"
+          ],
+          "supported": [
+            {
+              "accountId": "137895298",
+              "bases": [
+                "catalogue_or_search",
+                "steam_alias",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10252235",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 3
+                },
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10340711",
+                  "leagueId": "20277",
+                  "mapId": "9160761362",
+                  "startedAt": "2026-12-22T04:18:28.000Z",
+                  "fetchedAt": "2026-12-23T22:42:29.851Z",
+                  "maps": 13
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "30575",
+          "name": "生死",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "not_found",
+          "catalogueCandidateCount": 0,
+          "catalogueCandidateIds": [],
+          "supported": [
+            {
+              "accountId": "165178538",
+              "bases": [
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10252235",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 2
+                },
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10340711",
+                  "leagueId": "20277",
+                  "mapId": "9160761362",
+                  "startedAt": "2026-12-22T04:18:28.000Z",
+                  "fetchedAt": "2026-12-23T22:42:29.851Z",
+                  "maps": 3
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "34223",
+          "name": "ukiyo",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "1101855381"
+          ],
+          "supported": [
+            {
+              "accountId": "1101855381",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10252235",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 3
+                },
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10340711",
+                  "leagueId": "20277",
+                  "mapId": "9160761362",
+                  "startedAt": "2026-12-22T04:18:28.000Z",
+                  "fetchedAt": "2026-12-23T22:42:29.851Z",
+                  "maps": 13
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "52474",
+          "name": "Crash",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 18,
+          "catalogueCandidateIds": [
+            "116452913",
+            "62907594",
+            "184550834",
+            "167550776",
+            "132345541",
+            "355373274",
+            "117868728",
+            "1565000953",
+            "39151483",
+            "109761091",
+            "118477132",
+            "108239425",
+            "117588921",
+            "201034654",
+            "122567331",
+            "1033755248",
+            "111108299",
+            "44008164"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "53693",
+          "name": "JuJu",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "97822451"
+          ],
+          "supported": [
+            {
+              "accountId": "97822451",
+              "bases": [
+                "catalogue_or_search",
+                "steam_alias",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10252235",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 3
+                },
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "10340711",
+                  "leagueId": "20277",
+                  "mapId": "9160761362",
+                  "startedAt": "2026-12-22T04:18:28.000Z",
+                  "fetchedAt": "2026-12-23T22:42:29.851Z",
+                  "maps": 13
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "139152",
+      "name": "Novus Gaming",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "rosterFetchedAt": "2026-12-24T20:09:39.079Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:13:20.627973+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 2,
+      "unresolved": 3,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "9346",
+          "name": "Monet",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "148215639"
+          ],
+          "supported": [
+            {
+              "accountId": "148215639",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "archive",
+                  "provider": "opendota",
+                  "teamId": "10233176",
+                  "leagueId": "20389",
+                  "mapId": "9047006372",
+                  "startedAt": "2026-10-16T03:22:10.000Z",
+                  "fetchedAt": "2026-12-23T13:14:09.135Z",
+                  "maps": 2
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "10009",
+          "name": "JT-",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "138857296"
+          ],
+          "supported": [
+            {
+              "accountId": "138857296",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "archive",
+                  "provider": "opendota",
+                  "teamId": "10233176",
+                  "leagueId": "20389",
+                  "mapId": "9047006372",
+                  "startedAt": "2026-10-16T03:22:10.000Z",
+                  "fetchedAt": "2026-12-23T13:14:09.135Z",
+                  "maps": 2
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "38864",
+          "name": "sheep",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "195072449"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "58041",
+          "name": "xiN",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "1721375247"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "68486",
+          "name": "snow",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "403819304"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "137428",
+      "name": "Cloud Rising",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "rosterFetchedAt": "2026-12-24T20:09:39.079Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:13:20.543642+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 3,
+      "unresolved": 2,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "42443",
+          "name": "Undyne",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 2,
+          "catalogueCandidateIds": [
+            "136342177",
+            "191597529"
+          ],
+          "supported": [
+            {
+              "accountId": "191597529",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "9886289",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 14
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "52541",
+          "name": "根性 Nanami",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "1598235859"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "57770",
+          "name": "N1nelie",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "not_found",
+          "catalogueCandidateCount": 0,
+          "catalogueCandidateIds": [],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "62249",
+          "name": "毁灭",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "355409883"
+          ],
+          "supported": [
+            {
+              "accountId": "355409883",
+              "bases": [
+                "catalogue_or_search",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "9886289",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 14
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "67696",
+          "name": "Q7",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "307291170"
+          ],
+          "supported": [
+            {
+              "accountId": "307291170",
+              "bases": [
+                "catalogue_or_search",
+                "steam_alias",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "recent",
+                  "provider": "valve",
+                  "teamId": "9886289",
+                  "leagueId": "20277",
+                  "mapId": "9160874240",
+                  "startedAt": "2026-12-22T06:24:32.000Z",
+                  "fetchedAt": "2026-12-23T22:42:28.852Z",
+                  "maps": 14
+                },
+                {
+                  "source": "archive",
+                  "provider": "opendota",
+                  "teamId": "9886289",
+                  "leagueId": "19893",
+                  "mapId": "8852665706",
+                  "startedAt": "2026-06-15T07:45:37.000Z",
+                  "fetchedAt": "2026-11-06T14:14:51.411Z",
+                  "maps": 2
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        }
+      ]
+    },
+    {
+      "stage": "22704",
+      "team": "139814",
+      "name": "Eclipse",
+      "rosterSha256": "4dfcbb82ef3180a627dabd56cd7d39aa4abfeeaab6e3fd3acb7aae73907c0e59",
+      "rosterFetchedAt": "2026-12-24T20:01:20.569Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:01:20.755803+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 2,
+      "unresolved": 3,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "41876",
+          "name": "Volshebnik",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "309345956"
+          ],
+          "supported": [
+            {
+              "accountId": "309345956",
+              "bases": [
+                "catalogue_or_search",
+                "current_profile"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "valve",
+                  "teamId": "10382117",
+                  "leagueId": "20212",
+                  "mapId": "9164112351",
+                  "startedAt": "2026-12-23T17:20:25.000Z",
+                  "fetchedAt": "2026-12-24T14:12:39.735Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "68351",
+          "name": "Юрец",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 24,
+          "catalogueCandidateIds": [
+            "1044386967",
+            "151815805",
+            "471212524",
+            "340701445",
+            "1700405748",
+            "1130894116",
+            "313809475",
+            "1538952532",
+            "1442894618",
+            "1563146677",
+            "1597785626",
+            "1092720105",
+            "872280913",
+            "1156473976",
+            "332776526",
+            "139193859",
+            "70441636",
+            "1301917352",
+            "1040466779",
+            "840076426",
+            "337948674",
+            "278157498",
+            "1853995080",
+            "103582228"
+          ],
+          "supported": [
+            {
+              "accountId": "340701445",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "valve",
+                  "teamId": "10382117",
+                  "leagueId": "20212",
+                  "mapId": "9164112351",
+                  "startedAt": "2026-12-23T17:20:25.000Z",
+                  "fetchedAt": "2026-12-24T14:12:39.735Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "68353",
+          "name": "Thedarkestwne",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "not_found",
+          "catalogueCandidateCount": 0,
+          "catalogueCandidateIds": [],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "69575",
+          "name": "unknownslayer",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 8,
+          "catalogueCandidateIds": [
+            "1256314103",
+            "1023475316",
+            "1577346019",
+            "700505575",
+            "1902599926",
+            "99494153",
+            "674936801",
+            "968016882"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "69576",
+          "name": "noragami aragotto",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "not_found",
+          "catalogueCandidateCount": 0,
+          "catalogueCandidateIds": [],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        }
+      ]
+    },
+    {
+      "stage": "22704",
+      "team": "139663",
+      "name": "Troll Division",
+      "rosterSha256": "4dfcbb82ef3180a627dabd56cd7d39aa4abfeeaab6e3fd3acb7aae73907c0e59",
+      "rosterFetchedAt": "2026-12-24T20:01:20.569Z",
+      "worker": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "checkedAt": "2026-12-24T23:01:20.718154+03:00",
+        "currentReceipt": true
+      },
+      "confirmed": 0,
+      "singleHints": 3,
+      "unresolved": 2,
+      "duplicateAccount": false,
+      "completeCandidateFive": false,
+      "players": [
+        {
+          "providerPlayerId": "33880",
+          "name": "Dinozavrik",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 25,
+          "catalogueCandidateIds": [
+            "1256811122",
+            "1281308236",
+            "128670974",
+            "463469727",
+            "387309064",
+            "208617313",
+            "2570845",
+            "186887914",
+            "1176924417",
+            "1144893229",
+            "1019655109",
+            "1607815717",
+            "324165230",
+            "1306658080",
+            "337590147",
+            "4085551",
+            "97984978",
+            "1020840933",
+            "1200427940",
+            "1413894768",
+            "910667808",
+            "211090118",
+            "1265536956",
+            "1391430189",
+            "1316538975"
+          ],
+          "supported": [
+            {
+              "accountId": "165390194",
+              "bases": [
+                "steam_alias"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "valve",
+                  "teamId": "10355981",
+                  "leagueId": "20212",
+                  "mapId": "9163209630",
+                  "startedAt": "2026-12-23T09:57:06.000Z",
+                  "fetchedAt": "2026-12-24T14:42:33.219Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "40298",
+          "name": "Dominic",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "228516683"
+          ],
+          "supported": [
+            {
+              "accountId": "228516683",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "valve",
+                  "teamId": "10355981",
+                  "leagueId": "20212",
+                  "mapId": "9163209630",
+                  "startedAt": "2026-12-23T09:57:06.000Z",
+                  "fetchedAt": "2026-12-24T14:42:33.219Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        },
+        {
+          "providerPlayerId": "56139",
+          "name": "Supremacy",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "ambiguous",
+          "catalogueCandidateCount": 21,
+          "catalogueCandidateIds": [
+            "116869594",
+            "136387124",
+            "267931900",
+            "1462150396",
+            "103615812",
+            "128240247",
+            "974444646",
+            "215966983",
+            "162627360",
+            "391682088",
+            "207817485",
+            "114816904",
+            "1847767374",
+            "238010085",
+            "83700585",
+            "133834967",
+            "1086153433",
+            "113037499",
+            "1881414969",
+            "392306708",
+            "153639669"
+          ],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "69142",
+          "name": "mikio`sora",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "not_found",
+          "catalogueCandidateCount": 0,
+          "catalogueCandidateIds": [],
+          "supported": [],
+          "review": "needs_identity_evidence"
+        },
+        {
+          "providerPlayerId": "69144",
+          "name": "smertin",
+          "pc1Confirmed": [],
+          "vpsConfirmed": [],
+          "conflict": false,
+          "catalogueStatus": "suggested",
+          "catalogueCandidateCount": 1,
+          "catalogueCandidateIds": [
+            "1140134683"
+          ],
+          "supported": [
+            {
+              "accountId": "1140134683",
+              "bases": [
+                "catalogue_or_search"
+              ],
+              "appearances": [
+                {
+                  "source": "stage",
+                  "provider": "valve",
+                  "teamId": "10355981",
+                  "leagueId": "20212",
+                  "mapId": "9163209630",
+                  "startedAt": "2026-12-23T09:57:06.000Z",
+                  "fetchedAt": "2026-12-24T14:42:33.219Z",
+                  "maps": 8
+                }
+              ]
+            }
+          ],
+          "review": "one_map_supported_hint"
+        }
+      ]
+    }
+  ]
+}
