@@ -1,0 +1,68 @@
+{
+  "format": "descriptive-r4-exclusion-registration-v1",
+  "preflightSha256": "c544a1cfaaaa771290cfd267f5896e625e3b1aa023d298a96da088e932e3b654",
+  "snapshotSha256": "35df38978ec8d53a14bcb02efac1904e8661a7ac313629bd87e385cfe6c61cb0",
+  "snapshotBytes": 1364,
+  "preflightObservedAt": [
+    "2026-12-24T16:40:25.546Z",
+    "2026-12-24T16:40:26.511Z"
+  ],
+  "baselineRevisions": 51,
+  "lockedChecks": {
+    "baselineRevisionSetMatched": true,
+    "existingSnapshotHashesMatched": true,
+    "h2R4DigestMatched": true,
+    "previouslyRegisteredKeys": 0,
+    "dl30Hits": 0
+  },
+  "added": {
+    "mapIds": 34,
+    "openDotaSeriesIds": 14,
+    "pandaScoreMeetingIds": 0
+  },
+  "readbacks": [
+    {
+      "observedAt": "2026-12-24T16:42:20.460Z",
+      "insertedRows": 1,
+      "recordedAt": "2026-12-24T16:41:39.391092Z",
+      "snapshotBytesMatched": true,
+      "revisions": 52,
+      "revisionSetSha256": "9c435174648a781f76e214c1b506085961482ca432ff6cdcfba0dc971304fedb"
+    },
+    {
+      "observedAt": "2026-12-24T16:42:51.273Z",
+      "insertedRows": 0,
+      "recordedAt": "2026-12-24T16:41:39.391092Z",
+      "snapshotBytesMatched": true,
+      "revisions": 52,
+      "revisionSetSha256": "9c435174648a781f76e214c1b506085961482ca432ff6cdcfba0dc971304fedb"
+    }
+  ],
+  "inventory": {
+    "mapIds": 18711,
+    "openDotaSeriesIds": 8441,
+    "pandaScoreMeetingIds": 625
+  },
+  "r4Only": {
+    "mapIds": 73,
+    "openDotaSeriesIds": 30,
+    "pandaScoreMeetingIds": 22
+  },
+  "directory": {
+    "observedAt": "2026-12-24T16:43:22.978014Z",
+    "pointersForAddedMaps": 0
+  },
+  "archive": {
+    "observedAt": "2026-12-24T16:43:23.052920Z",
+    "exposureCheckedAt": "2026-12-24T16:42:26.131532Z",
+    "revisions": 52,
+    "revisionSetSha256": "9c435174648a781f76e214c1b506085961482ca432ff6cdcfba0dc971304fedb",
+    "allowedMapsBySnapshot": 34,
+    "matchedRequestedIds": 34,
+    "feedItemsForAddedMaps": 0,
+    "storedAddedMaps": 0,
+    "totalAcceptedProMaps": 2838
+  },
+  "protocolsRead": false,
+  "protocolsImported": 0
+}
