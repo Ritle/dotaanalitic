@@ -1,0 +1,214 @@
+{
+  "format": "catalogue-alias-coverage-v1",
+  "capturedAt": "2026-12-24T18:12:32.003439+00:00",
+  "entries": 47,
+  "stages": 7,
+  "rostersPending": 1,
+  "accounts": 678,
+  "aliasPairs": 727,
+  "rawDifferences": 49,
+  "differentNames": 39,
+  "missingSlots": 54,
+  "distinctPlayers": 54,
+  "primary": {
+    "none": 39,
+    "one": 15,
+    "multiple": 0
+  },
+  "history": {
+    "none": 39,
+    "one": 15,
+    "multiple": 0
+  },
+  "historyDetail": {
+    "unnamed": 0,
+    "noCatalogueHit": 37,
+    "filtered": 2,
+    "exact": 14,
+    "variant": 1
+  },
+  "changedSets": 0,
+  "newSingles": 0,
+  "reservedSingles": 0,
+  "sharedSingles": 0,
+  "reviewableSingles": 15,
+  "teams": [
+    {
+      "stage": "22648",
+      "team": "Cloud Rising",
+      "fetchedAt": "2026-12-24T18:05:20.444+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 3,
+        "one": 2,
+        "multiple": 0
+      },
+      "history": {
+        "none": 3,
+        "one": 2,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "Novus Gaming",
+      "fetchedAt": "2026-12-24T18:05:20.444+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 2,
+        "one": 3,
+        "multiple": 0
+      },
+      "history": {
+        "none": 2,
+        "one": 3,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "Resp Gaming",
+      "fetchedAt": "2026-12-24T18:05:20.444+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 3,
+        "one": 2,
+        "multiple": 0
+      },
+      "history": {
+        "none": 3,
+        "one": 2,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "Yakult Brothers.QuestionMark",
+      "fetchedAt": "2026-12-24T18:05:20.444+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 2,
+        "one": 3,
+        "multiple": 0
+      },
+      "history": {
+        "none": 2,
+        "one": 3,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "fetchedAt": "2026-12-24T17:53:20.369+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 5,
+        "one": 0,
+        "multiple": 0
+      },
+      "history": {
+        "none": 5,
+        "one": 0,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22704",
+      "team": "Eclipse",
+      "fetchedAt": "2026-12-24T17:53:20.369+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      },
+      "history": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22707",
+      "team": "Rostikfacekid Club",
+      "fetchedAt": "2026-12-24T17:59:20.366+00:00",
+      "missing": 4,
+      "primary": {
+        "none": 4,
+        "one": 0,
+        "multiple": 0
+      },
+      "history": {
+        "none": 4,
+        "one": 0,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22707",
+      "team": "Recrent Club",
+      "fetchedAt": "2026-12-24T17:59:20.366+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      },
+      "history": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22707",
+      "team": "GPK Club",
+      "fetchedAt": "2026-12-24T17:59:20.366+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      },
+      "history": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22708",
+      "team": "Daxak Club",
+      "fetchedAt": "2026-12-24T18:01:20.568+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      },
+      "history": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      }
+    },
+    {
+      "stage": "22708",
+      "team": "Koma Club",
+      "fetchedAt": "2026-12-24T18:01:20.568+00:00",
+      "missing": 5,
+      "primary": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      },
+      "history": {
+        "none": 4,
+        "one": 1,
+        "multiple": 0
+      }
+    }
+  ],
+  "automaticLinks": 0
+}
