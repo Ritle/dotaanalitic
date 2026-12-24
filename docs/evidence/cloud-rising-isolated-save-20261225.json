@@ -1,0 +1,73 @@
+{
+  "format": "cloud-rising-isolated-save-trial-v1",
+  "checkedAt": "2026-12-24T21:03:27.636Z",
+  "replayAt": "2026-12-24T20:23:53.434Z",
+  "method": "Fresh migrated PostgreSQL; copied public source caches and map receipts; hypothetical owner choice. Production service search/apply/prepare and frontend assignment functions, no HTTP/browser/VPS writes.",
+  "sourceReport": {
+    "path": "docs/evidence/full-preparation-review-20261224.json",
+    "sha256": "07f6fd9edc91f42cbc3b3bcb09903f8536110efde441fdd08c1468d367bf3f14"
+  },
+  "rosterSha256": "d2cd90ff47f09ac082e95694eaa56ecabe68e0dd8fc11aeb5a2f2e142dceb7af",
+  "mapId": "9160874240",
+  "initialAssignments": {
+    "191597529": "42443",
+    "307291170": "67696",
+    "355409883": "62249",
+    "373667079": "57770"
+  },
+  "hypotheticalAssignments": {
+    "191597529": "42443",
+    "307291170": "67696",
+    "355409883": "62249",
+    "373667079": "57770",
+    "435460860": "52541"
+  },
+  "cardSources": [
+    {
+      "accountId": "191597529",
+      "endpoint": "/proPlayers",
+      "source": "opendota",
+      "profileSha256": null
+    },
+    {
+      "accountId": "307291170",
+      "endpoint": "/proPlayers",
+      "source": "opendota",
+      "profileSha256": null
+    },
+    {
+      "accountId": "355409883",
+      "endpoint": "/players/355409883",
+      "source": "opendota",
+      "profileSha256": "aee9db73d325c6ce835725ceec558ba0847f6876f7727e881ab61180f4bca33d"
+    },
+    {
+      "accountId": "373667079",
+      "endpoint": "/proPlayers",
+      "source": "opendota",
+      "profileSha256": null
+    },
+    {
+      "accountId": "435460860",
+      "endpoint": "/proPlayers",
+      "source": "opendota",
+      "profileSha256": null
+    }
+  ],
+  "checks": {
+    "savedFive": true,
+    "replaySame": true,
+    "repeatPreparationStatus": "ready",
+    "savedAccounts": 5,
+    "editorLinked": 5,
+    "savedRevision": 1,
+    "noDuplicateRevision": true,
+    "noAlternativeAccountMerged": true,
+    "noProviderCallbacksForSaveReplayAndRead": true
+  },
+  "limitations": [
+    "Not identity evidence for Nanami alias; not owner approval.",
+    "No saved production lineup or roles; no browser acceptance or VPS sync.",
+    "Source time remains the frozen December 24 audit."
+  ]
+}
