@@ -41,4 +41,17 @@ test('external discovery obeys the same boundary; decorated exact names remain r
  searchNames=['Thiolicor','SYN.Oli','Oli'];const p=await prepare(true);
  expect(p).toMatchObject({status:'suggested',candidates:[{id:'2003',name:'Oli'}]});
  expect(calls).toHaveLength(2);expect(await prepare(true)).toEqual(p);expect(calls).toHaveLength(2);
+ expect(await prepare(false)).toEqual(p);expect(calls).toHaveLength(2);
+});
+test('network-disabled preparation ignores expired search cache without refreshing it',async()=>{
+ searchNames=['Oli'];await prepare(true);
+ await sql`UPDATE roster_catalogue_cache SET expires_at=now()-interval '1 second' WHERE source_key LIKE 'search:%'`.execute(database.db);
+ expect(await prepare(false)).toMatchObject({status:'source_unavailable',reason:'external_search_deferred',candidates:[]});
+ expect(calls).toHaveLength(2);
+});
+test('network-disabled preparation rejects a corrupt cached search response',async()=>{
+ searchNames=['Oli'];await prepare(true);
+ await sql`UPDATE roster_catalogue_cache SET observation=jsonb_set(observation,'{rawBody}','"[]"'::jsonb) WHERE source_key LIKE 'search:%'`.execute(database.db);
+ expect(await prepare(false)).toMatchObject({status:'source_unavailable',reason:'source_unavailable',candidates:[]});
+ expect(calls).toHaveLength(2);
 });

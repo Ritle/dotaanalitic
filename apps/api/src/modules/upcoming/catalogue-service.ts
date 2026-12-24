@@ -230,9 +230,13 @@ export class RosterCatalogueService{
     payloadSha256:digest(items),...warning});
   }
   let observation=registry,results=items,unavailable=!registry;
-  if(!results.length&&!account&&external&&query.trim().length>=2&&!query.includes('://'))try{
-   observation=await this.source(discoveryKey(query),discoveryQuery(query));const found=discoveryCandidates(observation,query);
-   results=rankPlayerCandidatesByHistory(exactFirst?rosterNameCandidates(found,query):found,query);
+  if(!results.length&&!account&&query.trim().length>=2&&!query.includes('://'))try{
+   const cached=external?null:await this.repository.cached(discoveryKey(query));
+   if(external||cached?.fresh){
+    observation=external?await this.source(discoveryKey(query),discoveryQuery(query)):CatalogueObservationSchema.parse(cached!.observation);
+    const found=discoveryCandidates(observation,query);
+    results=rankPlayerCandidatesByHistory(exactFirst?rosterNameCandidates(found,query):found,query);
+   }
   }catch{unavailable=true;}
   const now=new Date().toISOString();
   return RosterCatalogueSearchResultSchema.parse({items:results,source:observation?'opendota':'local',sourceEndpoint:observation?.source.endpoint,

@@ -1,0 +1,545 @@
+{
+  "format": "individual-search-summary-v1",
+  "checkedAt": "2026-12-24T19:44:00.878Z",
+  "scope": 29,
+  "limitations": "Current stage and supplemental league caches. Archive queried for Novus Gaming, Cloud Rising and Yakult Brothers.QuestionMark only. Same nickname does not verify player identity.",
+  "receipts": [
+    {
+      "kind": "stage",
+      "stage": "22707",
+      "league": "20680",
+      "checkedAt": "2026-12-24T18:42:23.247Z",
+      "sha256": "b64fa738e0f08a07500dcf5c0afd8deeb52528d544c13810c834a52f3795c4c4"
+    },
+    {
+      "kind": "stage",
+      "stage": "22708",
+      "league": "20680",
+      "checkedAt": "2026-12-24T18:42:23.247Z",
+      "sha256": "b64fa738e0f08a07500dcf5c0afd8deeb52528d544c13810c834a52f3795c4c4"
+    },
+    {
+      "kind": "stage",
+      "stage": "22704",
+      "league": "20212",
+      "checkedAt": "2026-12-24T17:42:28.326Z",
+      "sha256": "91163e7272a4ca50b66ac15f24345dd569535bdaaecf5d3dbd57450083043d85"
+    },
+    {
+      "kind": "recent",
+      "league": "20277",
+      "checkedAt": "2026-12-24T18:12:27.649Z",
+      "sha256": "d131c4816bbb9922a0378672b1a88ebc8c90e2e13ed7e5f1f0921ff383829dc2"
+    }
+  ],
+  "archive": {
+    "checkedAt": "2026-12-24T19:38:17.148188+00:00",
+    "maps": [
+      {
+        "map": "8852623851",
+        "side": "radiant",
+        "sha256": "43a562da3dea08df4456e1a107145926f921b4592d3f481ee2adf0f6578bffd3"
+      },
+      {
+        "map": "8852665706",
+        "side": "radiant",
+        "sha256": "76389d2f7fa9a399e87cde51d1180bc74459b3eaba92c6c3986b8719f4ebc7c8"
+      },
+      {
+        "map": "9046963442",
+        "side": "dire",
+        "sha256": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906"
+      },
+      {
+        "map": "9047006372",
+        "side": "dire",
+        "sha256": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "stage": "22708",
+      "team": "Koma Club",
+      "name": "AfterLife",
+      "providerPlayerId": "9454",
+      "source": {
+        "endpoint": "/search?q=afterlife",
+        "fetchedAt": "2026-12-24T19:41:32.513Z",
+        "payloadSha256": "0d8cb1aabac4cdf7603e8ef29103007492ac04267ecf3d7307a9d8bf3339f1a2"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 21,
+      "fullNameMatches": 42,
+      "supported": []
+    },
+    {
+      "stage": "22708",
+      "team": "Koma Club",
+      "name": "YuraPivo",
+      "providerPlayerId": "67836",
+      "source": {
+        "endpoint": "/search?q=yurapivo",
+        "fetchedAt": "2026-12-24T19:41:34.522Z",
+        "payloadSha256": "ecddaecff45b8eb00036d308828c6a38d30829ef8e8490d6f97c80a73821e79d"
+      },
+      "rawRows": 1,
+      "first25NameMatches": 1,
+      "fullNameMatches": 1,
+      "supported": []
+    },
+    {
+      "stage": "22708",
+      "team": "Koma Club",
+      "name": "mary_day",
+      "providerPlayerId": "69581",
+      "source": {
+        "endpoint": "/search?q=mary_day",
+        "fetchedAt": "2026-12-24T19:41:36.675Z",
+        "payloadSha256": "bf06dbb8e3c46576636e2ad5a36aae15cc5a0219ee252ae97eb61398fa0dac43"
+      },
+      "rawRows": 13,
+      "first25NameMatches": 8,
+      "fullNameMatches": 8,
+      "supported": []
+    },
+    {
+      "stage": "22708",
+      "team": "Daxak Club",
+      "name": "Daxak",
+      "providerPlayerId": "15395",
+      "source": {
+        "endpoint": "/search?q=daxak",
+        "fetchedAt": "2026-12-24T19:41:38.837Z",
+        "payloadSha256": "5ed1aac9048e52553f1cd53bf4e24699d216dfed7bd5f1f731172c2fc936c126"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 25,
+      "fullNameMatches": 47,
+      "supported": []
+    },
+    {
+      "stage": "22708",
+      "team": "Daxak Club",
+      "name": "Нексюша",
+      "providerPlayerId": "61992",
+      "source": {
+        "endpoint": "/search?q=%D0%BD%D0%B5%D0%BA%D1%81%D1%8E%D1%88%D0%B0",
+        "fetchedAt": "2026-12-24T19:41:40.228Z",
+        "payloadSha256": "a6421863d8d5cfcd7c2afb0a298c48d112dc9d9e751e9c5090432cb6539d23a5"
+      },
+      "rawRows": 8,
+      "first25NameMatches": 7,
+      "fullNameMatches": 7,
+      "supported": []
+    },
+    {
+      "stage": "22708",
+      "team": "Daxak Club",
+      "name": "Unique",
+      "providerPlayerId": "66169",
+      "source": {
+        "endpoint": "/search?q=unique",
+        "fetchedAt": "2026-12-24T19:41:40.876Z",
+        "payloadSha256": "4c8ac89f67ef77a7b2f96b4f8ebd59e0653ecb3d53d1ecd66a052d00a4614255"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 22,
+      "fullNameMatches": 45,
+      "supported": []
+    },
+    {
+      "stage": "22708",
+      "team": "Daxak Club",
+      "name": "rouszztrash",
+      "providerPlayerId": "69578",
+      "source": {
+        "endpoint": "/search?q=rouszztrash",
+        "fetchedAt": "2026-12-24T19:41:42.562Z",
+        "payloadSha256": "1627b8ca77792ccedd36c4aaa0cf837b036163f0b658c36e65d2ad001dc5d2f6"
+      },
+      "rawRows": 13,
+      "first25NameMatches": 4,
+      "fullNameMatches": 4,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "GPK Club",
+      "name": "Gaethje",
+      "providerPlayerId": "21079",
+      "source": {
+        "endpoint": "/search?q=gaethje",
+        "fetchedAt": "2026-12-24T19:41:44.594Z",
+        "payloadSha256": "14f4afc6339003ec425a57344a7ef1703d18fe87d21c3bee359ebc7eac7b159b"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 19,
+      "fullNameMatches": 19,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "GPK Club",
+      "name": "convulsx",
+      "providerPlayerId": "68647",
+      "source": {
+        "endpoint": "/search?q=convulsx",
+        "fetchedAt": "2026-12-24T19:41:45.759Z",
+        "payloadSha256": "e56833f5a4ee3d4dbbc58596dd717812ca2ce61c513e1f6b9b2fd125ac1f12da"
+      },
+      "rawRows": 5,
+      "first25NameMatches": 2,
+      "fullNameMatches": 2,
+      "supported": [
+        {
+          "id": "1813002283",
+          "appearances": [
+            {
+              "source": "stage",
+              "provider": "opendota",
+              "teamId": "10241728",
+              "leagueId": "20680",
+              "mapId": "9166184287",
+              "startedAt": "2026-12-24T17:26:17.000Z",
+              "fetchedAt": "2026-12-24T18:42:23.247Z",
+              "maps": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22707",
+      "team": "GPK Club",
+      "name": "poisonika",
+      "providerPlayerId": "69577",
+      "source": {
+        "endpoint": "/search?q=poisonika",
+        "fetchedAt": "2026-12-24T19:41:46.831Z",
+        "payloadSha256": "a90a6ed5be3fd9b0cceeaf491da23c63927c2cbdcc8c82f1a343cf235285ef21"
+      },
+      "rawRows": 2,
+      "first25NameMatches": 1,
+      "fullNameMatches": 1,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Recrent Club",
+      "name": "ktAmOp",
+      "providerPlayerId": "39741",
+      "source": {
+        "endpoint": "/search?q=ktamop",
+        "fetchedAt": "2026-12-24T19:41:49.303Z",
+        "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rawRows": 0,
+      "first25NameMatches": 0,
+      "fullNameMatches": 0,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Recrent Club",
+      "name": "Earthq",
+      "providerPlayerId": "59037",
+      "source": {
+        "endpoint": "/search?q=earthq",
+        "fetchedAt": "2026-12-24T19:41:51.630Z",
+        "payloadSha256": "0ee009700eb93d2deefdcfd83afb86258518351cc11ff34991e1571ec871867e"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 1,
+      "fullNameMatches": 1,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Recrent Club",
+      "name": "Recrent",
+      "providerPlayerId": "62456",
+      "source": {
+        "endpoint": "/search?q=recrent",
+        "fetchedAt": "2026-12-24T19:41:52.733Z",
+        "payloadSha256": "d154cad4ad0b9580567b2d9294b53fedc879b02a41fe017de84b28193740e59f"
+      },
+      "rawRows": 40,
+      "first25NameMatches": 18,
+      "fullNameMatches": 18,
+      "supported": [
+        {
+          "id": "113589506",
+          "appearances": [
+            {
+              "source": "stage",
+              "provider": "opendota",
+              "teamId": "10241776",
+              "leagueId": "20680",
+              "mapId": "9164239377",
+              "startedAt": "2026-12-23T18:21:37.000Z",
+              "fetchedAt": "2026-12-23T19:42:23.095Z",
+              "maps": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22707",
+      "team": "Recrent Club",
+      "name": "nosense",
+      "providerPlayerId": "62492",
+      "source": {
+        "endpoint": "/search?q=nosense",
+        "fetchedAt": "2026-12-24T19:41:54.530Z",
+        "payloadSha256": "9d3a1fc8b1b7e737f1449255629585f0cd9afb4ab830bb8d4579ec01e1b8d6af"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 24,
+      "fullNameMatches": 47,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Rostikfacekid Club",
+      "name": "Avice",
+      "providerPlayerId": "59023",
+      "source": {
+        "endpoint": "/search?q=avice",
+        "fetchedAt": "2026-12-24T19:41:56.139Z",
+        "payloadSha256": "78fe902ffc72bc11605484834c20c98cb88138b49d4d8c4151cec77b23ce2e1d"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 20,
+      "fullNameMatches": 43,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Rostikfacekid Club",
+      "name": "MMA",
+      "providerPlayerId": "59104",
+      "source": {
+        "endpoint": "/search?q=mma",
+        "fetchedAt": "2026-12-24T19:41:58.406Z",
+        "payloadSha256": "8a0a19725b83ad6bbc7dbc141e1a463125d45bd1e966a2581888a2fc6bc2c582"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 24,
+      "fullNameMatches": 47,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Rostikfacekid Club",
+      "name": "uglyfacekid",
+      "providerPlayerId": "62450",
+      "source": {
+        "endpoint": "/search?q=uglyfacekid",
+        "fetchedAt": "2026-12-24T19:41:59.359Z",
+        "payloadSha256": "56cdd0aef609fc3a9bfb5d93d51d8530a0258ce8ae4bc8f3ffff102bdaa27c6a"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 24,
+      "fullNameMatches": 37,
+      "supported": []
+    },
+    {
+      "stage": "22707",
+      "team": "Rostikfacekid Club",
+      "name": "blindzone",
+      "providerPlayerId": "62451",
+      "source": {
+        "endpoint": "/search?q=blindzone",
+        "fetchedAt": "2026-12-24T19:42:01.124Z",
+        "payloadSha256": "1160693c99bef754a15f062110b62cb46069fe99765c1ef08f441fa0cdea2acd"
+      },
+      "rawRows": 21,
+      "first25NameMatches": 9,
+      "fullNameMatches": 9,
+      "supported": []
+    },
+    {
+      "stage": "22648",
+      "team": "Resp Gaming",
+      "name": "生死",
+      "providerPlayerId": "30575",
+      "source": {
+        "endpoint": "/search?q=%E7%94%9F%E6%AD%BB",
+        "fetchedAt": "2026-12-24T19:42:01.557Z",
+        "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rawRows": 0,
+      "first25NameMatches": 0,
+      "fullNameMatches": 0,
+      "supported": []
+    },
+    {
+      "stage": "22648",
+      "team": "Resp Gaming",
+      "name": "Crash",
+      "providerPlayerId": "52474",
+      "source": {
+        "endpoint": "/search?q=crash",
+        "fetchedAt": "2026-12-24T19:42:03.279Z",
+        "payloadSha256": "d729e226b56afccdefdc841e32480b0dda8012df898d20a08e760d7135c22a23"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 18,
+      "fullNameMatches": 39,
+      "supported": []
+    },
+    {
+      "stage": "22648",
+      "team": "Cloud Rising",
+      "name": "根性 Nanami",
+      "providerPlayerId": "52541",
+      "source": {
+        "endpoint": "/search?q=%E6%A0%B9%E6%80%A7%20nanami",
+        "fetchedAt": "2026-12-24T19:42:05.545Z",
+        "payloadSha256": "e974f07f433636575e36d3dd473e89b2bb16386f8f4b599bbf14a2ffb7df473a"
+      },
+      "rawRows": 2,
+      "first25NameMatches": 1,
+      "fullNameMatches": 1,
+      "supported": []
+    },
+    {
+      "stage": "22648",
+      "team": "Cloud Rising",
+      "name": "N1nelie",
+      "providerPlayerId": "57770",
+      "source": {
+        "endpoint": "/search?q=n1nelie",
+        "fetchedAt": "2026-12-24T19:42:06.844Z",
+        "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rawRows": 0,
+      "first25NameMatches": 0,
+      "fullNameMatches": 0,
+      "supported": []
+    },
+    {
+      "stage": "22704",
+      "team": "Eclipse",
+      "name": "Юрец",
+      "providerPlayerId": "68351",
+      "source": {
+        "endpoint": "/search?q=%D1%8E%D1%80%D0%B5%D1%86",
+        "fetchedAt": "2026-12-24T19:42:08.470Z",
+        "payloadSha256": "b31e5cd353864452fcdcb7176d2e40293f9e7f969cedce82895c45dc857638af"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 24,
+      "fullNameMatches": 44,
+      "supported": [
+        {
+          "id": "340701445",
+          "appearances": [
+            {
+              "source": "stage",
+              "provider": "valve",
+              "teamId": "10382117",
+              "leagueId": "20212",
+              "mapId": "9164112351",
+              "startedAt": "2026-12-23T17:20:25.000Z",
+              "fetchedAt": "2026-12-24T14:12:39.735Z",
+              "maps": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22704",
+      "team": "Eclipse",
+      "name": "Thedarkestwne",
+      "providerPlayerId": "68353",
+      "source": {
+        "endpoint": "/search?q=thedarkestwne",
+        "fetchedAt": "2026-12-24T19:42:09.143Z",
+        "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rawRows": 0,
+      "first25NameMatches": 0,
+      "fullNameMatches": 0,
+      "supported": []
+    },
+    {
+      "stage": "22704",
+      "team": "Eclipse",
+      "name": "unknownslayer",
+      "providerPlayerId": "69575",
+      "source": {
+        "endpoint": "/search?q=unknownslayer",
+        "fetchedAt": "2026-12-24T19:42:10.376Z",
+        "payloadSha256": "127daccf50ef8eb87e69c02157879147e534a01bb0d73186fd1e863c134989d2"
+      },
+      "rawRows": 11,
+      "first25NameMatches": 8,
+      "fullNameMatches": 8,
+      "supported": []
+    },
+    {
+      "stage": "22704",
+      "team": "Eclipse",
+      "name": "noragami aragotto",
+      "providerPlayerId": "69576",
+      "source": {
+        "endpoint": "/search?q=noragami%20aragotto",
+        "fetchedAt": "2026-12-24T19:42:11.776Z",
+        "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rawRows": 0,
+      "first25NameMatches": 0,
+      "fullNameMatches": 0,
+      "supported": []
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "name": "Dinozavrik",
+      "providerPlayerId": "33880",
+      "source": {
+        "endpoint": "/search?q=dinozavrik",
+        "fetchedAt": "2026-12-24T19:42:13.251Z",
+        "payloadSha256": "e4a934300c91cd91001e28f7245ddb4e4deb0e3c18f43b85f41098e38da6d5a5"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 25,
+      "fullNameMatches": 50,
+      "supported": []
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "name": "Supremacy",
+      "providerPlayerId": "56139",
+      "source": {
+        "endpoint": "/search?q=supremacy",
+        "fetchedAt": "2026-12-24T19:42:15.120Z",
+        "payloadSha256": "dad43cc221405b0e41006fbabc4daf931a332891e6f5ac7408abcf28f87695ae"
+      },
+      "rawRows": 50,
+      "first25NameMatches": 21,
+      "fullNameMatches": 44,
+      "supported": []
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "name": "mikio`sora",
+      "providerPlayerId": "69142",
+      "source": {
+        "endpoint": "/search?q=mikio%60sora",
+        "fetchedAt": "2026-12-24T19:42:16.139Z",
+        "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "rawRows": 0,
+      "first25NameMatches": 0,
+      "fullNameMatches": 0,
+      "supported": []
+    }
+  ]
+}
