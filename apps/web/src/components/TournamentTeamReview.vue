@@ -3,6 +3,7 @@ import {computed,ref,onBeforeUnmount,onMounted,nextTick,watch} from 'vue';
 import {RosterCatalogueBindingSchema,type RosterCatalogueBinding,type RosterCatalogueCandidate,type RecentFive} from '@dota/contracts';
 import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {roleName} from '../role-suggestions';
+import {rosterSearchStatus} from '../roster-preparation';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
 import SteamCheckProgress from './SteamCheckProgress.vue';
@@ -115,7 +116,6 @@ const canConfirm=computed(()=>quickReview.value&&valid.value&&pairs.value.every(
 watch(()=>pairs.value.map(p=>p.providerPlayerId+'='+p.accountId).join(','),()=>{draftMap.value='';},{flush:'sync'});
 const changed=computed(()=>props.combined?assigned.value===5&&props.team.generalRoleRevision!==undefined:
  !saved||pairs.value.length!==savedAccounts.size||pairs.value.some(p=>savedAccounts.get(p.providerPlayerId)!==p.accountId));
-const statuses={linked:'Аккаунт подтверждён',suggested:'Проверьте предложенный аккаунт',ambiguous:'Выберите один из найденных аккаунтов',not_found:'Укажите профиль игрока',source_unavailable:'Нужен поиск профиля',conflict:'Проверьте конфликт привязки'};
 const controller=new AbortController();
 onBeforeUnmount(()=>controller.abort());
 const visibleIds=ref<Record<string,string[]>>({});
@@ -289,7 +289,7 @@ async function save(accountsOnly=false){
    </select>
    <span v-if="combined&&p.status==='linked'" class="hint">ID {{accounts[p.providerPlayerId]?.id??'не выбран'}}</span>
    <span v-else-if="p.stageConfirmation"> · {{accounts[p.providerPlayerId]?.id===p.candidates[0]?.id?'Подобран по картам турнира':'Проверьте новый выбор'}}</span>
-   <span v-else> · {{p.reason==='external_search_deferred'?'Нужна сверка по карте или расширенный поиск':statuses[p.status]}}</span>
+   <span v-else> · {{rosterSearchStatus(p)}}</span>
    <details v-if="selected.includes(p.providerPlayerId)&&p.status!=='linked'&&mapOptions(p.providerPlayerId).length" :open="!accounts[p.providerPlayerId]">
     <summary>Аккаунты из недавних pro-карт</summary>
     <p class="hint">До 10 последних локальных карт команды за 45 дней. Выберите аккаунт, если узнаёте игрока.</p>

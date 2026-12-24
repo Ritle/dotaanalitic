@@ -25,6 +25,7 @@ import PlayerHistory from './PlayerHistory.vue';
 import ExpectedRosterCatalogue from './ExpectedRosterCatalogue.vue';
 import type {RosterCatalogueBinding} from '@dota/contracts';
 import type {PreparedTeamView,RosterPreparationNotice} from '../roster-preparation';
+import {rosterSearchStatus} from '../roster-preparation';
 import {upcomingParticipants,upcomingProviderForSlot,upcomingTeamLabel} from '../upcoming-participants';
 const props=defineProps<{match:UpcomingMatch;rosterVersion?:string;live?:boolean;liveDraft?:boolean}>(),router=useRouter(),cache=useQueryClient();
 const templates=shallowReactive<Partial<Record<'A'|'B',InstanceType<typeof OwnerLineupTemplate>>>>({});
@@ -237,7 +238,7 @@ async function create(){
           <span v-else-if="confirmedAccount(p)" class="account-note">Связь аккаунта подтверждена ранее</span>
           <span v-else-if="p.status==='linked'&&p.account" class="account-note warning">Выбран другой аккаунт — требуется подтверждение</span>
           <span v-else-if="p.status==='suggested'&&p.account" class="account-note warning">Предложенный аккаунт — проверьте и подтвердите</span>
-          <span v-else class="account-note warning">{{p.status==='ambiguous'?'Несколько аккаунтов — выберите нужный':p.status==='conflict'?'Конфликт аккаунтов':p.reason==='external_search_deferred'?'Нужен расширенный поиск аккаунта':p.status==='source_unavailable'?'Поиск временно недоступен':'Аккаунт требует уточнения'}}</span>
+          <span v-else class="account-note warning">{{rosterSearchStatus(p)}}</span>
         </li></ul>
         <p v-if="proposed(slot)!.error" role="alert" class="error">{{proposed(slot)!.error}}</p>
         <p v-if="Object.keys(stages[slot].roles).length===5" class="hint">Проверьте ожидаемые роли. При отсутствии подсказок показан редактируемый черновик позиций, а не подтверждённые роли источника.</p>

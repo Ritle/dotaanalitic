@@ -1,4 +1,15 @@
 import type {RosterCatalogueCandidate,RosterCataloguePrepared} from '@dota/contracts';
+type PreparedPlayer=RosterCataloguePrepared['teams'][number]['players'][number];
+/** Search status describes evidence availability, never confirms a player identity. */
+export function rosterSearchStatus(player:Pick<PreparedPlayer,'status'|'reason'>):string{
+ const statuses={linked:'Аккаунт подтверждён',suggested:'Проверьте предложенный аккаунт',
+  ambiguous:'Выберите один из найденных аккаунтов',conflict:'Проверьте конфликт привязки',
+  not_found:'Совпадений не найдено. Укажите ID или ссылку на профиль.',
+  source_unavailable:'Источник поиска временно недоступен. Повторите позже.'};
+ if((player.status==='not_found'||player.status==='source_unavailable')&&player.reason==='external_search_deferred')
+  return 'Поиск по нику ещё не выполнен.';
+ return statuses[player.status];
+}
 /** A suggested draft choice still needs owner review; no tie-breaking by sample size. */
 export function preferredHistoryCandidate(candidates:readonly RosterCatalogueCandidate[]):RosterCatalogueCandidate|null{
  if(candidates.length>1&&candidates.some(p=>p.liquipedia))return null;

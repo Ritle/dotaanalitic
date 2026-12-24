@@ -229,19 +229,20 @@ export class RosterCatalogueService{
     registrySha256:hasRegistry?registry?.source.payloadSha256:null,fetchedAt:new Date().toISOString(),
     payloadSha256:digest(items),...warning});
   }
-  let observation=registry,results=items,unavailable=!registry;
+  let observation=registry,results=items,unavailable=!registry,searchCompleted=false;
   if(!results.length&&!account&&query.trim().length>=2&&!query.includes('://'))try{
    const cached=external?null:await this.repository.cached(discoveryKey(query));
    if(external||cached?.fresh){
     observation=external?await this.source(discoveryKey(query),discoveryQuery(query)):CatalogueObservationSchema.parse(cached!.observation);
     const found=discoveryCandidates(observation,query);
     results=rankPlayerCandidatesByHistory(exactFirst?rosterNameCandidates(found,query):found,query);
+    searchCompleted=true;unavailable=false;
    }
   }catch{unavailable=true;}
   const now=new Date().toISOString();
   return RosterCatalogueSearchResultSchema.parse({items:results,source:observation?'opendota':'local',sourceEndpoint:observation?.source.endpoint,
    fetchedAt:observation?.source.fetchedAt??now,payloadSha256:observation?.source.payloadSha256??createHash('sha256').update('[]').digest('hex'),registrySha256:registry?.source.payloadSha256??null,
-   ...(unavailable?{warning:'source_unavailable'}:!external&&!results.length?{warning:'external_search_deferred'}:{})});
+   ...(unavailable?{warning:'source_unavailable'}:!external&&!searchCompleted&&!results.length?{warning:'external_search_deferred'}:{})});
  }
  async prepare(owner:string,matchId:string,externalSearch=true){
   const state=await this.state(owner,matchId);
@@ -262,7 +263,7 @@ export class RosterCatalogueService{
     let search;try{search=await this.players(p.name??'',external>0,true,load);}catch{prepared.players.push({...p,linkToken:link.token,status:'source_unavailable',candidates:[]});continue;}
     if(search.sourceEndpoint?.startsWith('/search')||search.warning==='source_unavailable')external--;
     if(search.registrySha256)result.registrySha256=search.registrySha256;
-    prepared.players.push({...p,linkToken:link.token,status:search.items.length>1?'ambiguous':search.items.length===1?'suggested':search.warning?'source_unavailable':'not_found',...(search.warning?{reason:search.warning}:{}),candidates:search.items});
+    prepared.players.push({...p,linkToken:link.token,status:search.items.length>1?'ambiguous':search.items.length===1?'suggested':search.warning==='source_unavailable'?'source_unavailable':'not_found',...(search.warning?{reason:search.warning}:{}),candidates:search.items});
    }result.teams.push(prepared);
   }
   return result;

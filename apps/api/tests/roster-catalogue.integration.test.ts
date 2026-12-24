@@ -57,15 +57,17 @@ test('one registry fetch serves every search, ambiguous names keep distinct IDs'
 });
 
 test('automatic preparation defers external name search and validates the option',async()=>{
+ // This test must also work alone, before another test warms the pro directory.
+ expect((await post('prepare',{externalSearch:false})).statusCode).toBe(200);
  const cache=(await sql<{payload:unknown}>`SELECT payload FROM upcoming_source_cache WHERE cache_key='tournament:71001'`.execute(database.db)).rows[0]!.payload;
  const count=fixture.calls.length;
  try{
   await sql`UPDATE upcoming_source_cache SET payload=jsonb_set(payload,'{data,0,players,1,name}','"Synthetic unknown deferred player"') WHERE cache_key='tournament:71001'`.execute(database.db);
   const r=await post('prepare',{externalSearch:false});expect(r.statusCode,r.body).toBe(200);
-  expect(r.json().teams[0].players[1]).toMatchObject({status:'source_unavailable',reason:'external_search_deferred',candidates:[]});expect(fixture.calls).toHaveLength(count);
+  expect(r.json().teams[0].players[1]).toMatchObject({status:'not_found',reason:'external_search_deferred',candidates:[]});expect(fixture.calls).toHaveLength(count);
   await sql`UPDATE upcoming_source_cache SET payload=jsonb_set(payload,'{data,0,players,1,name}','"86"') WHERE cache_key='tournament:71001'`.execute(database.db);
   const numeric=await post('prepare',{externalSearch:false});expect(numeric.statusCode).toBe(200);
-  expect(numeric.json().teams[0].players[1]).toMatchObject({status:'source_unavailable',candidates:[]});expect(fixture.calls).toHaveLength(count);
+  expect(numeric.json().teams[0].players[1]).toMatchObject({status:'not_found',reason:'external_search_deferred',candidates:[]});expect(fixture.calls).toHaveLength(count);
   expect((await post('prepare',{externalSearch:'false'})).statusCode).toBe(400);
  }finally{await sql`UPDATE upcoming_source_cache SET payload=${JSON.stringify(cache)}::jsonb WHERE cache_key='tournament:71001'`.execute(database.db);}
 });
