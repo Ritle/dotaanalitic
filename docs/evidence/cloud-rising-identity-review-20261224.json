@@ -1,0 +1,267 @@
+{
+  "format": "cloud-rising-identity-review-v1",
+  "checkedAt": "2026-12-24T20:57:45.188Z",
+  "inputs": [
+    {
+      "path": "docs/evidence/full-preparation-review-20261224.json",
+      "sha256": "07f6fd9edc91f42cbc3b3bcb09903f8536110efde441fdd08c1468d367bf3f14"
+    },
+    {
+      "path": ".tools/participant-profile-plan.json",
+      "sha256": "d770943b68b3018ae2788ee5ca0f2b4f830c6df37ee143d27c770fbf0157ef69"
+    }
+  ],
+  "scope": {
+    "providerTeamId": "137428",
+    "stage": "22648",
+    "valveTeamId": "9886289",
+    "providerPlayerId": "52541",
+    "providerName": "根性 Nanami"
+  },
+  "status": "unresolved_provider_to_account_identity",
+  "accountId": "435460860",
+  "mapAppearances": [
+    {
+      "id": "9160811682",
+      "teamId": "9886289",
+      "startedAt": "2026-12-22T05:13:23.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1181192",
+        "fetchedAt": "2026-12-23T22:42:28.073Z",
+        "payloadSha256": "0578d1ffda218f8f26ac5611834ac933cd6474c54fe3479884fa8b8303722f4c",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9160874240",
+      "teamId": "9886289",
+      "startedAt": "2026-12-22T06:24:32.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1181192",
+        "fetchedAt": "2026-12-23T22:42:28.852Z",
+        "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9160761362",
+      "teamId": "9886289",
+      "startedAt": "2026-12-22T04:18:28.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1181187",
+        "fetchedAt": "2026-12-23T22:42:29.851Z",
+        "payloadSha256": "d4c188a9585df73d12b8fbfbd546bc0d630fe50a1358f15a6fea7dfd065e9b09",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9158654127",
+      "teamId": "9886289",
+      "startedAt": "2026-12-21T04:15:55.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1180960",
+        "fetchedAt": "2026-12-23T22:42:30.628Z",
+        "payloadSha256": "f50a58fc7df3028bd2372f8694d11165ee8d2a34d6bc0fdd133c65f433e9a0c0",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9158703461",
+      "teamId": "9886289",
+      "startedAt": "2026-12-21T05:08:46.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1180960",
+        "fetchedAt": "2026-12-23T22:42:31.761Z",
+        "payloadSha256": "9d4e891d382a142334f8353cfd5e8ac9c91a8e9169c0b4bc17c0d1a6aadecd66",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9158765108",
+      "teamId": "9886289",
+      "startedAt": "2026-12-21T06:17:01.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1180960",
+        "fetchedAt": "2026-12-23T22:42:32.525Z",
+        "payloadSha256": "a61737f535b3476b491b61a056b949b3c9e14e75f493e875136be9d322f229c4",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9151270447",
+      "teamId": "9886289",
+      "startedAt": "2026-12-18T04:09:17.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179992",
+        "fetchedAt": "2026-12-23T23:42:35.255Z",
+        "payloadSha256": "e67a3ebdd1520cb96caf11be01df844bd9ac6709a956d0b506ef31c3093ad23c",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9151326918",
+      "teamId": "9886289",
+      "startedAt": "2026-12-18T04:57:39.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179992",
+        "fetchedAt": "2026-12-23T23:42:36.210Z",
+        "payloadSha256": "aff6a6ce3e9b364d9a62dfadcd089bfc990a8970d49938ed984784c2a2894f4e",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9149286135",
+      "teamId": "9886289",
+      "startedAt": "2026-12-17T07:09:38.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179746",
+        "fetchedAt": "2026-12-24T00:12:28.504Z",
+        "payloadSha256": "b85f9d3009e2eedcf88f186f8567827bb3e18e0601a17edcc087e93820ebbe5c",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9149352599",
+      "teamId": "9886289",
+      "startedAt": "2026-12-17T08:10:32.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179746",
+        "fetchedAt": "2026-12-24T00:12:29.233Z",
+        "payloadSha256": "c0fc7060dbb61768fce93142be3a0826f4d9d5b82d984ae840cf42fa73f7ce0c",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9149447650",
+      "teamId": "9886289",
+      "startedAt": "2026-12-17T09:33:21.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179746",
+        "fetchedAt": "2026-12-24T00:12:30.284Z",
+        "payloadSha256": "6a18c81d8da373c11ee5d689610fd43b80537c23bed6f97c92fb3f153016c271",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9147312204",
+      "teamId": "9886289",
+      "startedAt": "2026-12-16T10:07:15.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179520",
+        "fetchedAt": "2026-12-24T00:42:33.827Z",
+        "payloadSha256": "cf599532344be3273c936908513e209fe5a696caf7c7524072a44e42bb597aa1",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9147118730",
+      "teamId": "9886289",
+      "startedAt": "2026-12-16T07:27:13.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1179503",
+        "fetchedAt": "2026-12-24T01:12:24.350Z",
+        "payloadSha256": "16a225263fba9ce8f87bc808c90b0b966fe9d3356bb215a781e67693b546d7e0",
+        "scope": "league_roster_only"
+      }
+    },
+    {
+      "id": "9136754453",
+      "teamId": "9886289",
+      "startedAt": "2026-12-12T05:17:18.000Z",
+      "source": {
+        "provider": "valve",
+        "leagueId": "20277",
+        "seriesId": "1178266",
+        "fetchedAt": "2026-12-24T02:42:28.721Z",
+        "payloadSha256": "a8ce5ba1465f1433fd315ffaf0d3c91b434d5646a98e638756ef9e7011c106d2",
+        "scope": "league_roster_only"
+      }
+    }
+  ],
+  "registry": [
+    {
+      "id": "435460860",
+      "name": "根",
+      "teamId": "9885928",
+      "teamName": "Thriving",
+      "aliases": [
+        "吃了不烧心"
+      ]
+    }
+  ],
+  "alternateNameSearchCandidate": {
+    "accountId": "1598235859",
+    "name": "根性 Nanami",
+    "presentInReviewedCloudMaps": false,
+    "ownership": "unknown"
+  },
+  "webReview": {
+    "method": "Targeted web text extraction/search; retrieved pages may be cached, timestamps of publication are not assumed to be fetchedAt.",
+    "sources": [
+      {
+        "url": "https://www.dotabuff.com/esports/players/435460860",
+        "access": "page",
+        "supports": "Numeric account uses 根; Offlane; Cloud Rising 9886289 appearances through December 22. Does not state Nanami alias."
+      },
+      {
+        "url": "https://www.dotabuff.com/players/435460860",
+        "access": "page",
+        "supports": "Same numeric public profile displays 吃了不烧心."
+      },
+      {
+        "url": "https://esports.op.gg/dota2/teams/1060",
+        "access": "search_excerpt",
+        "supports": "Current displayed registration includes 根性 Nanami; explicitly sourced from PandaScore, not independent identity evidence."
+      },
+      {
+        "url": "https://esportsresults.com/player/nanami-52541",
+        "access": "search_excerpt_only_direct_open_failed",
+        "supports": "Excerpt associates this label with 7AVAGE. Possible source inconsistency; does not establish either Steam account ownership."
+      },
+      {
+        "url": "https://www.dotabuff.com/esports/players/1598235859",
+        "access": "unavailable",
+        "supports": null
+      }
+    ]
+  },
+  "checks": {
+    "uniqueMapAppearances": 14,
+    "automaticAssignments": 4,
+    "noAssignmentByElimination": true,
+    "explicitHypotheticalAssignmentPassesFormContract": true,
+    "productionWrites": false
+  },
+  "limitations": [
+    "The explicit form assignment is hypothetical, not owner confirmation or proof of identity.",
+    "No automatic alias, account merge, saved roster, role or model changes.",
+    "No live API refresh, full API/DB replay, browser acceptance or deployment in this review."
+  ],
+  "next": "Owner review of account 435460860 using dated Cloud Rising map evidence; do not merge it with 1598235859 or declare the Nanami alias verified."
+}
