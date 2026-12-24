@@ -1,0 +1,68 @@
+{
+  "format": "descriptive-r4-delivery-v1",
+  "snapshotSha256": "35df38978ec8d53a14bcb02efac1904e8661a7ac313629bd87e385cfe6c61cb0",
+  "protocolReceiptSha256": "5dbe0f85a842bd5f9ff0cbcf9f0dabf5c6bfeccf1615d1fb4d48eddcb869c721",
+  "packetSha256": "4880631cf02dcb173ff2e5ae48b814b3ee8c8097babb88afcd00a17ed8428ff8",
+  "catalogueSha256": "d00912a45a6f98a23f3fc865fb8d4ba3622af7eea11a9f891425006702a95a39",
+  "before": {
+    "checkedAt": "2026-12-24T17:57:40.819810Z",
+    "verifiedRevisions": 52,
+    "revisionSetSha256": "9c435174648a781f76e214c1b506085961482ca432ff6cdcfba0dc971304fedb",
+    "allowedIds": 34,
+    "existingPointers": 0,
+    "existingMaps": 0,
+    "acceptedProMaps": 2838
+  },
+  "registry": {
+    "commitObservedAt": "2026-12-24T17:59:19.459892Z",
+    "insertedProtocols": 34,
+    "insertedPointers": 34,
+    "sameTransactionRepeatInserts": 0
+  },
+  "firstFullReadback": {
+    "checkedAt": "2026-12-24T18:01:00.293Z",
+    "verifiedHashes": 68,
+    "matchingProjections": 34,
+    "matchingProviderReceipts": 34,
+    "matchingSlots": 340,
+    "distinctAccounts": 80,
+    "selectedAccounts": 36,
+    "matchedAccountLinks": 154,
+    "unknownPatchIds": 34,
+    "conflicts": 0,
+    "acceptedProMaps": 2872
+  },
+  "cycles": [
+    {
+      "at": "2026-12-24T17:59:41.169Z",
+      "imported": 20,
+      "remaining": 14,
+      "maps": 2858,
+      "providerRequests": 0
+    },
+    {
+      "at": "2026-12-24T18:00:49.304Z",
+      "imported": 14,
+      "remaining": 0,
+      "maps": 2872,
+      "providerRequests": 0
+    },
+    {
+      "at": "2026-12-24T18:01:52.576Z",
+      "imported": 0,
+      "remaining": 0,
+      "maps": 2872,
+      "providerRequests": 0
+    }
+  ],
+  "repeatReadback": {
+    "checkedAt": "2026-12-24T18:02:01.657Z",
+    "verifiedHashes": 68,
+    "matchingProjections": 34,
+    "feedItems": 34,
+    "matchingSlots": 340,
+    "matchedAccountLinks": 154,
+    "acceptedProMaps": 2872,
+    "conflicts": 0
+  }
+}
