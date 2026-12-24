@@ -1,4 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
+import {AccountFiveSchema,AccountFiveWriteSchema,ResolvedAccountFiveSchema,type AccountFiveWrite,type AccountFiveRolesWrite} from './account-five-contract.js';
+import {readAccountFive,replayAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from './account-five-store.js';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
 import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
 import {parseReviewList,readRecentFives,readRecentLeagues,sharedSteamSnapshot,steamScope} from './recent-fives.js';
@@ -60,6 +62,66 @@ export class RosterCatalogueService{
   private readonly rolesForReview?:Pick<import('../catalog/role-profile-service.js').RoleProfileService,'recentProfiles'>){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
+ async resolveAccountFive(scope:TournamentTeam,revision:number){
+  const {current}=await this.accountFive(scope);
+  if(!current||current.revision!==revision)throw new RosterCatalogueError('conflict');
+  const {opponents}=await this.context(scope),name=opponents.find(t=>t.providerTeamId===scope.teamId)?.name;
+  if(!name)throw new RosterCatalogueError('source_unavailable');
+  const provisioner=new IdentityProvisioner(this.db),selected:Parameters<typeof prepareRosterReviews>[2]=[],profiles:CatalogueObservation[]=[];
+  for(const p of current.players){
+   const search=await this.search(scope,'players',p.accountId),card=search.items.find(c=>c.id===p.accountId&&!c.discovery);
+   if(!card)throw new RosterCatalogueError('source_unavailable');
+   selected.push({accountId:p.accountId,localPlayerId:card.localPlayerId,profileSha256:card.profileSha256});
+   if(!card.localPlayerId&&card.profileSha256)profiles.push(await this.source('player:'+p.accountId));
+  }
+  const registry=selected.some(p=>!p.localPlayerId&&!p.profileSha256)?await this.source('registry'):null;
+  const reviews=prepareRosterReviews(registry,null,selected,profiles,new Date().toISOString()),appliedRows:Awaited<ReturnType<IdentityProvisioner['preview']>>['rows']=[];
+  for(const review of reviews){const plan=await provisioner.preview(review);
+   if(plan.status==='blocked')throw new RosterCatalogueError('conflict');
+   try{appliedRows.push(...(await provisioner.apply(review,plan.fingerprint)).planAfter.rows);}
+   catch(e){if(e instanceof IdentityProvisionError)throw new RosterCatalogueError('conflict');throw e;}
+  }
+  const players=current.players.map(p=>{const playerId=selected.find(r=>r.accountId===p.accountId)?.localPlayerId??appliedRows.find(r=>r.accountId===p.accountId)?.playerId;
+   if(!playerId)throw new RosterCatalogueError('source_unavailable');return {accountId:p.accountId,playerId,name:p.name};});
+  if((await this.accountFive(scope)).current?.revision!==revision)throw new RosterCatalogueError('conflict');
+  const team=await this.repository.pandaTeam(scope.teamId,name,{fetchedAt:current.recordedAt,payloadSha256:current.rosterSha256});
+  return ResolvedAccountFiveSchema.parse({revision,teamId:team.id,teamName:team.name,recordedAt:current.recordedAt,players,roles:current.roles});
+ }
+ async confirmAccountFiveRoles(scope:TournamentTeam,input:AccountFiveRolesWrite){
+  return {current:await withAccountFiveAuthority(this.db,db=>saveAccountFiveRoles(db,scope,input))};
+ }
+ async accountFive(scope:TournamentTeam){
+  // Reading an existing choice must not need a fresh provider response.
+  return {current:await withAccountFiveAuthority(this.db,db=>readAccountFive(db,scope))};
+ }
+ async selectAccountFive(owner:string,scope:TournamentTeam,input:AccountFiveWrite){
+  input=AccountFiveWriteSchema.parse(input);
+  const replay=await withAccountFiveAuthority(this.db,db=>replayAccountFive(db,scope,input));
+  if(replay)return {current:replay};
+  const {rosters}=await this.context(scope);
+  if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==input.rosterSha256)throw new RosterCatalogueError('source_changed');
+  const prepared=await this.prepareTournamentTeam(owner,scope,true);
+  const five=prepared.recentFives?.find(f=>f.map.mapId===input.mapId&&f.side===input.side&&f.map.source.payloadSha256===input.mapSha256);
+  const side=five?.map.sides.find(s=>s.side===input.side);
+  if(prepared.rosterSha256!==input.rosterSha256||!five||five.map.status!=='ready'||!side?.players||!side.externalTeamId||five.count<2)throw new RosterCatalogueError('source_changed');
+  const now=new Date().toISOString();
+  if(five.map.startedAt>=now||five.map.source.fetchedAt>now)throw new RosterCatalogueError('invalid');
+  const players=[];
+  for(const p of side.players){
+   const profile=await this.search(scope,'players',p.accountId);
+   const card=profile.items.find(c=>c.id===p.accountId&&!c.discovery);
+   if(!card)throw new RosterCatalogueError('source_unavailable');
+   players.push({accountId:p.accountId,name:card.name||p.name||p.persona||p.accountId,
+    profile:{source:profile.source,endpoint:profile.sourceEndpoint,fetchedAt:profile.fetchedAt,sha256:profile.payloadSha256}});
+  }
+  // Source bytes must still be current after profile lookup. No provider player links are written.
+  const fresh=await this.context(scope);
+  if(fresh.rosters?.status!=='ready'||fresh.rosters.snapshot?.source.payloadSha256!==input.rosterSha256)throw new RosterCatalogueError('source_changed');
+  const selection=AccountFiveSchema.omit({revision:true,recordedAt:true}).parse({tournamentId:scope.tournamentId,providerTeamId:scope.teamId,
+   rosterSha256:input.rosterSha256,basis:'owner_selected_map_participants',players,
+   map:{id:input.mapId,provider:five.map.source.provider,side:input.side,teamId:side.externalTeamId,startedAt:five.map.startedAt,fetchedAt:five.map.source.fetchedAt,sha256:input.mapSha256}});
+  return {current:await withAccountFiveAuthority(this.db,db=>saveAccountFive(db,scope,input,selection))};
+ }
  async inbox(owner:string,includeChecks=false){
    if(!this.direct)throw new GeneralError(false);
    const [rows,options]=await Promise.all([this.direct.pendingTeams(),this.upcoming.tournaments()]);

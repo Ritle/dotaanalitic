@@ -1,0 +1,33 @@
+import {afterEach,expect,test,vi} from 'vitest';
+vi.mock('../src/catalog',()=>({readCatalog:vi.fn()}));
+vi.mock('../src/auth',()=>({ownerAuth:{value:{csrfToken:'synthetic-csrf'}}}));
+import {readCatalog} from '../src/catalog';
+import {confirmAccountRoles,sameAccountRoles} from '../src/account-five';
+const read=vi.mocked(readCatalog),players=Array.from({length:5},(_,i)=>({accountId:String(1001+i)}));
+const roles=players.map((p,i)=>({...p,rolePos:i+1})),assignments=Object.fromEntries(roles.map(p=>[p.accountId,p.rolePos]));
+afterEach(()=>vi.resetAllMocks());
+test('only exact account roles can be reused; map order is not a role assignment',()=>{
+ expect(sameAccountRoles({players},assignments)).toBe(false);
+ expect(sameAccountRoles({players:[...players].reverse(),roles},assignments)).toBe(true);
+ expect(sameAccountRoles({players:[...players.slice(1),{accountId:'1999'}],roles},assignments)).toBe(false);
+});
+test('already confirmed roles read the current revision without another write',async()=>{
+ read.mockResolvedValue({revision:2});
+ await confirmAccountRoles('upcoming/test',{revision:2,players,roles},assignments,{text:'',id:''},new AbortController().signal);
+ expect(read).toHaveBeenCalledTimes(1);expect(read.mock.calls[0]![0]).toBe('upcoming/test/resolve-account-five');
+ expect(JSON.parse(read.mock.calls[0]![3]!.body as string)).toEqual({revision:2});
+});
+test('a lost resolve response retries the same role write key and preserves the draft',async()=>{
+ const draft={revision:1,players},retry={text:'',id:''},signal=new AbortController().signal;
+ read.mockResolvedValueOnce({current:{revision:2}}).mockRejectedValueOnce(Error('connection lost'));
+ await expect(confirmAccountRoles('upcoming/test',draft,assignments,retry,signal)).rejects.toThrow('connection lost');
+ const first=JSON.parse(read.mock.calls[0]![3]!.body as string);
+ read.mockResolvedValueOnce({current:{revision:2}}).mockResolvedValueOnce({revision:2});
+ await confirmAccountRoles('upcoming/test',draft,assignments,retry,signal);
+ expect(JSON.parse(read.mock.calls[2]![3]!.body as string)).toEqual(first);
+ expect(draft.revision).toBe(1);expect(first.roles).toEqual(roles);
+});
+test('unknown or duplicate positions cannot be sent as confirmation',async()=>{
+ await expect(confirmAccountRoles('upcoming/test',{revision:1,players},{}, {text:'',id:''},new AbortController().signal)).rejects.toThrow();
+ expect(read).not.toHaveBeenCalled();
+});

@@ -1,0 +1,57 @@
+<script setup lang="ts">
+import {computed,ref,onMounted,onBeforeUnmount} from 'vue';
+import {AccountFiveStateSchema,type AccountFive,type ResolvedAccountFive} from '../../../api/src/modules/upcoming/account-five-contract';
+import {confirmAccountRoles} from '../account-five';
+import {readCatalog,dateLabel} from '../catalog';
+import {ownerAuth} from '../auth';
+const props=defineProps<{path:string;label:string;disabled?:boolean}>();
+const emit=defineEmits<{apply:[value:ResolvedAccountFive,roles:Record<string,number>];busy:[value:boolean];state:[value:'loading'|'present'|'none'|'unavailable']}>();
+const current=ref<AccountFive|null>(null),loading=ref(false),error=ref(''),roles=ref<Record<string,number>>({});
+const controller=new AbortController();onBeforeUnmount(()=>controller.abort());
+const retry={text:'',id:''};
+const roleNames=['Carry','Mid','Offlane','SemiSupport','Hard Support'];
+const ready=computed(()=>!!current.value&&current.value.players.every(p=>Number.isInteger(roles.value[p.accountId])&&roles.value[p.accountId]!>=1&&roles.value[p.accountId]!<=5)&&new Set(current.value.players.map(p=>roles.value[p.accountId])).size===5);
+const post=(body:unknown)=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
+async function load(){
+ loading.value=true;emit('state','loading');error.value='';
+ try{const state=await readCatalog(props.path+'/account-five',AccountFiveStateSchema,controller.signal,post({}));
+  if(!controller.signal.aborted){current.value=state.current;roles.value=Object.fromEntries(state.current?.roles?.map(p=>[p.accountId,p.rolePos])??[]);retry.text='';emit('state',state.current?'present':'none');}}
+ catch(e){if(!controller.signal.aborted){emit('state','unavailable');error.value=e instanceof Error?e.message:'Не удалось прочитать ожидаемую пятёрку.';}}
+ finally{loading.value=false;}
+}
+onMounted(load);
+async function apply(){
+ if(props.disabled||loading.value||!current.value||!ready.value)return;
+ const assignments={...roles.value};loading.value=true;emit('busy',true);error.value='';
+ try{
+  const resolved=await confirmAccountRoles(props.path,current.value,assignments,retry,controller.signal);
+  if(!controller.signal.aborted){current.value={...current.value,revision:resolved.revision,recordedAt:resolved.recordedAt,roles:resolved.roles};emit('busy',false);emit('apply',resolved,assignments);}
+ }catch(e){if(!controller.signal.aborted)error.value=e instanceof Error?e.message:'Не удалось подготовить записи игроков.';}
+ finally{loading.value=false;emit('busy',false);}
+}
+</script>
+<template>
+ <section v-if="current||error" aria-label="Сохранённая пятёрка по картам">
+  <h4>{{label}} · ожидаемая пятёрка по картам</h4>
+  <template v-if="current">
+   <p>Выбор владельца от {{dateLabel(current.recordedAt)}} · редакция {{current.revision}}. Проверьте участие и назначьте роли для этой встречи.</p>
+   <fieldset :disabled="loading||disabled">
+    <legend>Роли выбранных игроков</legend>
+    <label v-for="p in current.players" :key="p.accountId">{{p.name}} · ID {{p.accountId}}
+     <select v-model.number="roles[p.accountId]" :aria-label="'Роль '+p.name">
+      <option :value="undefined" disabled>Выберите роль</option>
+      <option v-for="(name,index) in roleNames" :key="index" :value="index+1">{{name}}</option>
+     </select>
+    </label>
+    <p v-if="!ready">Нужны пять разных ролей. Порядок в карте не определяет позицию игрока.</p>
+    <button type="button" :disabled="!ready" @click="apply">Подтвердить роли и использовать пятёрку</button>
+   </fieldset>
+  </template>
+  <p v-if="loading" role="status">Читаем состав…</p>
+  <p v-if="error" role="alert">{{error}}</p>
+  <button type="button" :disabled="loading||disabled" @click="load">Перечитать ожидаемую пятёрку</button>
+ </section>
+</template>
+<style scoped>
+label{display:block;margin-block:var(--space-2)}select{margin-left:var(--space-2)}
+</style>

@@ -1,0 +1,115 @@
+import {randomBytes,randomUUID} from 'node:crypto';
+import {afterAll,beforeAll,expect,test,vi} from 'vitest';
+import {sql} from '@dota/db';
+import {testDatabase} from '../../../tests/helpers/postgres';
+import {syntheticCatalogue} from '../../../tests/helpers/roster-catalogue';
+import {syntheticRosters,syntheticSchedule,scheduleToken} from '../../../tests/helpers/upcoming';
+import {buildApp} from '../src/app';
+import {readConfig} from '../src/config';
+import {AuthService} from '../src/modules/auth/service';
+import {RosterCatalogueService} from '../src/modules/upcoming/catalogue-service';
+import {AccountFiveSchema,AccountFiveWriteSchema,AccountFiveRolesWriteSchema,type AccountFive} from '../src/modules/upcoming/account-five-contract';
+import {AccountFiveConflict,readAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from '../src/modules/upcoming/account-five-store';
+import type {FastifyInstance} from 'fastify';
+import type {RosterCataloguePrepared} from '@dota/contracts';
+let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,rosterSha:string;
+const fixture=syntheticCatalogue(),scope={tournamentId:'71001',teamId:'74001'},base='/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/';
+const at=new Date().toISOString(),started=new Date(Date.now()-86400000).toISOString(),mapSha='b'.repeat(64);
+const players=fixture.players.slice(0,5).map(p=>({accountId:String(p.account_id),name:p.name,profile:{source:'opendota' as const,fetchedAt:at,sha256:fixture.registry.source.payloadSha256}}));
+const selection=(s=scope):Omit<AccountFive,'revision'|'recordedAt'>=>({tournamentId:s.tournamentId,providerTeamId:s.teamId,rosterSha256:rosterSha,
+ map:{id:'910001',provider:'opendota',side:'radiant',teamId:'71',startedAt:started,fetchedAt:at,sha256:mapSha},players,basis:'owner_selected_map_participants'});
+const input=(revision=0)=>({requestId:randomUUID(),expectedRevision:revision,rosterSha256:rosterSha,mapId:'910001',side:'radiant' as const,mapSha256:mapSha,confirmedByOwner:true as const});
+const headers=()=>({cookie,origin:'http://localhost:5173','x-csrf-token':csrf});
+const post=(action:string,payload:unknown)=>app.inject({method:'POST',url:base+action,headers:headers(),payload});
+beforeAll(async()=>{
+ database=await testDatabase();const password=randomBytes(24).toString('base64url');
+ await new AuthService(database.db).provision('synthetic-account-five',password);
+ app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{
+  db:database.db,logger:false,catalogueProvider:fixture.provider,
+  pandascoreFetch:async url=>Response.json(url.pathname.endsWith('/rosters')?syntheticRosters():syntheticSchedule())});
+ const login=await app.inject({method:'POST',url:'/api/v1/auth/login',headers:{origin:'http://localhost:5173'},payload:{login:'synthetic-account-five',password}});
+ const cookies=login.headers['set-cookie'];cookie=(Array.isArray(cookies)?cookies:[cookies??'']).map(c=>c.split(';')[0]).join('; ');csrf=login.json().csrfToken;
+ for(const url of ['/api/v1/upcoming/refresh','/api/v1/upcoming/tournaments/71001/refresh'])expect((await app.inject({method:'POST',url,headers:headers(),payload:{}})).statusCode).toBe(200);
+ rosterSha=(await app.inject({url:'/api/v1/upcoming/70001/catalogue',headers:{cookie}})).json().rosterSha256;
+},90000);
+afterAll(async()=>{vi.restoreAllMocks();vi.unstubAllEnvs();await app?.close();await database?.close();},30000);
+
+test('immutable account selections support CAS, concurrent writers, exact replay and stage isolation',async()=>{
+ const scoped={tournamentId:'99991',teamId:'74001'},body=input(),snapshot=selection(scoped);
+ expect(await readAccountFive(database.db,scoped)).toBeNull();
+ const first=await saveAccountFive(database.db,scoped,body,snapshot);
+ expect(first.revision).toBe(1);
+ expect(await saveAccountFive(database.db,scoped,body,snapshot)).toEqual(first);
+ await expect(saveAccountFive(database.db,scoped,{...body,mapSha256:'c'.repeat(64)},snapshot)).rejects.toBeInstanceOf(AccountFiveConflict);
+ await expect(saveAccountFive(database.db,scoped,input(),snapshot)).rejects.toBeInstanceOf(AccountFiveConflict);
+ const writes=await Promise.allSettled([saveAccountFive(database.db,scoped,input(1),snapshot),saveAccountFive(database.db,scoped,input(1),snapshot)]);
+ expect(writes.filter(r=>r.status==='fulfilled')).toHaveLength(1);
+ expect(writes.filter(r=>r.status==='rejected')).toHaveLength(1);
+ expect((await readAccountFive(database.db,scoped))?.revision).toBe(2);
+ expect(await saveAccountFive(database.db,scoped,body,snapshot)).toEqual(first);
+ expect(await readAccountFive(database.db,{...scoped,tournamentId:'99992'})).toBeNull();
+ await expect(saveAccountFive(database.db,{...scoped,tournamentId:'99992'},body,selection({...scoped,tournamentId:'99992'}))).rejects.toBeInstanceOf(AccountFiveConflict);
+ for(const statement of ['UPDATE preparation_authority.account_five_selections SET revision=3','DELETE FROM preparation_authority.account_five_selections','TRUNCATE preparation_authority.account_five_selections'])
+  await expect(sql.raw(statement).execute(database.db)).rejects.toThrow();
+});
+
+test('strict contracts reject duplicate or injected identities and invalid revision bounds',()=>{
+ const saved={...selection(),revision:1,recordedAt:at};
+ expect(AccountFiveSchema.safeParse({...saved,players:[...players.slice(0,4),players[0]]}).success).toBe(false);
+ expect(AccountFiveSchema.safeParse({...saved,players:players.map(p=>({...p,providerPlayerId:'52541'}))}).success).toBe(false);
+ expect(AccountFiveWriteSchema.safeParse({...input(),expectedRevision:2147483647}).success).toBe(false);
+ expect(AccountFiveWriteSchema.safeParse({...input(),players:['435460860']}).success).toBe(false);
+});
+
+test('HTTP save and resolve use five numeric participants, preserve provider links and reject changed evidence',async()=>{
+ const five={map:{status:'ready',mapId:'910001',startedAt:started,source:{provider:'opendota',fetchedAt:at,payloadSha256:mapSha},
+  sides:[{side:'radiant',externalTeamId:'71',name:'Synthetic Alpha',players:players.map(p=>({...p,heroId:'1',persona:null}))}]},side:'radiant',count:3,teamIds:['71'],leagueIds:['1'],checkedAt:at,labels:[]};
+ const prepare=vi.spyOn(RosterCatalogueService.prototype,'prepareTournamentTeam').mockResolvedValue({rosterSha256:rosterSha,recentFives:[five]} as unknown as RosterCataloguePrepared['teams'][number]);
+ try{
+  const body=input();
+  expect((await app.inject({method:'POST',url:base+'select-account-five',headers:{...headers(),'x-csrf-token':''},payload:body})).statusCode).toBe(403);
+  expect((await post('select-account-five',{...body,providerPlayerId:'52541'})).statusCode).toBe(400);
+  for(const changed of [{mapId:'910002'},{side:'dire'},{mapSha256:'c'.repeat(64)},{rosterSha256:'d'.repeat(64)}])
+   expect((await post('select-account-five',{...body,...changed})).statusCode).toBe(409);
+  const saved=await post('select-account-five',body);expect(saved.statusCode,saved.body).toBe(200);
+  expect(saved.json().current.players.map((p:{accountId:string})=>p.accountId)).toEqual(players.map(p=>p.accountId));
+  expect((await post('account-five',{})).json()).toEqual(saved.json());
+  prepare.mockRejectedValueOnce(Error('source offline after save'));
+  const count=fixture.calls.length;
+  expect((await post('select-account-five',body)).json()).toEqual(saved.json());
+  expect(fixture.calls).toHaveLength(count); // Replay cannot request a new source.
+  const resolved=await post('resolve-account-five',{revision:1});expect(resolved.statusCode,resolved.body).toBe(200);
+  expect(new Set(resolved.json().players.map((p:{playerId:string})=>p.playerId)).size).toBe(5);
+  expect(resolved.json().players.map((p:{accountId:string})=>p.accountId)).toEqual(players.map(p=>p.accountId));
+  expect((await post('resolve-account-five',{revision:2})).statusCode).toBe(409);
+  const roles=players.map((p,i)=>({accountId:p.accountId,rolePos:i+1}));
+  const roleRequest={requestId:randomUUID(),expectedRevision:1,roles,confirmedByOwner:true};
+  expect(AccountFiveRolesWriteSchema.safeParse({...roleRequest,roles:roles.map(p=>({...p,rolePos:1}))}).success).toBe(false);
+  expect((await post('account-five-roles',{...roleRequest,roles:roles.map((p,i)=>i===0?{...p,accountId:'1999'}:p)})).statusCode).toBe(409);
+  const roleSave=await post('account-five-roles',roleRequest);expect(roleSave.statusCode,roleSave.body).toBe(200);
+  expect(roleSave.json().current).toMatchObject({revision:2,roles});
+  expect((await post('account-five-roles',roleRequest)).json()).toEqual(roleSave.json());
+  expect((await post('account-five-roles',{...roleRequest,requestId:randomUUID()})).statusCode).toBe(409);
+  expect((await post('resolve-account-five',{revision:1})).statusCode).toBe(409);
+  expect((await post('resolve-account-five',{revision:2})).json()).toMatchObject({revision:2,roles});
+  expect((await post('account-five',{})).json()).toEqual(roleSave.json());
+  for(const table of ['provider_player_links','expected_roster_catalogue_bindings','owner_lineup_templates'])
+   expect((await sql.raw('SELECT * FROM '+table).execute(database.db)).rows).toHaveLength(0);
+ }finally{prepare.mockRestore();}
+});
+
+test('updating the same numeric five retains roles; a replacement requires new roles',async()=>{
+ const scoped={tournamentId:'99993',teamId:'74001'},snapshot=selection(scoped);
+ await saveAccountFive(database.db,scoped,input(),snapshot);
+ const roles=players.map((p,i)=>({accountId:p.accountId,rolePos:i+1}));
+ await saveAccountFiveRoles(database.db,scoped,{requestId:randomUUID(),expectedRevision:1,roles,confirmedByOwner:true});
+ expect((await saveAccountFive(database.db,scoped,input(2),{...snapshot,players:[...snapshot.players].reverse()})).roles).toEqual(roles);
+ const next={...snapshot,map:{...snapshot.map,id:'910002'},players:snapshot.players.map((p,i)=>i===0?{...p,accountId:'1999'}:p)};
+ expect((await saveAccountFive(database.db,scoped,{...input(3),mapId:'910002'},next)).roles).toBeUndefined();
+});
+
+test('missing shared authority never falls back to local storage outside tests',async()=>{
+ const action=vi.fn();vi.stubEnv('VITEST','');vi.stubEnv('NODE_ENV','production');vi.stubEnv('PANDASCORE_SHARED_DATABASE_URL','');
+ try{await expect(withAccountFiveAuthority(database.db,action)).rejects.toThrow('account_five_authority_not_configured');expect(action).not.toHaveBeenCalled();}
+ finally{vi.unstubAllEnvs();}
+});

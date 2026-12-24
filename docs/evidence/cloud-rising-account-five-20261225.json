@@ -1,0 +1,42 @@
+{
+  "format": "cloud-rising-account-five-trial-v1",
+  "checkedAt": "2026-12-24T22:25:10.235Z",
+  "replayAt": "2026-12-24T20:23:53.434Z",
+  "method": "Fresh isolated PostgreSQL 16, unmodified public source observations replayed at audit time, production service select/read/resolve; no external provider fetch and no live writes.",
+  "rosterSha256": "d2cd90ff47f09ac082e95694eaa56ecabe68e0dd8fc11aeb5a2f2e142dceb7af",
+  "mapId": "9160874240",
+  "players": [
+    {
+      "accountId": "373667079",
+      "name": "Yumeyume-"
+    },
+    {
+      "accountId": "307291170",
+      "name": "Q7"
+    },
+    {
+      "accountId": "355409883",
+      "name": "毁灭"
+    },
+    {
+      "accountId": "435460860",
+      "name": "根"
+    },
+    {
+      "accountId": "191597529",
+      "name": "Q"
+    }
+  ],
+  "checks": {
+    "fiveAccountsSaved": true,
+    "replaySame": true,
+    "reopenSame": true,
+    "resolvedUniquePlayers": 5,
+    "providerLinksUnchanged": true
+  },
+  "limitations": [
+    "Not fresh browser or VPS deployment acceptance.",
+    "No Nanami identity association or automatic future attendance claim.",
+    "Historical source clocks retained; local cache expiry projected for isolated replay only."
+  ]
+}

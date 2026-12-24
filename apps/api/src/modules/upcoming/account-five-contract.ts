@@ -1,0 +1,26 @@
+import {z} from 'zod';
+import {CatalogIdSchema,Steam32Schema} from '@dota/contracts';
+const sha=z.string().regex(/^[a-f0-9]{64}$/);
+const roles=z.array(z.object({accountId:Steam32Schema,rolePos:z.number().int().min(1).max(5)}).strict()).length(5)
+ .refine(rows=>new Set(rows.map(p=>p.accountId)).size===5&&new Set(rows.map(p=>p.rolePos)).size===5);
+export const AccountFiveRolesWriteSchema=z.object({requestId:z.uuid(),expectedRevision:z.number().int().positive().max(2147483646),roles,confirmedByOwner:z.literal(true)}).strict();
+export type AccountFiveRolesWrite=z.infer<typeof AccountFiveRolesWriteSchema>;
+export const AccountFiveWriteSchema=z.object({requestId:z.uuid(),expectedRevision:z.number().int().min(0).max(2147483646),
+ rosterSha256:sha,mapId:CatalogIdSchema,side:z.enum(['radiant','dire']),mapSha256:sha,
+ confirmedByOwner:z.literal(true)}).strict();
+export type AccountFiveWrite=z.infer<typeof AccountFiveWriteSchema>;
+export const AccountFiveSchema=z.object({revision:z.number().int().positive(),tournamentId:CatalogIdSchema,providerTeamId:CatalogIdSchema,
+ recordedAt:z.iso.datetime(),rosterSha256:sha,
+ map:z.object({id:CatalogIdSchema,provider:z.enum(['opendota','valve']),side:z.enum(['radiant','dire']),teamId:CatalogIdSchema,startedAt:z.iso.datetime(),fetchedAt:z.iso.datetime(),sha256:sha}).strict(),
+ players:z.array(z.object({accountId:Steam32Schema,name:z.string().min(1).max(256),
+  profile:z.object({source:z.enum(['opendota','local','shared_registry','liquipedia','combined']),endpoint:z.string().max(1000).optional(),fetchedAt:z.iso.datetime(),sha256:sha}).strict()}).strict()).length(5)
+ .refine(rows=>new Set(rows.map(p=>p.accountId)).size===5),
+ roles:roles.optional(),basis:z.literal('owner_selected_map_participants')}).strict();
+export type AccountFive=z.infer<typeof AccountFiveSchema>;
+export const AccountFiveStateSchema=z.object({current:AccountFiveSchema.nullable()}).strict();
+export const AccountFiveResolveSchema=z.object({revision:z.number().int().positive()}).strict();
+export const ResolvedAccountFiveSchema=z.object({revision:z.number().int().positive(),teamId:CatalogIdSchema,teamName:z.string(),recordedAt:z.iso.datetime(),
+ roles:roles.optional(),
+ players:z.array(z.object({playerId:CatalogIdSchema,accountId:Steam32Schema,name:z.string()}).strict()).length(5)
+ .refine(rows=>new Set(rows.map(p=>p.playerId)).size===5&&new Set(rows.map(p=>p.accountId)).size===5)}).strict();
+export type ResolvedAccountFive=z.infer<typeof ResolvedAccountFiveSchema>;

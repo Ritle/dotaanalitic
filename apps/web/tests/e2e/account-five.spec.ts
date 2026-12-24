@@ -1,0 +1,81 @@
+import {test,expect} from '@playwright/test';
+import {randomBytes} from 'node:crypto';
+import type {FastifyInstance} from 'fastify';
+import {RecentFiveSchema,RosterCatalogueBindingSchema} from '@dota/contracts';
+import {sql} from '../../../../packages/db/src/index';
+import {testDatabase} from '../../../../tests/helpers/postgres';
+import {syntheticCatalogue} from '../../../../tests/helpers/roster-catalogue';
+import {syntheticRosters,syntheticSchedule,scheduleToken} from '../../../../tests/helpers/upcoming';
+import {syntheticPlayerHistory} from '../../../../tests/helpers/player-history';
+import {buildApp} from '../../../api/src/app';
+import {readConfig} from '../../../api/src/config';
+import {AuthService} from '../../../api/src/modules/auth/service';
+import {RosterCatalogueService} from '../../../api/src/modules/upcoming/catalogue-service';
+let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string;
+const original=RosterCatalogueService.prototype.prepareTournamentTeam;
+const fixture=syntheticCatalogue();
+test.setTimeout(150000);
+test.beforeAll(async()=>{
+ database=await testDatabase();password=randomBytes(24).toString('base64url');
+ await new AuthService(database.db).provision('synthetic-account-five-ui',password);
+ // Synthetic map evidence only. Numeric lookup, save, resolve and role writes use the real API/database.
+ RosterCatalogueService.prototype.prepareTournamentTeam=async function(...args){
+  const result=await original.apply(this,args),side=args[1].teamId==='74001'?'radiant':'dire';
+  const at=new Date().toISOString();
+  const five=RecentFiveSchema.parse({side,count:3,teamIds:[side==='radiant'?'71':'72'],leagueIds:['1'],checkedAt:at,labels:[],map:{
+   status:'ready',mapId:'910001',startedAt:new Date(Date.now()-86400000).toISOString(),source:{provider:'opendota',fetchedAt:at,payloadSha256:'b'.repeat(64)},
+   sides:([['radiant','71',0],['dire','72',6]] as const).map(([side,id,offset])=>({side,externalTeamId:id,name:'Synthetic map team '+id,
+    players:fixture.players.slice(offset,offset+5).map((p,i)=>({accountId:String(p.account_id),name:p.name,persona:null,heroId:String(i+1+offset)}))}))}});
+  return {...result,recentFives:[five]};
+ };
+ api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179',PANDASCORE_API_TOKEN:scheduleToken}),{
+  db:database.db,logger:false,catalogueProvider:fixture.provider,playerHistoryProvider:()=>syntheticPlayerHistory({mode:'empty'}),
+  pandascoreFetch:async url=>Response.json(url.pathname.endsWith('/rosters')?syntheticRosters():syntheticSchedule())});
+ await api.listen({host:'127.0.0.1',port:3151});
+});
+test.afterAll(async()=>{RosterCatalogueService.prototype.prepareTournamentTeam=original;await api?.close();await database?.close();});
+test('save numeric fives without aliases, reopen, choose roles and use both teams in a match',async({page})=>{
+ test.setTimeout(150000);
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-account-five-ui');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('heading',{name:'Справочники',exact:true}).waitFor();
+ await page.goto('/upcoming');await page.getByRole('button',{name:'Обновить расписание',exact:true}).click();
+ await page.goto('/tournament-rosters/71001');await page.getByRole('button',{name:'Обновить заявки',exact:true}).click();
+ for(const name of ['Синтетическая Alpha','Синтетическая Beta']){
+  const team=page.locator('article').filter({has:page.getByRole('heading',{name,exact:true})});
+  await team.getByRole('button',{name:'Проверить пятёрку',exact:true}).click();
+  const panel=team.getByRole('region',{name:'Ожидаемая пятёрка по сыгранным картам',exact:true});
+  await panel.getByRole('button',{name:'Сохранить эту ожидаемую пятёрку',exact:true}).click();
+  await expect(panel).toContainText('Сохранены пять аккаунтов · редакция 1');
+ }
+ await page.reload();
+ await page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha',exact:true})}).getByRole('button',{name:'Проверить пятёрку',exact:true}).click();
+ await expect(page.getByRole('region',{name:'Ожидаемая пятёрка по сыгранным картам',exact:true})).toContainText('Сохранены пять аккаунтов · редакция 1');
+ // A valid older provider binding must not populate the form over the account-based choice.
+ const legacyState=await (await page.request.get('/api/v1/upcoming/70001/catalogue')).json(),at=new Date().toISOString();
+ legacyState.teams[0].binding=RosterCatalogueBindingSchema.parse({providerTeamId:'74001',teamId:'99991',teamName:'Synthetic obsolete five',revision:1,recordedAt:at,usable:true,
+   players:Array.from({length:5},(_,i)=>({providerPlayerId:String(75001+i),accountId:String(99901+i),playerId:String(99901+i),name:'Synthetic obsolete '+i,proMaps:0,identityStatus:'verified'})),
+   source:{provider:'local',fetchedAt:at,payloadSha256:'c'.repeat(64),rosterFetchedAt:at,rosterSha256:legacyState.rosterSha256}});
+ await page.route('**/api/v1/upcoming/70001/catalogue',route=>route.fulfill({json:legacyState}));
+ await page.goto('/upcoming');await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ const panels=page.getByRole('region',{name:'Сохранённая пятёрка по картам',exact:true});await expect(panels).toHaveCount(2);
+ await expect(page.getByRole('article',{name:'Выбранный состав A'})).not.toContainText('Synthetic obsolete');
+ for(const panel of await panels.all()){
+  const use=panel.getByRole('button',{name:'Подтвердить роли и использовать пятёрку',exact:true});await expect(use).toBeDisabled();
+  const selects=panel.getByRole('combobox');await expect(selects).toHaveCount(5);
+  for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));
+  await use.click();await expect(use).toBeEnabled();await expect(panel).toContainText('редакция 2');
+ }
+ await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();
+ for(const slot of ['A','B'])await expect(page.getByRole('article',{name:'Выбранный состав '+slot})).toContainText('Synthetic');
+ // A role swap must go to the account-based revision, without writing the legacy template.
+ await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');
+ const confirm=page.getByRole('button',{name:'Подтвердить пятёрки и роли',exact:true});await expect(confirm).toBeEnabled();await confirm.click();
+ await expect(confirm).toHaveAttribute('aria-pressed','true');
+ await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ await expect(panels.first().getByRole('combobox').first()).toHaveValue('5');
+ for(const table of ['provider_player_links','expected_roster_catalogue_bindings','owner_lineup_templates'])
+  expect((await sql.raw('SELECT * FROM '+table).execute(database.db)).rows).toHaveLength(0);
+ expect(errors).toEqual([]);
+ await page.unrouteAll({behavior:'wait'});
+});

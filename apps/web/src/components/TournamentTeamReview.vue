@@ -5,6 +5,7 @@ import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/cata
 import {roleName} from '../role-suggestions';
 import {rosterSearchStatus} from '../roster-preparation';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
+import AccountFivePanel from './AccountFivePanel.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
 import SteamCheckProgress from './SteamCheckProgress.vue';
 import {useSteamChecks} from '../steam-checks';
@@ -43,6 +44,7 @@ const attention=new Set(props.team.historyComparison?.registration.filter(p=>p.s
 const canHideLinked=!!saved&&attention.size>0||!saved&&players.length===5;
 const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(false),error=ref(''),conflict=ref(false);
 const pickingMap=ref(false),draftMap=ref('');
+const accountFiveSaving=ref(false);
 const target=ref<AccountReviewTarget>();
 const recent=ref<RecentFive>();
 const {progress,fives,notice}=useSteamChecks(props,computed(()=>pickingMap.value||saving.value||conflict.value));
@@ -148,7 +150,7 @@ watch([requestIds,retry,()=>props.path,()=>props.team.rosterSha256],([key],previ
 let lastBody='',requestId='';
 function observe(sha:string|null){if(sha&&registry.value&&sha!==registry.value){error.value='Каталог обновился. Перечитайте заявку.';conflict.value=true;}if(sha)registry.value=sha;}
 async function save(accountsOnly=false){
- if(pickingMap.value||!valid.value||(accountsOnly?!canConfirm.value:!changed.value)||saving.value||conflict.value)return;
+ if(accountFiveSaving.value||pickingMap.value||!valid.value||(accountsOnly?!canConfirm.value:!changed.value)||saving.value||conflict.value)return;
  const withRoles=props.combined&&!accountsOnly;
  const registryNeeded=pairs.value.some(p=>!p.localPlayerId&&!p.profileSha256);
  const catalogue={providerTeamId:props.team.providerTeamId,teamId:sourceTeam?.externalTeamId??organisation.value?.id??props.team.providerTeamId,
@@ -179,9 +181,11 @@ async function save(accountsOnly=false){
 }
 </script>
 <template>
+ <AccountFivePanel :key="path+team.rosterSha256" :path="path" :disabled="saving||conflict||pickingMap"
+  :roster-sha="team.rosterSha256" :fives="fives??[]" @saving="value=>{accountFiveSaving=value;emit('saving',value);}"/>
  <TournamentMapFive v-if="pickingMap" :key="path+team.rosterSha256" :members="members" :registry="registry"
   :path="path" :team-name="name" :target="target" :recent="recent" @apply="applyMap" @cancel="pickingMap=false"/>
- <fieldset ref="editor" tabindex="-1" :disabled="saving||conflict||pickingMap" v-show="!pickingMap">
+ <fieldset ref="editor" tabindex="-1" :disabled="accountFiveSaving||saving||conflict||pickingMap" v-show="!pickingMap">
   <legend>{{combined?'Игроки и роли':saved?'Редактирование сохранённой пятёрки':'Проверка заявки'}}</legend>
   <section v-if="quickReview" class="quick" aria-label="Проверка аккаунтов">
    <strong>Проверьте аккаунты · {{unresolved.length}} из 5</strong>

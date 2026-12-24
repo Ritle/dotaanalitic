@@ -40,6 +40,9 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
   }
   if(!response.ok&&path.endsWith('/save-five')&&response.status===503)
     throw new CatalogRequestError(503,'Сохранение не подтверждено. Повторите отправку без изменения формы.');
+  if(!response.ok&&/\/(?:account-five|select-account-five|resolve-account-five|account-five-roles)$/.test(path))
+    throw new CatalogRequestError(response.status,response.status===409?'Ожидаемая пятёрка или источник изменились. Перечитайте состав и проверьте выбор.':
+      response.status===400?'Выберите пять разных аккаунтов и роли 1–5.':'VPS или источник временно недоступен. Сохранение не подтверждено; повторите запрос без изменения формы.');
   if (!response.ok && /^upcoming\/(?:\d+|tournaments\/\d+\/teams\/\d+)\/catalogue(?:\/(?:apply|prepare|search|review-five|save-five))?$/.test(path)) {
     // Only known application codes select local copy; never echo provider text/HTML.
     const parsed=CatalogueErrorCodeSchema.safeParse(await response.json().catch(()=>null));

@@ -13241,3 +13241,70 @@ install/typecheck/build не запускались для изменения д
 Следующий срез: форма/API ожидаемой пятёрки из числовых участников карт без
 принудительной связи со спорным providerPlayerId, сохранение и повторное чтение;
 Cloud Rising — пример приёмки, без персонального hardcode. Модель GPT-6 High.
+
+### 2026-12-25 — S2-01 / account-five: числовая пятёрка и роли без спорного имени заявки
+
+Реализован самостоятельный ожидаемый состав этапа по участникам недавних карт.
+Новые account-five-contract/store и четыре маршрута catalogue-http сохраняют
+пять уникальных Steam32, сторону/карту/команду Valve, источник и SHA профилей,
+часы наблюдения и решения. Сервер повторно проверяет заявку после поиска профилей.
+IdentityProvisioner создаёт локальные записи по числовым профилям; nickname search
+и новая связь со спорным providerPlayerId не нужны. Никаких персональных правил
+для Cloud Rising, 根 или Nanami в коде нет.
+
+Миграция 116 добавляет append-only preparation_authority.account_five_selections.
+CAS, блокировки области и requestId, повтор точного запроса и неизменяемость
+редакций проверены. Authority — PANDASCORE_SHARED_DATABASE_URL; при отсутствии
+URL/таблицы/прав запись завершается отказом, а не сохранением в локальную копию.
+Роли записываются отдельным явным действием владельца в ту же цепочку ревизий.
+Повторный выбор тех же пяти аккаунтов сохраняет роли; замена игрока сбрасывает их.
+
+В TournamentTeamReview добавлен AccountFivePanel. UpcomingScenario использует
+SavedAccountFive и account-five helper для выбора ролей и применения состава.
+При чтении нового сохранения старый binding не заполняет форму автоматически.
+Выбор в конкретной встрече остаётся явным; ручное редактирование сохраняет приоритет.
+Ошибки CAS/authority отображаются на русском, без вывода деталей подключения.
+Старые provider_player_links, bindings и owner templates не перезаписываются.
+
+Проверки на окончательной версии исходников:
+
+- PASS `pnpm typecheck` — все пакеты, включая новые тесты и Vue-компоненты.
+- PASS `pnpm build` — все пакеты. Предупреждения Vite о размере bundle и
+  аннотациях стороннего Zod остаются предупреждениями, новых зависимостей нет.
+- PASS `pnpm test` с VITEST_MAX/MIN_FORKS и VITEST_MAX/MIN_THREADS=1:
+  analytics 64, contracts 34, prediction 37, web 149, db 361, ingestion 331,
+  worker 7, API 253; всего 1236 тестов. Исходники во время прогона не менялись.
+  Первые запуски при конкурирующих тяжёлых проверках имели таймауты дочерних CLI
+  и отсутствующие отчёты. В финальном запуске все эти проверки прошли; таймауты
+  и assertions существующих тестов не ослаблялись.
+- PASS Vitest `apps/api/tests/account-five.integration.test.ts` и
+  `apps/api/tests/tournament-rosters.integration.test.ts`, `--maxWorkers=1`:
+  11 тестов на новой временной PostgreSQL 16. Проверены CAS двух писателей,
+  replay, scope isolation, подмена источника/ID, CSRF, неизменяемость,
+  смена/сохранение ролей, resolve и прежний путь подготовки.
+- PASS Playwright `account-five.spec.ts`: Chromium, реальный тестовый API/PG,
+  синтетические игровые источники; обе пятёрки, выбор ролей, их замена, повторное
+  открытие и старый binding поверх нового выбора. Запущено с отдельными портами
+  3151/5179 и установленным Chromium; тестовые процессы и кластер остановлены.
+- PASS отдельный replay Cloud Rising на новой PG16 с копиями сохранённых
+  публичных наблюдений: save/read/replay/resolve, пять разных локальных игроков,
+  provider links не изменились. Отчёт:
+  [cloud-rising-account-five-20261225.json](evidence/cloud-rising-account-five-20261225.json).
+  435460860 сохранён как 根, без связи с Nanami/52541 или 1598235859. Внешних
+  запросов и рабочих записей не было; это не свежая VPS-приёмка.
+- PASS `node scripts/verify-migrations.mjs` (120 файлов, исторические SHA целы),
+  `node scripts/check-doc-links.mjs`, `git diff --check`.
+- BLOCKED `pnpm install --frozen-lockfile`: ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY.
+  Не подтверждали удаление существующих node_modules; использованы установленные
+  зависимости. package.json и lockfile не менялись. Это не успешная чистая установка.
+
+Обновлены AUTOMATIC_UPCOMING_PREPARATION, PROJECT_STATE, IMPLEMENTATION_PLAN и
+OPERATIONS_RUNBOOK. На рабочем VPS миграция/права не применены, API/web операторов
+не заменены. Счётчики worker-ready ещё не учитывают новый вид состава. Модели,
+выборки, историческая доступность составов и прогнозные снимки не менялись.
+
+Следующая задача: S2-01 / account-five-deployment-rehearsal — проверить миграцию
+116, минимальные SELECT/INSERT права обоих операторов и конкурирующие сохранения
+на восстановленной тестовой копии VPS; затем готовить согласованное развёртывание
+API/web и свежую браузерную приёмку. stage-account-proof-release остаётся открыт.
+Рекомендуемая модель: GPT-6 / Astra, High — общая БД и конкурентные изменения.

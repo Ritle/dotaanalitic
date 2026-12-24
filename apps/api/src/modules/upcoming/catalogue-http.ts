@@ -1,5 +1,7 @@
 import type {FastifyInstance} from 'fastify';
 import {z} from 'zod';
+import {AccountFiveWriteSchema,AccountFiveResolveSchema,AccountFiveRolesWriteSchema} from './account-five-contract.js';
+import {AccountFiveConflict} from './account-five-store.js';
 import {ApplyStageOrganizationSchema} from '@dota/contracts';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError,type Db} from '@dota/db';
@@ -14,6 +16,23 @@ import {archiveRosterSha,reviewedOrganizationStages,reviewedStageOrganization} f
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService,archive?:Db){
+ for(const action of ['account-five','select-account-five','resolve-account-five','account-five-roles'] as const)app.post<{Params:{id:string;teamId:string}}>(
+  '/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue/'+action,async(req,reply)=>{
+   if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
+   try{
+    const scope={tournamentId:CatalogIdSchema.parse(req.params.id),teamId:CatalogIdSchema.parse(req.params.teamId)};
+    z.object({}).strict().parse(req.query);
+    if(action==='account-five'){z.object({}).strict().parse(req.body);return await service.accountFive(scope);}
+    if(action==='resolve-account-five')return await service.resolveAccountFive(scope,AccountFiveResolveSchema.parse(req.body).revision);
+    if(action==='account-five-roles')return await service.confirmAccountFiveRoles(scope,AccountFiveRolesWriteSchema.parse(req.body));
+    return await service.selectAccountFive(req.ownerSession.owner.id,scope,AccountFiveWriteSchema.parse(req.body));
+   }catch(e){
+    if(e instanceof z.ZodError)return reply.code(400).send({error:{code:'VALIDATION_ERROR',message:'Проверьте выбранную пятёрку.'}});
+    if(e instanceof AccountFiveConflict||e instanceof RosterCatalogueError&&e.code!=='source_unavailable')return reply.code(409).send({error:{code:'ACCOUNT_FIVE_CHANGED',message:'Пятёрка или источник изменились. Перечитайте состав перед сохранением.'}});
+    req.log.warn({event:'account_five_unavailable'},'Account five storage unavailable');
+    return reply.code(503).send({error:{code:'ACCOUNT_FIVE_UNAVAILABLE',message:'Хранилище составов недоступно. Выбор не подтверждён.'}});
+   }
+  });
  app.get('/api/v1/upcoming/preparation-inbox',async(req,reply)=>{
   if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
   const checks=z.object({checks:z.literal('1')}).safeParse(req.query).success;
