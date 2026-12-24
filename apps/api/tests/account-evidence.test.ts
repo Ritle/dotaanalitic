@@ -1,5 +1,6 @@
 import {test,expect} from 'vitest';
-import {TournamentReviewListSchema} from '@dota/contracts';
+import {RecentLeagueListSchema,TournamentReviewListSchema} from '@dota/contracts';
+import {accountAppearances} from '../src/modules/upcoming/account-appearances.js';
 import {accountEvidence} from '../src/modules/upcoming/account-evidence.js';
 import {AccountEvidenceRequest} from '../src/modules/upcoming/account-evidence-contract.js';
 
@@ -11,6 +12,46 @@ const game=(mapId:string)=>({mapId,status:'ready',startedAt:'2026-12-21T11:00:00
  sides:[side('radiant','Mock Team Academy',100),side('dire','Mock-Team',200)]});
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',checkedAt:at});
 const slot={map:'9001',account:'201',slot:129};
+
+const archived={...slot,teamId:'200',name:'Mock Team',leagueId:'2',started:new Date('2026-12-21T11:00:00Z'),fetched:new Date(at)};
+function recent(id:string,teamId='200',startedAt='2026-12-21T11:00:00.000Z'){
+ const map=game(id);
+ map.sides[1]!.externalTeamId=teamId;
+ return RecentLeagueListSchema.parse({leagueId:'2',leagueName:'League',startsAt:'2026-10-10T00:00:00.000Z',
+  endsAt:'2026-12-31T00:00:00.000Z',checkedAt:at,grid:{fetchedAt:at,payloadSha256:'c'.repeat(64)},
+  maps:[{...map,startedAt,source:{...map.source,provider:'valve',scope:'league_roster_only',leagueId:'2',seriesId:'41'},
+   sides:map.sides.map((s,i)=>({...s,players:s.players.map((p,j)=>({...p,heroId:String(1+i*5+j)}))}))}]});
+}
+
+test('stage appearances use the latest actual appearance, never the latest map or retrieval time',()=>{
+ const newer=game('9003');newer.startedAt='2026-12-22T09:00:00.000Z';
+ newer.sides[1]!.players[1]!.accountId='7000';
+ const groups=accountAppearances(['201','100'],'Mock Team',at,list(newer,game('9001'),game('9002')),[],[archived]);
+ expect(groups.get('201')).toEqual([{teamId:'200',leagueId:'2',provider:'opendota',source:'stage',
+  maps:2,mapId:'9002',startedAt:'2026-12-21T11:00:00.000Z',fetchedAt:at}]);
+ expect(groups.has('100')).toBe(false);
+});
+
+test('supplemental lists keep organizations separate, exclude outdated maps and deduplicate archive repeats',()=>{
+ const groups=accountAppearances(['201'],'Mock Team',at,null,
+  [recent('9001'),recent('9001'),recent('9002','700'),recent('9003','200','2026-11-01T10:00:00.000Z')],[archived]);
+ expect(groups.get('201')).toHaveLength(2);
+ expect(groups.get('201')).toEqual(expect.arrayContaining([
+  expect.objectContaining({source:'recent',provider:'valve',maps:1,teamId:'700'}),
+  expect.objectContaining({source:'archive',provider:'opendota',maps:1,teamId:'200'})
+ ]));
+});
+
+test('rejects future receipts, conflicting map sides and similar but distinct organizations',()=>{
+ const groups=accountAppearances(['201'],'Mock Team',at,null,[recent('9001','900')],[
+  archived,{...archived,map:'9002',name:'Mock Team.QuestionMark'},
+  {...archived,map:'9003',fetched:new Date('2026-12-22T11:00:01Z')},
+  {...archived,map:'9004',started:new Date(at)}
+ ]);
+ expect(groups.size).toBe(0);
+ expect(accountAppearances(['201'],'Mock Team.QuestionMark',at,list(game('9010')),[],[archived]).size).toBe(0);
+ expect(accountAppearances(['201'],null,at,null,[],[archived]).size).toBe(0);
+});
 
 test('counts Steam32 on the matching side only, excludes all reviewed maps and deduplicates history',()=>{
  const report=accountEvidence(['201','100','303'],' MOCK_team ',list(game('9001'),game('9002')),

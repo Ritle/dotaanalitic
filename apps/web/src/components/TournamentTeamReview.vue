@@ -138,7 +138,7 @@ watch([requestIds,retry,()=>props.path,()=>props.team.rosterSha256],([key],previ
   try{
    const result=await readCatalog(props.path+'/account-evidence',AccountEvidenceSchema,pending.signal,{
     method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},
-    body:JSON.stringify({rosterSha256:props.team.rosterSha256,accounts,includeSides:true})});
+    body:JSON.stringify({rosterSha256:props.team.rosterSha256,accounts,includeSides:true,includeAppearances:true})});
    if(!pending.signal.aborted)evidence.value=result;
   }catch{if(!pending.signal.aborted)failed.value=true;}
   finally{if(!pending.signal.aborted)checking.value=false;}
@@ -264,11 +264,13 @@ async function save(accountsOnly=false){
    <p v-if="evidence.league.maps">Карты лиги · {{evidence.league.provider==='valve'?'Valve':'OpenDota'}} · {{evidence.league.maps}} · {{dateLabel(evidence.league.checkedAt)}}.
     <template v-if="name">Учитываем совпадение ID и названия «{{name}}». Оно не подтверждает личность.</template></p>
    <p v-if="leagueNotes[evidence.league.status]" class="warning">{{leagueNotes[evidence.league.status]}}</p>
+   <p v-if="!evidence.league.maps&&evidence.items.some(i=>i.appearances?.length)">Подсказки по названию команды из других списков и архива не подтверждают состав на этот турнир.</p>
+   <p v-if="evidence.appearancesIncomplete" class="warning">Часть данных об участии за команду недоступна.</p>
    <p>Pro-история аккаунта · {{evidence.archive==='included'?'локальная база и архив VPS':'локальная база'}} · {{dateLabel(evidence.checkedAt)}}.
     <template v-if="evidence.league.maps">Карты из списка лиги исключены.</template>
     <span v-if="evidence.archive==='unavailable'" class="warning"> Архив VPS недоступен.</span>
     Ноль означает, что карт в этих данных нет.</p>
-   <button v-if="evidence.archive==='unavailable'||evidence.league.status==='unavailable'" type="button" @click="retry++">Повторить сверку</button>
+   <button v-if="evidence.appearancesIncomplete||evidence.archive==='unavailable'||evidence.league.status==='unavailable'" type="button" @click="retry++">Повторить сверку</button>
   </div>
   <p v-if="draftMap" role="status">Аккаунты перенесены из карты {{draftMap}}. Проверьте выбор и подтвердите состав.</p>
   <template v-for="p in players" :key="'stage-'+p.providerPlayerId">

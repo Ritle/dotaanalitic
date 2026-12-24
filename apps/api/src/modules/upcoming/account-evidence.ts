@@ -1,12 +1,12 @@
 import {sql,type Db} from '@dota/db';
-import type {TournamentReviewList} from '@dota/contracts';
+import type {RecentLeagueList,TournamentReviewList} from '@dota/contracts';
+import {accountAppearances,type EvidenceSlot as Slot} from './account-appearances.js';
 import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewSide} from './account-evidence-contract.js';
 
-type Slot={account:string;map:string;slot:number};
 const label=(s:string|null)=>s?.normalize('NFKC').trim().toLowerCase().replace(/[ _-]+/g,' ');
 
 // Count observed Steam32 slots, never an alias or the union of a person's accounts.
-async function proSlots(db:Db,accounts:string[],at:string,archive:boolean){
+async function proSlots(db:Db,accounts:string[],at:string,archive:boolean,appearances=false){
  return db.transaction().execute(async tx=>{
   await sql`SET TRANSACTION READ ONLY`.execute(tx);
   await sql`SET LOCAL statement_timeout='5s'`.execute(tx);
@@ -21,8 +21,22 @@ async function proSlots(db:Db,accounts:string[],at:string,archive:boolean){
     OR (p.side='dire' AND p.player_slot BETWEEN 128 AND 132 AND (p.team_id IS NULL OR p.team_id=m.dire_team_id)))`;
   const duplicate=archive?sql`other.source_account_id=p.source_account_id`:
    sql`other.source_account_id=p.source_account_id OR other.player_id=p.player_id`;
-  return (await sql<Slot>`SELECT p.source_account_id::text account,m.id::text map,p.player_slot slot
+  // Keep the original pro count even if the source cannot identify the organization.
+  const details=archive&&appearances;
+  const side=sql`CASE WHEN p.player_slot BETWEEN 0 AND 4 THEN 'radiant_team' ELSE 'dire_team' END`;
+  const columns=details?sql`,m.started_at started,r.fetched_at fetched,r.source_payload->>'leagueid' AS "leagueId",
+   r.source_payload->(${side})->>'name' AS name,r.source_payload->>(${side}||'_id') AS "teamId"`:sql``;
+  const receipt=details?sql`LEFT JOIN provider_ingest_receipts r ON r.canonical_match_id=m.id
+   AND r.provider='opendota' AND r.status='accepted' AND r.fetched_at<=${at}::timestamptz
+   AND r.provider_match_id::text=m.id::text AND r.source_payload->>'match_id'=m.id::text
+   AND r.source_payload->>'start_time'=extract(epoch from m.started_at)::bigint::text
+   AND r.source_payload->(${side})->>'team_id'=r.source_payload->>(${side}||'_id')
+   AND EXISTS (SELECT FROM jsonb_array_elements(CASE WHEN jsonb_typeof(r.source_payload->'players')='array'
+    THEN r.source_payload->'players' ELSE '[]'::jsonb END) raw
+    WHERE raw->>'player_slot'=p.player_slot::text AND raw->>'account_id'=p.source_account_id::text)`:sql``;
+  return (await sql<Slot>`SELECT p.source_account_id::text account,m.id::text map,p.player_slot slot ${columns}
    FROM matches m JOIN match_players p ON p.match_id=m.id
+   ${receipt}
    WHERE p.source_account_id=ANY(${accounts}::bigint[]) AND m.is_pro IS TRUE AND ${eligible}
     AND m.radiant_win IS NOT NULL AND m.duration_seconds>0 AND m.started_at<${at}::timestamptz
     AND m.started_at+make_interval(secs=>m.duration_seconds)<=${at}::timestamptz
@@ -95,12 +109,26 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
 }
 
 export async function readAccountEvidence(db:Db,archive:Db|undefined,accounts:string[],teamName:string|null,
- readList:()=>Promise<TournamentReviewList|null>){
+ readList:(at:string)=>Promise<{list:TournamentReviewList|null;recent?:RecentLeagueList[]|null}>,includeAppearances=false){
  const checkedAt=new Date().toISOString();
- const [list,local,extra]=await Promise.all([
-  readList().catch(()=>undefined),proSlots(db,accounts,checkedAt,false),
-  archive?proSlots(archive,accounts,checkedAt,true).catch(()=>null):null
+ let incomplete=false;
+ const [sources,local,extra]=await Promise.all([
+  readList(checkedAt).catch(()=>undefined),proSlots(db,accounts,checkedAt,false),
+  archive?proSlots(archive,accounts,checkedAt,true,includeAppearances).catch(async()=>{
+   if(!includeAppearances)return null;
+   incomplete=true;
+   return proSlots(archive,accounts,checkedAt,true).catch(()=>null);
+  }):null
  ]);
- return accountEvidence(accounts,teamName,list&&list.checkedAt>checkedAt?undefined:list,
+ const list=sources?.list&&sources.list.checkedAt>checkedAt?undefined:sources?.list;
+ const report=accountEvidence(accounts,teamName,list,
   local.concat(extra??[]),!archive?'not_configured':extra?'included':'unavailable',checkedAt);
+ if(!includeAppearances)return report;
+ if(incomplete||sources?.recent===null)report.appearancesIncomplete=true;
+ const appearances=accountAppearances(accounts,teamName,checkedAt,list,sources?.recent??[],extra??[]);
+ for(const item of report.items){
+  const rows=appearances.get(item.accountId);
+  if(rows&&item.proMaps!==null)item.appearances=rows;
+ }
+ return AccountEvidenceSchema.parse(report);
 }

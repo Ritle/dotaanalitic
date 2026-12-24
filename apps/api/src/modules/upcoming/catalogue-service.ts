@@ -1,7 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
 import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
-import {parseReviewList,readRecentFives,sharedSteamSnapshot,steamScope} from './recent-fives.js';
+import {parseReviewList,readRecentFives,readRecentLeagues,sharedSteamSnapshot,steamScope} from './recent-fives.js';
 import type {SteamAliasClient} from '@dota/ingestion';
 import {professionalNames,playerIdSource} from './liquipedia-player-ids.js';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
@@ -470,7 +470,7 @@ export class RosterCatalogueService{
    if(name&&name.length<=256)p.heroName=name;
   }
  }
- async accountEvidence(scope:TournamentTeam,rosterSha256:string,accounts:string[],archive?:Db){
+ async accountEvidence(scope:TournamentTeam,rosterSha256:string,accounts:string[],archive?:Db,includeAppearances=false){
   const {rosters}=await this.context(scope);
   if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==rosterSha256)
    throw new RosterCatalogueError('source_changed');
@@ -478,7 +478,12 @@ export class RosterCatalogueService{
   const url=configuredScheduleAuthority(this.db);
   try{
    return await readAccountEvidence(this.db,archive,accounts,team.name,
-    async()=>url?withScheduleAuthority(url,db=>readTournamentReviewList(db,scope.tournamentId)):null);
+    async at=>url?withScheduleAuthority(url,async db=>{
+     const list=await readTournamentReviewList(db,scope.tournamentId);
+     if(list||!includeAppearances||!team.name)return {list};
+     try{return {list,recent:await readRecentLeagues(db,team.name,at)};}
+     catch{return {list,recent:null};}
+    }):{list:null},includeAppearances);
   }catch{throw new RosterCatalogueError('source_unavailable');}
  }
  async tournamentMaps(scope:TournamentTeam){

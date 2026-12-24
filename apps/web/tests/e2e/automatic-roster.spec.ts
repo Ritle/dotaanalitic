@@ -217,10 +217,15 @@ test('account evidence batches five candidates and counts only finished pro slot
 test('account evidence shows league and separate history after a retry without changing selected IDs',async({page})=>{
  let attempts=0;
  await page.route('**/catalogue/account-evidence',async route=>{
+  expect(route.request().postDataJSON().includeAppearances).toBe(true);
   if(++attempts===1)return route.fulfill({status:503,json:{}});
   const checkedAt='2026-01-03T00:00:00.000Z';
   await route.fulfill({json:{checkedAt,archive:'included',league:{checkedAt,status:'available',provider:'valve',maps:9,teamMaps:3},
    items:route.request().postDataJSON().accounts.map((accountId:string)=>({accountId,
+    ...(accountId==='1007'?{appearances:[
+     {source:'stage',provider:'valve',leagueId:'75',teamId:'51',maps:2,mapId:'91001',startedAt:'2026-01-02T08:00:00.000Z',fetchedAt:checkedAt},
+     {source:'archive',provider:'opendota',leagueId:'62',teamId:'52',maps:3,mapId:'90001',startedAt:'2025-10-04T06:00:00.000Z',fetchedAt:checkedAt}
+    ]}:{}),
     teamMaps:accountId==='1007'?2:0,otherLabel:accountId==='1008'?1:0,proMaps:7}))}});
  });
  await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
@@ -231,11 +236,18 @@ test('account evidence shows league and separate history after a retry without c
  const picker=beta.getByRole('region',{name:'Аккаунт Synthetic Player 07'});
  await expect(picker).toContainText('2 из 3');
  await expect(picker).toContainText('Другие pro-карты 7');
+ await expect(picker).toContainText('Список лиги · Valve');
+ await expect(picker).toContainText('Архив pro-карт · OpenDota');
+ await expect(picker).toContainText('разные ID команд');
+ await expect(picker.getByRole('link',{name:/последняя карта.*2025/})).toHaveAttribute('href','https://stratz.com/matches/90001');
+ await expect(picker).toContainText('ID команды 52 · карт 3');
  await expect(beta).toContainText('Под другим названием 1');
  await expect(picker).toContainText('Выбрано: Synthetic Player 07 · ID 1007');
  await picker.getByRole('searchbox').fill('1001');
  await picker.getByRole('searchbox').press('Enter');
  await expect(picker.getByRole('listitem')).toContainText('0 из 3');
+ await expect(picker.getByRole('listitem')).not.toContainText('Архив pro-карт');
+ await expect(picker.getByRole('link',{name:/последняя карта.*2025/})).toHaveCount(1);
  await expect(picker).toContainText('Выбрано: Synthetic Player 07 · ID 1007');
  expect(attempts).toBe(3);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);

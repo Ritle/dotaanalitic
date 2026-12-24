@@ -121,14 +121,24 @@ export function parseLeagueList(r:Row){
  return list;
 }
 
-export async function readRecentLists(remote:Db,name:string,now:string,accounts?:ReadonlySet<string>){
+function recentFilter(name:string,now:string,accounts?:ReadonlySet<string>){
  const selection=accounts?sql`(SELECT count(DISTINCT p->>'accountId') FROM jsonb_array_elements(s->'players') p
   WHERE p->>'accountId'=ANY(${[...accounts]}::text[]))>=3`:
   sql`regexp_replace(lower(normalize(btrim(s->>'name'),NFKC)), '[ _-]+',' ','g')=${teamLabel(name)}`;
- const filter=sql`checked<=${now}::timestamptz AND EXISTS (
+ return sql`checked<=${now}::timestamptz AND EXISTS (
    SELECT FROM jsonb_array_elements(body::jsonb->'maps') m,
     LATERAL jsonb_array_elements(m->'sides') s
    WHERE ${selection})`;
+}
+
+export async function readRecentLeagues(remote:Db,name:string,now:string,accounts?:ReadonlySet<string>){
+ const extra=await sql<Row>`SELECT body,digest,league_id,checked FROM tournament_maps.recent_leagues
+   WHERE ${recentFilter(name,now,accounts)} ORDER BY checked DESC,league_id LIMIT 8`.execute(remote);
+ return extra.rows.map(parseLeagueList);
+}
+
+export async function readRecentLists(remote:Db,name:string,now:string,accounts?:ReadonlySet<string>){
+ const filter=recentFilter(name,now,accounts);
  const {rows}=await sql<Row&{stage:string}>`
   SELECT stage,body,digest,league_id,checked FROM tournament_maps.available
   WHERE ${filter} ORDER BY checked DESC,stage LIMIT 24`.execute(remote);
@@ -138,9 +148,7 @@ export async function readRecentLists(remote:Db,name:string,now:string,accounts?
  try{
   const [view]=(await sql<{enabled:boolean}>`SELECT to_regclass('tournament_maps.recent_leagues') IS NOT NULL AS enabled`.execute(remote)).rows;
   if(view?.enabled){
-   const extra=await sql<Row>`SELECT body,digest,league_id,checked FROM tournament_maps.recent_leagues
-    WHERE ${filter} ORDER BY checked DESC,league_id LIMIT 8`.execute(remote);
-   lists.push(...extra.rows.map(parseLeagueList));
+   lists.push(...await readRecentLeagues(remote,name,now,accounts));
   }
  }catch{return {lists,recentFivesUnavailable:true as const};}
  return {lists};
