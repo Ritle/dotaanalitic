@@ -1,0 +1,176 @@
+{
+  "format": "resp-preparation-trial-v1",
+  "checkedAt": "2026-12-24T20:34:37.787Z",
+  "scope": {
+    "tournamentId": "22648",
+    "teamId": "139413"
+  },
+  "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+  "method": "Isolated PostgreSQL with migrated schema, frozen real source receipts and injected ready roster boundary. Production prepareTournamentTeam/readRecentFives and frontend assignments. Four owner links are hypothetical, test-only. No live provider requests, production writes, browser or deployment.",
+  "checks": {
+    "zeroLinks": [
+      {
+        "mapId": "9160874240",
+        "count": 5,
+        "teamIds": [
+          "10252235",
+          "10340711"
+        ],
+        "assignments": {
+          "97822451": "53693",
+          "137895298": "18554",
+          "165178538": "30575",
+          "303615577": "52474",
+          "1101855381": "34223"
+        },
+        "complete": true,
+        "professionalAliases": [
+          {
+            "accountId": "303615577",
+            "name": "Crash",
+            "source": "professional_alias",
+            "observedAt": "2026-12-23T00:43:34.643Z",
+            "aliasProof": {
+              "providerPlayerId": "52474",
+              "professionalName": "Jy",
+              "source": "https://cyberscore.live/en/players/jy/",
+              "directorySha256": "3488f028d3af7d476f97f5c433bf7659d51c0c12559c3eb397887fce259863be"
+            },
+            "priorAppearance": {
+              "teamId": "10252235",
+              "mapId": "9151560250",
+              "startedAt": "2026-12-18T08:40:59.000Z",
+              "observedAt": "2026-12-23T23:12:28.963Z"
+            }
+          }
+        ]
+      },
+      {
+        "mapId": "9151560250",
+        "count": 11,
+        "teamIds": [
+          "10252235",
+          "10340711"
+        ],
+        "assignments": {
+          "97822451": "53693",
+          "137895298": "18554",
+          "1101855381": "34223"
+        },
+        "complete": false,
+        "professionalAliases": []
+      }
+    ],
+    "fourHypotheticalLinks": [
+      {
+        "mapId": "9160874240",
+        "count": 5,
+        "teamIds": [
+          "10252235",
+          "10340711"
+        ],
+        "assignments": {
+          "97822451": "53693",
+          "137895298": "18554",
+          "165178538": "30575",
+          "303615577": "52474",
+          "1101855381": "34223"
+        },
+        "complete": true,
+        "professionalAliases": [
+          {
+            "accountId": "303615577",
+            "name": "Crash",
+            "source": "professional_alias",
+            "observedAt": "2026-12-23T00:43:34.643Z",
+            "aliasProof": {
+              "providerPlayerId": "52474",
+              "professionalName": "Jy",
+              "source": "https://cyberscore.live/en/players/jy/",
+              "directorySha256": "3488f028d3af7d476f97f5c433bf7659d51c0c12559c3eb397887fce259863be"
+            },
+            "priorAppearance": {
+              "teamId": "10252235",
+              "mapId": "9151560250",
+              "startedAt": "2026-12-18T08:40:59.000Z",
+              "observedAt": "2026-12-23T23:12:28.963Z"
+            }
+          }
+        ]
+      },
+      {
+        "mapId": "9151560250",
+        "count": 11,
+        "teamIds": [
+          "10252235",
+          "10340711"
+        ],
+        "assignments": {
+          "97822451": "53693",
+          "137895298": "18554",
+          "1101855381": "34223"
+        },
+        "complete": false,
+        "professionalAliases": []
+      }
+    ],
+    "repeatSame": true,
+    "ownerLinksUnchanged": true,
+    "noAutomaticBinding": true
+  },
+  "providerCallbacks": [
+    "registry",
+    "player:152095304"
+  ],
+  "providerHttpRequests": 0,
+  "lineup": [
+    {
+      "name": "ButterflyEffect",
+      "providerPlayerId": "18554",
+      "accountId": "137895298"
+    },
+    {
+      "name": "生死",
+      "providerPlayerId": "30575",
+      "accountId": "165178538"
+    },
+    {
+      "name": "ukiyo",
+      "providerPlayerId": "34223",
+      "accountId": "1101855381"
+    },
+    {
+      "name": "Crash",
+      "providerPlayerId": "52474",
+      "accountId": "303615577"
+    },
+    {
+      "name": "JuJu",
+      "providerPlayerId": "53693",
+      "accountId": "97822451"
+    }
+  ],
+  "correction": {
+    "priorReport": "docs/evidence/team-roster-consolidation-20261224.json",
+    "omittedStage": "addProfessionalAliases",
+    "existingAliasCommit": "6edd8c6c",
+    "scope": "Resp Gaming only. Previous whole-team totals omitted reviewed professional aliases and are not a full preparation result.",
+    "productionChanges": false,
+    "identityLinksSaved": false,
+    "rolesConfirmed": false
+  },
+  "inputs": [
+    {
+      "path": "apps/api/src/modules/upcoming/reviewed-professional-aliases.json",
+      "sha256": "95a08bce4fc70ea99ac6b5cb2e6c357db6c65954826427956595bad979598ad9"
+    },
+    {
+      "path": "apps/api/src/modules/upcoming/liquipedia-player-ids.json",
+      "sha256": "6b25efa534e60af83f8bf4d8b0326e2c2d887eacb2aa9f865e27997e85d390b3"
+    },
+    {
+      "path": "docs/evidence/team-roster-consolidation-20261224.json",
+      "sha256": "354e798605c7190350f793287103b0265ecedf0976aba02cee30c50b8b2a91e2"
+    }
+  ]
+}
