@@ -1,0 +1,3514 @@
+{
+  "format": "full-preparation-review-v1",
+  "checkedAt": "2026-12-24T20:47:57.224Z",
+  "replayAt": "2026-12-24T20:23:53.434Z",
+  "cacheCheckedAt": "2026-12-24T20:40:20.595Z",
+  "scope": "Eleven previously selected problem teams, including Resp as control.",
+  "method": "Migrated isolated PostgreSQL, frozen four-stage roster boundary, shared catalogue, map receipts, Steam and local caches. JS clock fixed at replayAt; SQL cache expiries/retry dates projected to wallclock with original TTL remaining, source timestamps unchanged and later observations excluded. Production prepareTournamentTeam/readRecentFives/RoleProfileService and frontend recentMatches/completeAssignments. One source-confirmed player link copied to test owner. No production writes, live provider HTTP, browser or deployment. Local match-history DB was not copied.",
+  "checks": {
+    "allRepeatSame": true,
+    "ownerLinksUnchanged": true,
+    "noAutomaticBinding": true
+  },
+  "blockedCallbacks": {
+    "opendota": [
+      "player:1813002283",
+      "player:113589506",
+      "player:340701445"
+    ],
+    "stratz": 2
+  },
+  "teams": [
+    {
+      "name": "Koma Club",
+      "stage": "22708",
+      "team": "139811",
+      "rosterSha256": "3c2501937ff3ecdb35bf5390c0905a683c0595df7a07489c13f4324c9d5726a1",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "AfterLife",
+          "providerPlayerId": "9454",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "173551291",
+              "name": "afterlife",
+              "discovery": true
+            },
+            {
+              "id": "1113272048",
+              "name": "afterlife",
+              "discovery": true
+            },
+            {
+              "id": "351459052",
+              "name": "afterlife",
+              "discovery": true
+            },
+            {
+              "id": "995230936",
+              "name": "AfterLife",
+              "discovery": true
+            },
+            {
+              "id": "407563520",
+              "name": "Afterlife",
+              "discovery": true
+            },
+            {
+              "id": "161702298",
+              "name": "AFTERLIFE",
+              "discovery": true
+            },
+            {
+              "id": "790076773",
+              "name": "afterlife",
+              "discovery": true
+            },
+            {
+              "id": "148057324",
+              "name": "AFTERLIFE",
+              "discovery": true
+            },
+            {
+              "id": "81563853",
+              "name": "afterlife",
+              "discovery": true
+            },
+            {
+              "id": "986728336",
+              "name": "Afterlife",
+              "discovery": true
+            },
+            {
+              "id": "113260601",
+              "name": "Afterlife",
+              "discovery": true
+            },
+            {
+              "id": "62112655",
+              "name": "AFTERLIFE",
+              "discovery": true
+            },
+            {
+              "id": "428811744",
+              "name": "Afterlife",
+              "discovery": true
+            },
+            {
+              "id": "93264891",
+              "name": "AfterLife",
+              "discovery": true
+            },
+            {
+              "id": "150109595",
+              "name": "Afterlife",
+              "discovery": true
+            },
+            {
+              "id": "1027630427",
+              "name": "AFTERLIFE",
+              "discovery": true
+            },
+            {
+              "id": "312703650",
+              "name": "Afterlife",
+              "discovery": true
+            },
+            {
+              "id": "413173274",
+              "name": "afterlife",
+              "discovery": true
+            },
+            {
+              "id": "147147809",
+              "name": "AfterLife",
+              "discovery": true
+            },
+            {
+              "id": "418183843",
+              "name": "AfterLife",
+              "discovery": true
+            },
+            {
+              "id": "216513233",
+              "name": "AfterLife",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "86785083"
+          ]
+        },
+        {
+          "name": "Koma",
+          "providerPlayerId": "25377",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "165671428",
+              "name": "Koma",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "165671428"
+          ]
+        },
+        {
+          "name": "Саша",
+          "providerPlayerId": "59013",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1506739232",
+              "name": "m.k.v.z",
+              "discovery": false
+            },
+            {
+              "id": "1807875382",
+              "name": "yurushn",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "213543897"
+          ]
+        },
+        {
+          "name": "YuraPivo",
+          "providerPlayerId": "67836",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "707421576",
+              "name": "yurapivo",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "mary_day",
+          "providerPlayerId": "69581",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1302477798",
+              "name": "mary_day",
+              "discovery": true
+            },
+            {
+              "id": "769695008",
+              "name": "mary_day",
+              "discovery": true
+            },
+            {
+              "id": "1732196324",
+              "name": "Mary_Day",
+              "discovery": true
+            },
+            {
+              "id": "664440998",
+              "name": "mary_day",
+              "discovery": true
+            },
+            {
+              "id": "1175191586",
+              "name": "Mary_Day",
+              "discovery": true
+            },
+            {
+              "id": "1144816033",
+              "name": "mary_day",
+              "discovery": true
+            },
+            {
+              "id": "804118884",
+              "name": "mary_day",
+              "discovery": true
+            },
+            {
+              "id": "389522335",
+              "name": "mary_day",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9165848393",
+          "startedAt": "2026-12-24T14:51:15.000Z",
+          "count": 9,
+          "teamIds": [
+            "10241688"
+          ],
+          "assignments": {
+            "86785083": "9454",
+            "165671428": "25377",
+            "213543897": "59013"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "86785083": "9454",
+            "165671428": "25377",
+            "213543897": "59013"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "165671428",
+              "name": "Koma",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:26.951Z"
+            },
+            {
+              "accountId": "166937875",
+              "name": "三島 由紀夫",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:27.790Z"
+            },
+            {
+              "accountId": "213543897",
+              "name": "сука я бы жил!",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:29.167Z"
+            },
+            {
+              "accountId": "145638195",
+              "name": "Пиво",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:30.486Z"
+            },
+            {
+              "accountId": "86785083",
+              "name": "master_sprite",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:31.840Z"
+            },
+            {
+              "accountId": "86785083",
+              "name": "AfterLife",
+              "source": "steam_alias",
+              "observedAt": "2026-12-24T00:20:47.725Z"
+            },
+            {
+              "accountId": "213543897",
+              "name": "Саша",
+              "source": "steam_alias",
+              "observedAt": "2026-12-24T00:10:44.179Z"
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "YuraPivo",
+              "providerPlayerId": "67836"
+            },
+            {
+              "name": "mary_day",
+              "providerPlayerId": "69581"
+            }
+          ],
+          "source": {
+            "provider": "opendota",
+            "fetchedAt": "2026-12-24T16:42:26.238Z",
+            "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daxak Club",
+      "stage": "22708",
+      "team": "138719",
+      "rosterSha256": "3c2501937ff3ecdb35bf5390c0905a683c0595df7a07489c13f4324c9d5726a1",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Daxak",
+          "providerPlayerId": "15395",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1022335745",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "682184818",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1238377313",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "301210871",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1104865414",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "1078429470",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1177783042",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "298588429",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "189979583",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "169921007",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1166144052",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1079461028",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "828742938",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "211739885",
+              "name": "DAXAK",
+              "discovery": true
+            },
+            {
+              "id": "386803506",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "259807692",
+              "name": "DAXAK",
+              "discovery": true
+            },
+            {
+              "id": "1143893595",
+              "name": "DAXAK",
+              "discovery": true
+            },
+            {
+              "id": "363892073",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1631401880",
+              "name": "DAXAK",
+              "discovery": true
+            },
+            {
+              "id": "247526711",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "1453349450",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "329123457",
+              "name": "daxak",
+              "discovery": true
+            },
+            {
+              "id": "1569431509",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "193944791",
+              "name": "Daxak",
+              "discovery": true
+            },
+            {
+              "id": "127906934",
+              "name": "Daxak",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "177411785"
+          ]
+        },
+        {
+          "name": "GrOOm",
+          "providerPlayerId": "51935",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "154921394",
+              "name": "GrOOm",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "154921394"
+          ]
+        },
+        {
+          "name": "Нексюша",
+          "providerPlayerId": "61992",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1169151207",
+              "name": "нексюша",
+              "discovery": true
+            },
+            {
+              "id": "177388234",
+              "name": "нексюша",
+              "discovery": true
+            },
+            {
+              "id": "1407163525",
+              "name": "нексюша",
+              "discovery": true
+            },
+            {
+              "id": "1571093056",
+              "name": "нексюша",
+              "discovery": true
+            },
+            {
+              "id": "1255115396",
+              "name": "нексюша",
+              "discovery": true
+            },
+            {
+              "id": "1886616153",
+              "name": "нексюша",
+              "discovery": true
+            },
+            {
+              "id": "825296059",
+              "name": "нексюша",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "Unique",
+          "providerPlayerId": "66169",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "108221023",
+              "name": "uniQue",
+              "discovery": true
+            },
+            {
+              "id": "125455489",
+              "name": "uniQue",
+              "discovery": true
+            },
+            {
+              "id": "995757375",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "272710436",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "141691913",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "167224719",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "1407631766",
+              "name": "UNIQUE",
+              "discovery": true
+            },
+            {
+              "id": "481800429",
+              "name": "unique",
+              "discovery": true
+            },
+            {
+              "id": "328564510",
+              "name": "unique",
+              "discovery": true
+            },
+            {
+              "id": "1485659025",
+              "name": "unique",
+              "discovery": true
+            },
+            {
+              "id": "231517249",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "425075139",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "486676480",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "361150397",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "143665812",
+              "name": "unique",
+              "discovery": true
+            },
+            {
+              "id": "745067573",
+              "name": "UniQue",
+              "discovery": true
+            },
+            {
+              "id": "1272697733",
+              "name": "unique",
+              "discovery": true
+            },
+            {
+              "id": "93688676",
+              "name": "unique",
+              "discovery": true
+            },
+            {
+              "id": "794742476",
+              "name": "UniQue",
+              "discovery": true
+            },
+            {
+              "id": "870677042",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "1592301722",
+              "name": "Unique",
+              "discovery": true
+            },
+            {
+              "id": "1784629195",
+              "name": "Unique",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "rouszztrash",
+          "providerPlayerId": "69578",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "785827965",
+              "name": "rouszztrash",
+              "discovery": true
+            },
+            {
+              "id": "1674972956",
+              "name": "rouszztrash",
+              "discovery": true
+            },
+            {
+              "id": "712881851",
+              "name": "rouszztrash",
+              "discovery": true
+            },
+            {
+              "id": "770341842",
+              "name": "rouszztrash",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9163360440",
+          "startedAt": "2026-12-23T11:38:58.000Z",
+          "count": 10,
+          "teamIds": [
+            "10241769"
+          ],
+          "assignments": {
+            "154921394": "51935",
+            "177411785": "15395"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "154921394": "51935",
+            "177411785": "15395"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "154921394",
+              "name": "GrOOm",
+              "source": "map",
+              "observedAt": "2026-12-23T12:42:23.417Z",
+              "mapId": "9163360440"
+            },
+            {
+              "accountId": "154921394",
+              "name": "多",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "177411785",
+              "name": "Daxao",
+              "source": "map",
+              "observedAt": "2026-12-23T12:42:23.417Z",
+              "mapId": "9163360440"
+            },
+            {
+              "accountId": "177411785",
+              "name": "СказочноЕ Бали",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "1674223965",
+              "name": "hostage of perfection",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:33.184Z"
+            },
+            {
+              "accountId": "1337215347",
+              "name": "ёмаё",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:34.545Z"
+            },
+            {
+              "accountId": "314385372",
+              "name": "overthinking.#💢",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:35.909Z"
+            },
+            {
+              "accountId": "177411785",
+              "name": "Daxak",
+              "source": "stratz",
+              "observedAt": "2026-12-24T20:04:03.277Z",
+              "profileTeamId": "3322951",
+              "priorAppearance": {
+                "teamId": "10241769",
+                "mapId": "9160156395",
+                "startedAt": "2026-12-21T19:12:58.000Z",
+                "observedAt": "2026-12-22T13:31:50.927Z"
+              }
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "Нексюша",
+              "providerPlayerId": "61992"
+            },
+            {
+              "name": "Unique",
+              "providerPlayerId": "66169"
+            },
+            {
+              "name": "rouszztrash",
+              "providerPlayerId": "69578"
+            }
+          ],
+          "source": {
+            "provider": "opendota",
+            "fetchedAt": "2026-12-23T12:42:23.417Z",
+            "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GPK Club",
+      "stage": "22707",
+      "team": "139810",
+      "rosterSha256": "f90ed2ab3c989b6060017505560c7fd246395ea4e76098c2472c984d307aa284",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Gaethje",
+          "providerPlayerId": "21079",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "100006666",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "1606392326",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "133859933",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "200564095",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "1100673268",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "1096213429",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "1079252739",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "1077487378",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "237030094",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "423868321",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "457449873",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "641844285",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "252564176",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "750179310",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "244213340",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "726743583",
+              "name": "gaethje",
+              "discovery": true
+            },
+            {
+              "id": "1913183781",
+              "name": "Gaethje",
+              "discovery": true
+            },
+            {
+              "id": "723712725",
+              "name": "GAETHJE",
+              "discovery": true
+            },
+            {
+              "id": "253686064",
+              "name": "gaethje",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "gpk",
+          "providerPlayerId": "23103",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1682875054",
+              "name": "gpk mentality",
+              "discovery": false
+            },
+            {
+              "id": "1863279872",
+              "name": "gpk~",
+              "discovery": false
+            },
+            {
+              "id": "480412663",
+              "name": "gpk~",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "480412663"
+          ]
+        },
+        {
+          "name": "Alagon",
+          "providerPlayerId": "40906",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1143275789",
+              "name": "angelofvexbtw",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "convulsx",
+          "providerPlayerId": "68647",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1813002283",
+              "name": "convulsx",
+              "discovery": true
+            },
+            {
+              "id": "1109026965",
+              "name": "convulsx",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "1813002283"
+          ]
+        },
+        {
+          "name": "poisonika",
+          "providerPlayerId": "69577",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "794644204",
+              "name": "poisonika",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9166184287",
+          "startedAt": "2026-12-24T17:26:17.000Z",
+          "count": 9,
+          "teamIds": [
+            "10241728"
+          ],
+          "assignments": {
+            "480412663": "23103",
+            "1813002283": "68647"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "480412663": "23103",
+            "1813002283": "68647"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "480412663",
+              "name": "gpk~",
+              "source": "map",
+              "observedAt": "2026-12-24T18:42:23.247Z",
+              "mapId": "9166184287"
+            },
+            {
+              "accountId": "480412663",
+              "name": "конечный бот",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "163412639",
+              "name": "SEVER",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:41.314Z"
+            },
+            {
+              "accountId": "1115202362",
+              "name": "вероничка",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:42.646Z"
+            },
+            {
+              "accountId": "114142900",
+              "name": "firefly on my grave",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:44.006Z"
+            },
+            {
+              "accountId": "480412663",
+              "name": "gpk",
+              "source": "steam_alias",
+              "observedAt": "2026-12-24T00:27:47.291Z"
+            },
+            {
+              "accountId": "1813002283",
+              "name": "convulsx",
+              "source": "steam_alias",
+              "observedAt": "2026-12-23T23:42:47.786Z"
+            },
+            {
+              "accountId": "163412639",
+              "name": "bowbowbow",
+              "source": "stratz",
+              "observedAt": "2026-12-24T20:04:03.277Z",
+              "profileTeamId": null,
+              "priorAppearance": {
+                "teamId": "10241728",
+                "mapId": "9164253647",
+                "startedAt": "2026-12-23T18:28:47.000Z",
+                "observedAt": "2026-12-23T19:42:23.095Z"
+              }
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "Gaethje",
+              "providerPlayerId": "21079"
+            },
+            {
+              "name": "Alagon",
+              "providerPlayerId": "40906"
+            },
+            {
+              "name": "poisonika",
+              "providerPlayerId": "69577"
+            }
+          ],
+          "source": {
+            "provider": "opendota",
+            "fetchedAt": "2026-12-24T18:42:23.247Z",
+            "payloadSha256": "03c6f3fc2d897ac662caf2719d68af5dedc57858d3f05dd62ae6c8a9c6002f5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recrent Club",
+      "stage": "22707",
+      "team": "139232",
+      "rosterSha256": "f90ed2ab3c989b6060017505560c7fd246395ea4e76098c2472c984d307aa284",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Smiling Knight",
+          "providerPlayerId": "10778",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "155162307",
+              "name": "Smiling Knight",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "155162307"
+          ]
+        },
+        {
+          "name": "ktAmOp",
+          "providerPlayerId": "39741",
+          "status": "not_found",
+          "reason": null,
+          "candidates": [],
+          "assignedAccounts": []
+        },
+        {
+          "name": "Earthq",
+          "providerPlayerId": "59037",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1054417657",
+              "name": "earthq",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "1057776020"
+          ]
+        },
+        {
+          "name": "Recrent",
+          "providerPlayerId": "62456",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "108402410",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "113589506",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "1030449869",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "907634205",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "284920674",
+              "name": "recrent",
+              "discovery": true
+            },
+            {
+              "id": "149155021",
+              "name": "RECRENT",
+              "discovery": true
+            },
+            {
+              "id": "1082732260",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "425468980",
+              "name": "RECRENT",
+              "discovery": true
+            },
+            {
+              "id": "1026317082",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "133999822",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "22838609",
+              "name": "RECRENT",
+              "discovery": true
+            },
+            {
+              "id": "1153648703",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "1679803709",
+              "name": "RECRENT",
+              "discovery": true
+            },
+            {
+              "id": "388805434",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "1838648518",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "1863734959",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "1418181684",
+              "name": "Recrent",
+              "discovery": true
+            },
+            {
+              "id": "792444441",
+              "name": "recrent",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "113589506"
+          ]
+        },
+        {
+          "name": "nosense",
+          "providerPlayerId": "62492",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "409774128",
+              "name": "NoSense",
+              "discovery": true
+            },
+            {
+              "id": "217398419",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "84461901",
+              "name": "NoSense",
+              "discovery": true
+            },
+            {
+              "id": "725398884",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1007199610",
+              "name": "NosensE",
+              "discovery": true
+            },
+            {
+              "id": "438077845",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1531674237",
+              "name": "NoSense",
+              "discovery": true
+            },
+            {
+              "id": "323594467",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1450110133",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "140883985",
+              "name": "NOsense",
+              "discovery": true
+            },
+            {
+              "id": "828875984",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "213871885",
+              "name": "NoSense",
+              "discovery": true
+            },
+            {
+              "id": "376993350",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "285795850",
+              "name": "Nosense",
+              "discovery": true
+            },
+            {
+              "id": "1816249828",
+              "name": "NoSense",
+              "discovery": true
+            },
+            {
+              "id": "360674569",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "103591510",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "67830543",
+              "name": "NoSense",
+              "discovery": true
+            },
+            {
+              "id": "280975874",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1022734060",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1479231383",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1423765821",
+              "name": "Nosense",
+              "discovery": true
+            },
+            {
+              "id": "1268025503",
+              "name": "nosense",
+              "discovery": true
+            },
+            {
+              "id": "1270678775",
+              "name": "nosense",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9164239377",
+          "startedAt": "2026-12-23T18:21:37.000Z",
+          "count": 8,
+          "teamIds": [
+            "10241776"
+          ],
+          "assignments": {
+            "113589506": "62456",
+            "155162307": "10778",
+            "1057776020": "59037"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "113589506": "62456",
+            "155162307": "10778",
+            "1057776020": "59037"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "155162307",
+              "name": "Smiling Knight",
+              "source": "map",
+              "observedAt": "2026-12-23T19:42:23.095Z",
+              "mapId": "9164239377"
+            },
+            {
+              "accountId": "155162307",
+              "name": "iPad kid",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "147408273",
+              "name": "kolya_kaban68",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:46.710Z"
+            },
+            {
+              "accountId": "1057776020",
+              "name": "Shi Tsu pact",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:48.048Z"
+            },
+            {
+              "accountId": "49292857",
+              "name": "Omae",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:49.411Z"
+            },
+            {
+              "accountId": "1057776020",
+              "name": "Earthq",
+              "source": "steam_alias",
+              "observedAt": "2026-12-23T23:06:44.339Z"
+            },
+            {
+              "accountId": "113589506",
+              "name": "Recrent",
+              "source": "steam_alias",
+              "observedAt": "2026-12-23T23:24:47.862Z"
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "ktAmOp",
+              "providerPlayerId": "39741"
+            },
+            {
+              "name": "nosense",
+              "providerPlayerId": "62492"
+            }
+          ],
+          "source": {
+            "provider": "opendota",
+            "fetchedAt": "2026-12-23T19:42:23.095Z",
+            "payloadSha256": "550ff2ac7736a48b6338a29f0c75742525bc180f520b5f84f8e655e0d5e80cc0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rostikfacekid Club",
+      "stage": "22707",
+      "team": "138721",
+      "rosterSha256": "f90ed2ab3c989b6060017505560c7fd246395ea4e76098c2472c984d307aa284",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Shigetsu",
+          "providerPlayerId": "37182",
+          "status": "linked",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "194979527",
+              "name": "shigetsu",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "194979527"
+          ]
+        },
+        {
+          "name": "Avice",
+          "providerPlayerId": "59023",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1074493926",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1935299522",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1900674954",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1480290845",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "300961481",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "266099872",
+              "name": "Avice",
+              "discovery": true
+            },
+            {
+              "id": "150079614",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1560809690",
+              "name": "Avice",
+              "discovery": true
+            },
+            {
+              "id": "728596921",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "806458201",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1472231108",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "928753977",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1051086921",
+              "name": "Avice",
+              "discovery": true
+            },
+            {
+              "id": "1866655113",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1059545417",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1707125497",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "376907689",
+              "name": "Avice",
+              "discovery": true
+            },
+            {
+              "id": "1739199480",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "1419427532",
+              "name": "avice",
+              "discovery": true
+            },
+            {
+              "id": "979354732",
+              "name": "Avice",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "MMA",
+          "providerPlayerId": "59104",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1310374591",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "187941240",
+              "name": "mma",
+              "discovery": true
+            },
+            {
+              "id": "1064492493",
+              "name": "mma",
+              "discovery": true
+            },
+            {
+              "id": "227256825",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "97904595",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "293545004",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "206632313",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "913062334",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "1427785640",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "701941632",
+              "name": "mma",
+              "discovery": true
+            },
+            {
+              "id": "1839490382",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "21469633",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "797124211",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "61280744",
+              "name": "mma",
+              "discovery": true
+            },
+            {
+              "id": "126304836",
+              "name": "mma",
+              "discovery": true
+            },
+            {
+              "id": "1855011911",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "150540963",
+              "name": "MMa",
+              "discovery": true
+            },
+            {
+              "id": "1118706594",
+              "name": "MmA",
+              "discovery": true
+            },
+            {
+              "id": "1659633906",
+              "name": "MMa",
+              "discovery": true
+            },
+            {
+              "id": "1563177745",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "279407074",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "169324645",
+              "name": "Mma",
+              "discovery": true
+            },
+            {
+              "id": "114560819",
+              "name": "MMA",
+              "discovery": true
+            },
+            {
+              "id": "272065984",
+              "name": "MMA",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "910596685"
+          ]
+        },
+        {
+          "name": "uglyfacekid",
+          "providerPlayerId": "62450",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "726115623",
+              "name": "UGLYFACEKID",
+              "discovery": true
+            },
+            {
+              "id": "1094308482",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1200145076",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "407047469",
+              "name": "UglyFaceKid",
+              "discovery": true
+            },
+            {
+              "id": "1522245898",
+              "name": "UglyFaceKid",
+              "discovery": true
+            },
+            {
+              "id": "1614949919",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "73402988",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1612898222",
+              "name": "Uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "133858818",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1123761429",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1188717682",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "461710994",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1094225057",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1736913033",
+              "name": "Uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "795434879",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "805128577",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "917233300",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "796559905",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1825997142",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1555260345",
+              "name": "UglyFaceKid",
+              "discovery": true
+            },
+            {
+              "id": "799742444",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "742626872",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1926712798",
+              "name": "uglyfacekid",
+              "discovery": true
+            },
+            {
+              "id": "1282493003",
+              "name": "uglyfacekid",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "blindzone",
+          "providerPlayerId": "62451",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1205632408",
+              "name": "blindzone",
+              "discovery": true
+            },
+            {
+              "id": "1245865115",
+              "name": "blindzone",
+              "discovery": true
+            },
+            {
+              "id": "1573756377",
+              "name": "BlindZone",
+              "discovery": true
+            },
+            {
+              "id": "120161122",
+              "name": "blindzone",
+              "discovery": true
+            },
+            {
+              "id": "148530578",
+              "name": "blindzone",
+              "discovery": true
+            },
+            {
+              "id": "1266641824",
+              "name": "BlindZone",
+              "discovery": true
+            },
+            {
+              "id": "177601582",
+              "name": "blindzone",
+              "discovery": true
+            },
+            {
+              "id": "730710456",
+              "name": "blindzone",
+              "discovery": true
+            },
+            {
+              "id": "827422167",
+              "name": "blindzone",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "300504856"
+          ]
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9165777206",
+          "startedAt": "2026-12-24T14:20:24.000Z",
+          "count": 11,
+          "teamIds": [
+            "10240261"
+          ],
+          "assignments": {
+            "194979527": "37182",
+            "300504856": "62451",
+            "910596685": "59104"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "194979527": "37182",
+            "300504856": "62451",
+            "910596685": "59104"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "194979527",
+              "name": "shigetsu",
+              "source": "map",
+              "observedAt": "2026-12-24T16:42:26.238Z",
+              "mapId": "9165777206"
+            },
+            {
+              "accountId": "194979527",
+              "name": "echoes of the unseen",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "300504856",
+              "name": "зомби курят растения",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:50.756Z"
+            },
+            {
+              "accountId": "1296693692",
+              "name": "1234игрок",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:52.123Z"
+            },
+            {
+              "accountId": "910596685",
+              "name": "good_mma",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:54.814Z"
+            },
+            {
+              "accountId": "191734430",
+              "name": "noki4ngel",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:55:56.174Z"
+            },
+            {
+              "accountId": "300504856",
+              "name": "blindzone",
+              "source": "steam_alias",
+              "observedAt": "2026-12-24T00:12:43.197Z"
+            },
+            {
+              "accountId": "910596685",
+              "name": "MMA",
+              "source": "steam_alias",
+              "observedAt": "2026-12-24T00:15:47.292Z"
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "Avice",
+              "providerPlayerId": "59023"
+            },
+            {
+              "name": "uglyfacekid",
+              "providerPlayerId": "62450"
+            }
+          ],
+          "source": {
+            "provider": "opendota",
+            "fetchedAt": "2026-12-24T16:42:26.238Z",
+            "payloadSha256": "69fcd11837c454d67ef1c73ebe58608eec178a4e94ed409b666b6be64fb187d0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Yakult Brothers.QuestionMark",
+      "stage": "22648",
+      "team": "139694",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Poloson",
+          "providerPlayerId": "9639",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "76904792",
+              "name": "poloson",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "Beyond",
+          "providerPlayerId": "10181",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "139031324",
+              "name": "Beyond",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "Emo",
+          "providerPlayerId": "10294",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1174621879",
+              "name": "emo",
+              "discovery": false
+            },
+            {
+              "id": "1570077235",
+              "name": "emo",
+              "discovery": false
+            },
+            {
+              "id": "202217968",
+              "name": "Emo",
+              "discovery": false
+            },
+            {
+              "id": "364481959",
+              "name": "Emo",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "Dust",
+          "providerPlayerId": "10295",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "199222238",
+              "name": "Dust",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "QYQX",
+          "providerPlayerId": "19018",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "136421659",
+              "name": "QYQX",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": []
+    },
+    {
+      "name": "Resp Gaming",
+      "stage": "22648",
+      "team": "139413",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "ButterflyEffect",
+          "providerPlayerId": "18554",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "137895298",
+              "name": "ButterflyEffect",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "137895298"
+          ]
+        },
+        {
+          "name": "生死",
+          "providerPlayerId": "30575",
+          "status": "not_found",
+          "reason": null,
+          "candidates": [],
+          "assignedAccounts": [
+            "165178538"
+          ]
+        },
+        {
+          "name": "ukiyo",
+          "providerPlayerId": "34223",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1101855381",
+              "name": "ukiyo",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "1101855381"
+          ]
+        },
+        {
+          "name": "Crash",
+          "providerPlayerId": "52474",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "116452913",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "62907594",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "184550834",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "167550776",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "132345541",
+              "name": "CRASH",
+              "discovery": true
+            },
+            {
+              "id": "355373274",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "117868728",
+              "name": "crash",
+              "discovery": true
+            },
+            {
+              "id": "1565000953",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "39151483",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "109761091",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "118477132",
+              "name": "CRASH",
+              "discovery": true
+            },
+            {
+              "id": "108239425",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "117588921",
+              "name": "CrAsH",
+              "discovery": true
+            },
+            {
+              "id": "201034654",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "122567331",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "1033755248",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "111108299",
+              "name": "Crash",
+              "discovery": true
+            },
+            {
+              "id": "44008164",
+              "name": "Crash",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "303615577"
+          ]
+        },
+        {
+          "name": "JuJu",
+          "providerPlayerId": "53693",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "97822451",
+              "name": "Juju",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "97822451"
+          ]
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9160874240",
+          "startedAt": "2026-12-22T06:24:32.000Z",
+          "count": 5,
+          "teamIds": [
+            "10252235",
+            "10340711"
+          ],
+          "assignments": {
+            "97822451": "53693",
+            "137895298": "18554",
+            "165178538": "30575",
+            "303615577": "52474",
+            "1101855381": "34223"
+          },
+          "complete": true,
+          "assignmentsAfterClearingSuggestions": {
+            "97822451": "53693",
+            "137895298": "18554",
+            "165178538": "30575",
+            "303615577": "52474",
+            "1101855381": "34223"
+          },
+          "completeAfterClearingSuggestions": true,
+          "labels": [
+            {
+              "accountId": "1101855381",
+              "name": "Kismet",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "137895298",
+              "name": "ButterflyEffect",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "137895298",
+              "name": "April5",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "165178538",
+              "name": "ss",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "165178538",
+              "name": "ss.",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "303615577",
+              "name": "Jy",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "303615577",
+              "name": "哇啦阿巴",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "97822451",
+              "name": "Juju",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "97822451",
+              "name": "areyoumonkey?",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "165178538",
+              "name": "生死",
+              "source": "steam_alias",
+              "observedAt": "2026-12-23T23:33:47.160Z"
+            },
+            {
+              "accountId": "303615577",
+              "name": "Crash",
+              "source": "professional_alias",
+              "observedAt": "2026-12-23T00:43:34.643Z",
+              "aliasProof": {
+                "providerPlayerId": "52474",
+                "professionalName": "Jy",
+                "source": "https://cyberscore.live/en/players/jy/",
+                "directorySha256": "3488f028d3af7d476f97f5c433bf7659d51c0c12559c3eb397887fce259863be"
+              },
+              "priorAppearance": {
+                "teamId": "10252235",
+                "mapId": "9151560250",
+                "startedAt": "2026-12-18T08:40:59.000Z",
+                "observedAt": "2026-12-23T23:12:28.963Z"
+              }
+            }
+          ],
+          "unmatched": [],
+          "source": {
+            "provider": "valve",
+            "leagueId": "20277",
+            "seriesId": "1181192",
+            "fetchedAt": "2026-12-23T22:42:28.852Z",
+            "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+            "scope": "league_roster_only"
+          }
+        },
+        {
+          "mapId": "9151560250",
+          "startedAt": "2026-12-18T08:40:59.000Z",
+          "count": 11,
+          "teamIds": [
+            "10252235",
+            "10340711"
+          ],
+          "assignments": {
+            "97822451": "53693",
+            "137895298": "18554",
+            "1101855381": "34223"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "97822451": "53693",
+            "137895298": "18554",
+            "1101855381": "34223"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "1101855381",
+              "name": "Kismet",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "137895298",
+              "name": "ButterflyEffect",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "137895298",
+              "name": "April5",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "303615577",
+              "name": "Jy",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "303615577",
+              "name": "哇啦阿巴",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "97822451",
+              "name": "Juju",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "97822451",
+              "name": "areyoumonkey?",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "152095304",
+              "name": "peanut",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:02.984Z"
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "生死",
+              "providerPlayerId": "30575"
+            },
+            {
+              "name": "Crash",
+              "providerPlayerId": "52474"
+            }
+          ],
+          "source": {
+            "provider": "valve",
+            "leagueId": "20277",
+            "seriesId": "1180020",
+            "fetchedAt": "2026-12-23T23:12:28.963Z",
+            "payloadSha256": "7ec1a3b9e1e94e5f25b25c419dd7725174dba5cba048d17c9eedde88247ac843",
+            "scope": "league_roster_only"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Novus Gaming",
+      "stage": "22648",
+      "team": "139152",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Monet",
+          "providerPlayerId": "9346",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "148215639",
+              "name": "Monet",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "JT-",
+          "providerPlayerId": "10009",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "138857296",
+              "name": "JT-",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "sheep",
+          "providerPlayerId": "38864",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "195072449",
+              "name": "sheep",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "xiN",
+          "providerPlayerId": "58041",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1721375247",
+              "name": "Xin<3",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "snow",
+          "providerPlayerId": "68486",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "403819304",
+              "name": "snow",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": []
+    },
+    {
+      "name": "Cloud Rising",
+      "stage": "22648",
+      "team": "137428",
+      "rosterSha256": "224793987705b41988d8ef5bfaecc139c016e5c4ae87f2c5ea7de941bbd01f91",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Undyne",
+          "providerPlayerId": "42443",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "136342177",
+              "name": "Undyne",
+              "discovery": true
+            },
+            {
+              "id": "191597529",
+              "name": "Undyne_",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "191597529"
+          ]
+        },
+        {
+          "name": "根性 Nanami",
+          "providerPlayerId": "52541",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1598235859",
+              "name": "根性 Nanami",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "N1nelie",
+          "providerPlayerId": "57770",
+          "status": "not_found",
+          "reason": null,
+          "candidates": [],
+          "assignedAccounts": [
+            "373667079"
+          ]
+        },
+        {
+          "name": "毁灭",
+          "providerPlayerId": "62249",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "355409883",
+              "name": "毁灭",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "355409883"
+          ]
+        },
+        {
+          "name": "Q7",
+          "providerPlayerId": "67696",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "307291170",
+              "name": "Q7",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "307291170"
+          ]
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9160874240",
+          "startedAt": "2026-12-22T06:24:32.000Z",
+          "count": 14,
+          "teamIds": [
+            "9886289"
+          ],
+          "assignments": {
+            "191597529": "42443",
+            "307291170": "67696",
+            "355409883": "62249",
+            "373667079": "57770"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "191597529": "42443",
+            "307291170": "67696",
+            "355409883": "62249",
+            "373667079": "57770"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "373667079",
+              "name": "Yumeyume-",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "373667079",
+              "name": "山重水复",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "307291170",
+              "name": "Q7",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "307291170",
+              "name": "太阳升起就把昨天忘记",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "435460860",
+              "name": "根",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "435460860",
+              "name": "吃了不烧心",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "191597529",
+              "name": "Q",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "355409883",
+              "name": "毁灭",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:05.700Z"
+            },
+            {
+              "accountId": "191597529",
+              "name": "Undyne",
+              "source": "professional_alias",
+              "observedAt": "2026-12-23T00:52:35.191Z",
+              "aliasProof": {
+                "providerPlayerId": "42443",
+                "professionalName": "Undyne_",
+                "source": "https://cyberscore.live/en/players/qc/",
+                "directorySha256": "3488f028d3af7d476f97f5c433bf7659d51c0c12559c3eb397887fce259863be"
+              },
+              "priorAppearance": {
+                "teamId": "9886289",
+                "mapId": "9158765108",
+                "startedAt": "2026-12-21T06:17:01.000Z",
+                "observedAt": "2026-12-23T22:42:32.525Z"
+              }
+            },
+            {
+              "accountId": "373667079",
+              "name": "N1nelie",
+              "source": "professional_alias",
+              "observedAt": "2026-12-23T00:52:51.230Z",
+              "aliasProof": {
+                "providerPlayerId": "57770",
+                "professionalName": "Yumeyume-",
+                "source": "https://cyberscore.live/en/players/yumeyume/",
+                "valveTeamId": "9886289"
+              },
+              "priorAppearance": {
+                "teamId": "9886289",
+                "mapId": "9158765108",
+                "startedAt": "2026-12-21T06:17:01.000Z",
+                "observedAt": "2026-12-23T22:42:32.525Z"
+              }
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "根性 Nanami",
+              "providerPlayerId": "52541"
+            }
+          ],
+          "source": {
+            "provider": "valve",
+            "leagueId": "20277",
+            "seriesId": "1181192",
+            "fetchedAt": "2026-12-23T22:42:28.852Z",
+            "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+            "scope": "league_roster_only"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "stage": "22704",
+      "team": "139814",
+      "rosterSha256": "4dfcbb82ef3180a627dabd56cd7d39aa4abfeeaab6e3fd3acb7aae73907c0e59",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Volshebnik",
+          "providerPlayerId": "41876",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "309345956",
+              "name": "Volshebnik",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "309345956"
+          ]
+        },
+        {
+          "name": "Юрец",
+          "providerPlayerId": "68351",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1044386967",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "151815805",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "471212524",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "340701445",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1700405748",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1130894116",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "313809475",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "1538952532",
+              "name": "ЮРЕЦ",
+              "discovery": true
+            },
+            {
+              "id": "1442894618",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1563146677",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1597785626",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1092720105",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "872280913",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "1156473976",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "332776526",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "139193859",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "70441636",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1301917352",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1040466779",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "840076426",
+              "name": "юрец",
+              "discovery": true
+            },
+            {
+              "id": "337948674",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "278157498",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "1853995080",
+              "name": "Юрец",
+              "discovery": true
+            },
+            {
+              "id": "103582228",
+              "name": "Юрец",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "340701445"
+          ]
+        },
+        {
+          "name": "Thedarkestwne",
+          "providerPlayerId": "68353",
+          "status": "not_found",
+          "reason": null,
+          "candidates": [],
+          "assignedAccounts": []
+        },
+        {
+          "name": "unknownslayer",
+          "providerPlayerId": "69575",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1256314103",
+              "name": "UnknownSlayer",
+              "discovery": true
+            },
+            {
+              "id": "1023475316",
+              "name": "unknownslayer",
+              "discovery": true
+            },
+            {
+              "id": "1577346019",
+              "name": "unknownSLAYER",
+              "discovery": true
+            },
+            {
+              "id": "700505575",
+              "name": "unknownslayer",
+              "discovery": true
+            },
+            {
+              "id": "1902599926",
+              "name": "unknownslayer",
+              "discovery": true
+            },
+            {
+              "id": "99494153",
+              "name": "UnknownSlayer",
+              "discovery": true
+            },
+            {
+              "id": "674936801",
+              "name": "Unknownslayer",
+              "discovery": true
+            },
+            {
+              "id": "968016882",
+              "name": "UnknownSlayer",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "noragami aragotto",
+          "providerPlayerId": "69576",
+          "status": "not_found",
+          "reason": null,
+          "candidates": [],
+          "assignedAccounts": []
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9164112351",
+          "startedAt": "2026-12-23T17:20:25.000Z",
+          "count": 8,
+          "teamIds": [
+            "10382117"
+          ],
+          "assignments": {
+            "309345956": "41876",
+            "340701445": "68351"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "309345956": "41876",
+            "340701445": "68351"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "309345956",
+              "name": "Volshebnik",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "309345956",
+              "name": "u also feeling it",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "107013189",
+              "name": "Egoisto",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:09.782Z"
+            },
+            {
+              "accountId": "71966310",
+              "name": "Yurecnumber1",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:12.475Z"
+            },
+            {
+              "accountId": "1806140917",
+              "name": "aragotto-",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:13.888Z"
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "Thedarkestwne",
+              "providerPlayerId": "68353"
+            },
+            {
+              "name": "unknownslayer",
+              "providerPlayerId": "69575"
+            },
+            {
+              "name": "noragami aragotto",
+              "providerPlayerId": "69576"
+            }
+          ],
+          "source": {
+            "provider": "valve",
+            "leagueId": "20212",
+            "seriesId": "1181522",
+            "fetchedAt": "2026-12-24T14:12:39.735Z",
+            "payloadSha256": "6861c061fa11fb0dd8db00c43f4c4de71ef57087ec2514d262e5ebe3aa393680",
+            "scope": "roster_review_only",
+            "fixtureId": "1885051"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Troll Division",
+      "stage": "22704",
+      "team": "139663",
+      "rosterSha256": "4dfcbb82ef3180a627dabd56cd7d39aa4abfeeaab6e3fd3acb7aae73907c0e59",
+      "recentFivesUnavailable": false,
+      "repeatSame": true,
+      "repeatBlockedCallbacks": {
+        "opendota": [],
+        "stratz": 0
+      },
+      "players": [
+        {
+          "name": "Dinozavrik",
+          "providerPlayerId": "33880",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1256811122",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1281308236",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "128670974",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "463469727",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "387309064",
+              "name": "DINOZAVRIK",
+              "discovery": true
+            },
+            {
+              "id": "208617313",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "2570845",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "186887914",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1176924417",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1144893229",
+              "name": "DiNoZaVrIk",
+              "discovery": true
+            },
+            {
+              "id": "1019655109",
+              "name": "dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1607815717",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "324165230",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1306658080",
+              "name": "DINOZAVRIK",
+              "discovery": true
+            },
+            {
+              "id": "337590147",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "4085551",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "97984978",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1020840933",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1200427940",
+              "name": "DiNoZavRiK",
+              "discovery": true
+            },
+            {
+              "id": "1413894768",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "910667808",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "211090118",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1265536956",
+              "name": "Dinozavrik",
+              "discovery": true
+            },
+            {
+              "id": "1391430189",
+              "name": "DinozaVrik",
+              "discovery": true
+            },
+            {
+              "id": "1316538975",
+              "name": "Dinozavrik",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": [
+            "165390194"
+          ]
+        },
+        {
+          "name": "Dominic",
+          "providerPlayerId": "40298",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "228516683",
+              "name": "Dominic",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "228516683"
+          ]
+        },
+        {
+          "name": "Supremacy",
+          "providerPlayerId": "56139",
+          "status": "ambiguous",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "116869594",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "136387124",
+              "name": "Supremacy",
+              "discovery": true
+            },
+            {
+              "id": "267931900",
+              "name": "Supremacy",
+              "discovery": true
+            },
+            {
+              "id": "1462150396",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "103615812",
+              "name": "SUPREMACY",
+              "discovery": true
+            },
+            {
+              "id": "128240247",
+              "name": "SUPREMACY",
+              "discovery": true
+            },
+            {
+              "id": "974444646",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "215966983",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "162627360",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "391682088",
+              "name": "Supremacy",
+              "discovery": true
+            },
+            {
+              "id": "207817485",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "114816904",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "1847767374",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "238010085",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "83700585",
+              "name": "Supremacy",
+              "discovery": true
+            },
+            {
+              "id": "133834967",
+              "name": "Supremacy",
+              "discovery": true
+            },
+            {
+              "id": "1086153433",
+              "name": "Supremacy",
+              "discovery": true
+            },
+            {
+              "id": "113037499",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "1881414969",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "392306708",
+              "name": "supremacy",
+              "discovery": true
+            },
+            {
+              "id": "153639669",
+              "name": "Supremacy",
+              "discovery": true
+            }
+          ],
+          "assignedAccounts": []
+        },
+        {
+          "name": "mikio`sora",
+          "providerPlayerId": "69142",
+          "status": "not_found",
+          "reason": null,
+          "candidates": [],
+          "assignedAccounts": []
+        },
+        {
+          "name": "smertin",
+          "providerPlayerId": "69144",
+          "status": "suggested",
+          "reason": null,
+          "candidates": [
+            {
+              "id": "1140134683",
+              "name": "smertin",
+              "discovery": false
+            }
+          ],
+          "assignedAccounts": [
+            "1140134683"
+          ]
+        }
+      ],
+      "fives": [
+        {
+          "mapId": "9163209630",
+          "startedAt": "2026-12-23T09:57:06.000Z",
+          "count": 8,
+          "teamIds": [
+            "10355981"
+          ],
+          "assignments": {
+            "165390194": "33880",
+            "228516683": "40298",
+            "1140134683": "69144"
+          },
+          "complete": false,
+          "assignmentsAfterClearingSuggestions": {
+            "165390194": "33880",
+            "228516683": "40298",
+            "1140134683": "69144"
+          },
+          "completeAfterClearingSuggestions": false,
+          "labels": [
+            {
+              "accountId": "1140134683",
+              "name": "smertin",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "228516683",
+              "name": "Dominic",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "228516683",
+              "name": "Гнидыч",
+              "source": "registry",
+              "observedAt": "2026-12-24T19:35:55.714Z"
+            },
+            {
+              "accountId": "1599596492",
+              "name": "we are all trash",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:15.228Z"
+            },
+            {
+              "accountId": "165390194",
+              "name": "SEA SHEPHERD",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:16.580Z"
+            },
+            {
+              "accountId": "1060950662",
+              "name": "йоу",
+              "source": "profile",
+              "observedAt": "2026-12-24T19:56:17.924Z"
+            },
+            {
+              "accountId": "165390194",
+              "name": "Dinozavrik",
+              "source": "steam_alias",
+              "observedAt": "2026-12-23T23:32:47.100Z"
+            }
+          ],
+          "unmatched": [
+            {
+              "name": "Supremacy",
+              "providerPlayerId": "56139"
+            },
+            {
+              "name": "mikio`sora",
+              "providerPlayerId": "69142"
+            }
+          ],
+          "source": {
+            "provider": "valve",
+            "leagueId": "20212",
+            "seriesId": "1181412",
+            "fetchedAt": "2026-12-24T14:42:33.219Z",
+            "payloadSha256": "dae852489df57a2c3144a5c307c34d95856bf7967911be5617b3d9a41247fd76",
+            "scope": "roster_review_only",
+            "fixtureId": "1885050"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "teams": 11,
+    "positions": 55,
+    "teamsWithRecentFives": 9,
+    "positionsWithRecentFives": 45,
+    "mappedPositions": 27,
+    "unresolvedPositionsOnRecentFives": 18,
+    "completeCandidateTeams": [
+      "Resp Gaming"
+    ],
+    "teamsWithoutRecentFives": [
+      "Yakult Brothers.QuestionMark",
+      "Novus Gaming"
+    ],
+    "confirmedSourceLinks": 1
+  },
+  "inputs": [
+    {
+      "path": "apps/api/src/modules/upcoming/reviewed-professional-aliases.json",
+      "sha256": "95a08bce4fc70ea99ac6b5cb2e6c357db6c65954826427956595bad979598ad9"
+    },
+    {
+      "path": "apps/api/src/modules/upcoming/liquipedia-player-ids.json",
+      "sha256": "6b25efa534e60af83f8bf4d8b0326e2c2d887eacb2aa9f865e27997e85d390b3"
+    },
+    {
+      "path": "docs/evidence/team-roster-consolidation-20261224.json",
+      "sha256": "354e798605c7190350f793287103b0265ecedf0976aba02cee30c50b8b2a91e2"
+    },
+    {
+      "path": ".tools/roster-consolidation-source.jsonl",
+      "sha256": "cf6a0601b72e447bac46452b7bd06ceda8044a6acb98547d636f6b22bfad8ca0"
+    },
+    {
+      "path": ".tools/remaining-map-source.jsonl",
+      "sha256": "ab6794f507e948bba47abd1bd8232d2e45dbfc464184f1cf0a5d32d0ff435e59"
+    },
+    {
+      "path": ".tools/participant-steam-source.jsonl",
+      "sha256": "59ac2668a1046f4e11905f7877e2ddec96b6bca3935daec6758666388d332304"
+    },
+    {
+      "path": ".tools/remaining-catalogue-source.jsonl",
+      "sha256": "6c318ec8e39724334742b8b741c42e3c24c411566c3cbef967483ac8c32b3932"
+    },
+    {
+      "path": ".tools/preparation-cache-export.json",
+      "sha256": "ba19a31dc0c1f91edbc5f6286eca6ebe5a86dec2749528699595dbbe3b38ef47"
+    }
+  ],
+  "limitations": [
+    "A candidate match is not an owner confirmation or role assignment.",
+    "Novus Gaming has separately documented October Monet/JT- history; no repeated five here does not mean unknown player identity.",
+    "Provider callbacks for three missing OpenDota profiles and two STRATZ attempts were rejected locally without HTTP.",
+    "SQL dump publishedAt was normalized to UTC ISO milliseconds to match readSharedCatalogue.",
+    "Frozen replay corrects the earlier diagnostic omission of reviewed aliases; it does not assert current production browser readiness."
+  ]
+}
