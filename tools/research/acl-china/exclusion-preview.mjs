@@ -50,16 +50,28 @@ export function compare({proposed,siblings},maps,keys) {
 }
 
 export async function preview(privateDir) {
+  const name = 'acl-r5-pc1-package/reviewed-series';
+  const digest = '352f7c871279fc9642eb2d650e94996e41db06cfb6ef4c0a353dce141224516e';
+  const proof = await pinned(join(privateDir,name+'.json'),digest);
+  const scope = aclScope(proof);
+  const listSha256 = sha(scope.proposed.mapIds.join('\n'));
+  assert.equal(listSha256,'e0872c2336e830763bd7a278c0fe0ef3596ee312bd446cfaaf182ca4fe8dde1b');
+  const {editions,sources,...result} = await compareFrozen(privateDir,scope);
+  return {
+    format:'acl-exclusion-preview-v1',leagueId:proof.leagueId,listSha256,...scope,...result,
+    editionMatches:editions.filter(id=>id===proof.leagueId).length,
+    sources:{[name]:digest,...sources},registrationAllowed:false,publicationAllowed:false
+  };
+}
+
+// Compare another metadata inventory against exactly the same pinned partitions.
+export async function compareFrozen(privateDir,scope) {
   const sources = {};
   async function load(name,digest,root='docs/evidence') {
     const data = await pinned(join(root,name+'.json'),digest);
     sources[name]=digest;
     return data;
   }
-  const proof = await load('acl-r5-pc1-package/reviewed-series','352f7c871279fc9642eb2d650e94996e41db06cfb6ef4c0a353dce141224516e',privateDir);
-  const scope = aclScope(proof);
-  const listSha256 = sha(scope.proposed.mapIds.join('\n'));
-  assert.equal(listSha256,'e0872c2336e830763bd7a278c0fe0ef3596ee312bd446cfaaf182ca4fe8dde1b');
   const check = (maps,keys)=>compare(scope,maps,keys);
   const od = s=>key('opendota',s);
   const ps = s=>key('pandascore',s);
@@ -113,13 +125,12 @@ export async function preview(privateDir) {
   const overlaps = Object.entries(checks).filter(([,c])=>
     c.direct.length || c.sibling.length || c.openDota.length || c.pandaScore.length).map(([name])=>name);
   return {
-    format:'acl-exclusion-preview-v1',leagueId:proof.leagueId,listSha256,...scope,checks,overlaps,
+    checks,overlaps,
     draftOriginalPartitions:r1.dispositions.filter(d=>scope.siblings.includes(d.matchId))
       .map(({matchId,seriesKey,partition})=>({matchId,seriesKey,partition})),
     bo3Held:screen.held.filter(r=>scope.proposed.mapIds.includes(r.id)||scope.siblings.includes(r.id)),
-    editionMatches:[...early.editions,...recent.editions,...h3.events]
-      .filter(e=>(e.providerLeagueId??e.leagueId)===proof.leagueId).length,
-    sources,registrationAllowed:false,publicationAllowed:false
+    editions:[...early.editions,...recent.editions,...h3.events].map(e=>e.providerLeagueId??e.leagueId),
+    sources
   };
 }
 

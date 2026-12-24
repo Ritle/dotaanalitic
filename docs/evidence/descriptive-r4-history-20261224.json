@@ -1,0 +1,506 @@
+{
+  "format": "descriptive-r4-history-v1",
+  "registrationAllowed": false,
+  "publicationAllowed": false,
+  "pandaScoreAliasesChecked": false,
+  "sources": {
+    "descriptive-r4-coverage-20261224": "dd478afacc35c0330758de6aeb6f13add7a99ef00527cb73b7f1586435af59bd",
+    "descriptive-r4-registry-20261224": "914825cb1ccf5a0a72c2da53de79f92e5fff5ba50749a1248a393be04677eb9b",
+    "s3-05-v1-registry": "2ccd0a4662dad473944959316418bb39faf05f11f7586a939b880812434214dd",
+    "s3-06-v1-runtime-snapshots": "f80c2d884863a2fc4afdd8115cad5931f8c3ae5014503ab4416764d75975b445",
+    "s3-09-bo3-v2-registration": "212cb38ad0daa4b09534c07de90855e8888f4ccf6dc45c0ba4e8b30aad707e27",
+    "s3-09-bo3-v2-inventory": "669d2f7b43bdfa24ef62ff6631ca34a964b38b624167a0b3e1f4bb6cbe26c7de",
+    "s3-09-bo3-2024-screen": "76dcd42fff716ddc0ea5a42bda7904dda3901615275f1f76349d392cc5131703",
+    "s3-09-bo3-2026-candidates": "c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904",
+    "s3-09-bo3-fresh-paired-gate": "46063ad8b8d2571c73ce224192dfc00ba640c630e98a4ff543577d0eaaab3404",
+    "s3-09-bo3-fresh-history-inventory": "c36e516b7b8974b761139eadc181e242d5bb20c4e091e3003ea78f3670b5ad43",
+    "s3-04-r2-protocol": "b0a7b34dd5d4caf88217e8d5a14310328f8368b52b94cd01727691ab50625efe",
+    "s3-04-conditional-protocol": "7f88a919de2bbd2cf3e61b95476c0bb7c435dd4d8f191aff2365838c2ef9eeab",
+    "s304-r2-metadata-r1": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "s3-04-h3-bracket-request-plan": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+    "s3-04-h3-profile-comparison-plan": "dba52bc4f361ea33e024972020d9e5f029bb0ecbc2c3db29a0690eeece775513",
+    "s3-04-h3-expansion": "0f1d407b6f0806e8713ece0490829e6fda76fcca1455b33629173b0204899451",
+    "s3-04-h3-kill-rate-plan": "282048c0e80d473b9ec62564a9cd2be0f4aadb3a231c04b64c1e60471635af3b",
+    "s3-04-h3-role-practice-plan": "fbc1899ce930abf5a7f063d9ff6d60e527b24ffb3e476a44e1e48fd9d9cb837d",
+    "s3-04-h3-core-economy-plan": "417ff234a321217087e87ac00b58125321f9fb7df6a33ee04838e7d057c58178",
+    "s3-04-h3-mid-economy-plan": "b287e5380fca46c6fba3468e3ccad4d98b62c84c5948f94db7623467f7a68eba",
+    "s3-04-h3-first-tower-plan": "31af55eb7aaa3c9a8e7af0980ed9f8b86bb408ecbc61b9254d8e8ac68ab48fbe"
+  },
+  "membership": {
+    "file": "r4-history-membership-20261224.json",
+    "sha256": "8e69bcfbb3ff5842daf03b7c73be98bff02d27157d77fcd3aa031a2f2e7f6518",
+    "fetchedAt": "2026-12-24T14:39:23.840Z",
+    "rowCount": 51
+  },
+  "leagues": {
+    "file": "r4-history-leagues-20261224.json",
+    "sha256": "06557fcfb0b8ca564f571d4ca082cd0926ceacf74ded67c88c45f1d29a2a839b",
+    "fetchedAt": "2026-12-24T14:40:16.831Z",
+    "rowCount": 1375
+  },
+  "byStatus": {
+    "candidate": {
+      "maps": 27,
+      "priority": 0,
+      "accountLinks": 87
+    },
+    "review_edition": {
+      "maps": 10,
+      "priority": 10,
+      "accountLinks": 94
+    },
+    "hold": {
+      "maps": 12,
+      "priority": 1,
+      "accountLinks": 55
+    }
+  },
+  "groups": [
+    {
+      "league": "19090",
+      "series": "1054760",
+      "type": 1,
+      "mapIds": [
+        "8647380420",
+        "8647421375",
+        "8647466067"
+      ],
+      "siblings": [],
+      "status": "hold",
+      "reasons": [
+        "UNBOUND_R4_MEMBER_POSSIBLE"
+      ]
+    },
+    {
+      "league": "19532",
+      "series": "1088442",
+      "type": 1,
+      "mapIds": [
+        "8778143073",
+        "8778215966"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1088788",
+      "type": 1,
+      "mapIds": [
+        "8779320448",
+        "8779409470",
+        "8779506831"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1089177",
+      "type": 1,
+      "mapIds": [
+        "8780810284",
+        "8780882799"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1089370",
+      "type": 1,
+      "mapIds": [
+        "8781402200",
+        "8781429756"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1089478",
+      "type": 1,
+      "mapIds": [
+        "8781780279",
+        "8781879925"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1089557",
+      "type": 1,
+      "mapIds": [
+        "8782036445",
+        "8782104100"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1090652",
+      "type": 1,
+      "mapIds": [
+        "8785673088",
+        "8785826443",
+        "8785899094"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1090810",
+      "type": 1,
+      "mapIds": [
+        "8785998445",
+        "8786096203",
+        "8786190347"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19532",
+      "series": "1091717",
+      "type": 1,
+      "mapIds": [
+        "8788753093",
+        "8788845470"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "19944",
+      "series": "1163385",
+      "type": 1,
+      "mapIds": [
+        "9072926687"
+      ],
+      "siblings": [
+        "9072857576"
+      ],
+      "status": "hold",
+      "reasons": [
+        "SHARED_SERIES",
+        "SHARED_MEMBER",
+        "FROZEN_OVERLAP"
+      ]
+    },
+    {
+      "league": "19944",
+      "series": "1163460",
+      "type": 1,
+      "mapIds": [
+        "9073320280"
+      ],
+      "siblings": [
+        "9073402068"
+      ],
+      "status": "hold",
+      "reasons": [
+        "SHARED_SERIES",
+        "SHARED_MEMBER"
+      ]
+    },
+    {
+      "league": "19944",
+      "series": "1163711",
+      "type": 1,
+      "mapIds": [
+        "9074237061",
+        "9074292923",
+        "9074378722"
+      ],
+      "siblings": [],
+      "status": "review_edition",
+      "reasons": []
+    },
+    {
+      "league": "19944",
+      "series": "1163765",
+      "type": 1,
+      "mapIds": [
+        "9074459510",
+        "9074604699",
+        "9074689290",
+        "9074759850"
+      ],
+      "siblings": [],
+      "status": "hold",
+      "reasons": [
+        "FORMAT_SIZE"
+      ]
+    },
+    {
+      "league": "19944",
+      "series": "1164604",
+      "type": 1,
+      "mapIds": [
+        "9077247543",
+        "9077341933",
+        "9077497263"
+      ],
+      "siblings": [],
+      "status": "review_edition",
+      "reasons": []
+    },
+    {
+      "league": "19944",
+      "series": "1164713",
+      "type": 2,
+      "mapIds": [
+        "9077639918",
+        "9077739037",
+        "9077793101",
+        "9077861870"
+      ],
+      "siblings": [],
+      "status": "review_edition",
+      "reasons": []
+    },
+    {
+      "league": "20511",
+      "series": "1166016",
+      "type": 1,
+      "mapIds": [
+        "9081935477",
+        "9082097469"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "20511",
+      "series": "1166758",
+      "type": 1,
+      "mapIds": [
+        "9084295832",
+        "9084367346"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    },
+    {
+      "league": "20511",
+      "series": null,
+      "type": null,
+      "mapIds": [
+        "9085620814"
+      ],
+      "siblings": [],
+      "status": "hold",
+      "reasons": [
+        "NO_SERIES"
+      ]
+    },
+    {
+      "league": "20511",
+      "series": "1167153",
+      "type": 1,
+      "mapIds": [
+        "9085741878",
+        "9085857623"
+      ],
+      "siblings": [],
+      "status": "hold",
+      "reasons": [
+        "UNBOUND_R4_MEMBER_POSSIBLE"
+      ]
+    },
+    {
+      "league": "20511",
+      "series": "1167802",
+      "type": 1,
+      "mapIds": [
+        "9088316044",
+        "9088414151"
+      ],
+      "siblings": [],
+      "status": "candidate",
+      "reasons": []
+    }
+  ],
+  "leagueContext": [
+    {
+      "league": "19090",
+      "name": "ESL One Birmingham 2026 Qualifiers",
+      "maps": 387,
+      "mapHits": {
+        "draftR1": 64,
+        "draftR2": 64,
+        "h3Profile": 8,
+        "h3Expansion": 8
+      },
+      "held": []
+    },
+    {
+      "league": "19532",
+      "name": "DreamLeague Division 2 Season 4",
+      "maps": 170,
+      "mapHits": {
+        "bo3FreshAllowed": 50
+      },
+      "held": [
+        "8790876969"
+      ]
+    },
+    {
+      "league": "19944",
+      "name": "EPL Masters 2026",
+      "maps": 642,
+      "mapHits": {
+        "draftR1": 104,
+        "draftR2": 117,
+        "h3Profile": 5,
+        "h3Expansion": 48
+      },
+      "held": []
+    },
+    {
+      "league": "20511",
+      "name": "DreamLeague Division 2 Series 5",
+      "maps": 176,
+      "mapHits": {},
+      "held": []
+    }
+  ],
+  "liveAuditMapHits": [
+    "9073402068"
+  ],
+  "checks": {
+    "bo3V2": {
+      "mapsChecked": 301,
+      "openDotaChecked": 150,
+      "pandaScoreChecked": 156,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3V2History": {
+      "mapsChecked": 2452,
+      "openDotaChecked": 1102,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3Screen2024": {
+      "mapsChecked": 0,
+      "openDotaChecked": 187,
+      "pandaScoreChecked": 193,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3Candidates2026": {
+      "mapsChecked": 278,
+      "openDotaChecked": 121,
+      "pandaScoreChecked": 9,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3FreshSeries": {
+      "mapsChecked": 0,
+      "openDotaChecked": 143,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3FreshAllowed": {
+      "mapsChecked": 145,
+      "openDotaChecked": 0,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "draftR1": {
+      "mapsChecked": 2232,
+      "openDotaChecked": 1081,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "9072857576"
+      ],
+      "openDota": [
+        "1163385"
+      ],
+      "pandaScore": []
+    },
+    "draftR2": {
+      "mapsChecked": 2260,
+      "openDotaChecked": 1096,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "9072857576"
+      ],
+      "openDota": [
+        "1163385"
+      ],
+      "pandaScore": []
+    },
+    "h3BracketBatches": {
+      "mapsChecked": 41,
+      "openDotaChecked": 21,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "h3Profile": {
+      "mapsChecked": 1582,
+      "openDotaChecked": 763,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "h3Expansion": {
+      "mapsChecked": 1657,
+      "openDotaChecked": 801,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "9072857576"
+      ],
+      "openDota": [
+        "1163385"
+      ],
+      "pandaScore": []
+    }
+  },
+  "draftOriginalPartitions": [
+    {
+      "matchId": "9072857576",
+      "seriesKey": "[\"opendota\",\"1163385\"]",
+      "partition": "development_test"
+    }
+  ],
+  "bo3Held": []
+}

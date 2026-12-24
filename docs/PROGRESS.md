@@ -12708,3 +12708,25 @@ exclusion-preflight, exclusion-preview и review-pc2-december-exposures.
 
 Далее S2-01 / descriptive-r4-history-eligibility — проверить по метаданным
 серии и пересечения с защищёнными выборками для 49 карт истории игроков.
+
+## 2026-12-24 · ПК1 · S2-01 / descriptive-r4-history-eligibility
+
+[Результат по 49 картам](DESCRIPTIVE_REGISTRY_FEED.md#проверка-серий-для-49-карт-истории-игроков).
+Сопоставлены ответы OpenDota по сериям и четырём лигам, 51 снимок VPS,
+H2 r4 и зафиксированные файлы исследований. Из 49 карт 27 отобраны для
+сверки встреч, 10 EPL требуют проверки области H3 и 12 отложены.
+У 9072926687 есть пересечение через серию с Draft Lab. Ключи PandaScore
+пока не установлены. Исходы не запрашивали, записи в БД, изменения
+выборок и развёртывания не было.
+
+Повтор отчётов descriptive-r4-history и acl-china/exclusion-preview
+с `--verify` совпал, профильные тесты Node прошли 23/23.
+`pnpm install --offline --frozen-lockfile`, `pnpm typecheck` и `pnpm build`
+успешны. В `pnpm test` два теста CLI пакета db превысили 20 секунд.
+Оба файла прошли с `--maxWorkers=1` без изменения таймаутов. Оставшиеся
+ingestion, worker и api прошли с `--maxWorkers=3`. По пакетам суммарно
+1223 теста без повторного подсчёта. Интеграционные тесты БД и браузера
+отдельно не запускали.
+
+Далее S2-01 / descriptive-r4-meeting-check — проверить привязки PandaScore
+и временные пересечения для 12 серий Division 2 и трёх серий EPL.

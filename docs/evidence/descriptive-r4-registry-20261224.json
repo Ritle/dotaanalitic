@@ -1,0 +1,70 @@
+{
+  "format": "r4-history-registry-check-v1",
+  "checkedAt": "2026-12-24T14:41:19.374Z",
+  "verifiedSnapshots": 51,
+  "snapshots": 51,
+  "revisionSetSha256": "2954fe8f8f03a010b493cb8f2cb9865e9e07bbbaa21b1e0272e45d805ab732e8",
+  "r4Sha256": "c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2",
+  "r4MapCount": 18487,
+  "checkedMapIdsSha256": "1367e9ec940d136db95038db726555811400f506d80198aa32fe8e4c80d9a4e5",
+  "checkedOpenDotaIdsSha256": "19b7dbd8f0a4a04021175f87f589ea96a46f32b78daa909173a31dc3bd17694a",
+  "r4MatchedKeys": 71,
+  "sharedMapIds": [
+    "9072857576",
+    "9073402068"
+  ],
+  "sharedOpenDotaIds": [
+    "1163385",
+    "1163460"
+  ],
+  "directoryHits": [
+    "9072857576"
+  ],
+  "unboundChecked": 168,
+  "unboundIdsSha256": "e9948294535bce413d03f11784337f64545a6ec4e9c377dd3d2023c449277d2b",
+  "unboundShared": [
+    "8646170670",
+    "8646576759",
+    "8648685427",
+    "8648983672",
+    "8649048004",
+    "8649133389",
+    "8649226240",
+    "8655406512",
+    "8790876969",
+    "8911423993",
+    "8941015932",
+    "8965811702",
+    "8970207482",
+    "8970880309",
+    "8972715075",
+    "8973949050",
+    "8974508003"
+  ],
+  "unboundR4": [
+    "8646170670",
+    "8646576759",
+    "8648685427",
+    "8648983672",
+    "8649048004",
+    "8649133389",
+    "8649226240",
+    "8655406512",
+    "8790876969",
+    "8911423993",
+    "8941015932",
+    "8965811702",
+    "8970207482",
+    "8970880309",
+    "8972715075",
+    "8973949050",
+    "8974508003",
+    "9085620814"
+  ],
+  "registryRows": {
+    "conditional_registrations": 0,
+    "conditional_real_registrations": 0,
+    "dl30_registrations": 0,
+    "training_dataset_maps": 0
+  }
+}
