@@ -1,0 +1,531 @@
+{
+  "format": "remaining-roster-local-review-v1",
+  "checkedAt": "2026-12-24T19:36:33.380Z",
+  "catalogueSha256": "77a39a00a22daa020303323d76832b967672aca9fd8e1da7014aa16f82d268aa",
+  "rosters": [
+    {
+      "stage": 22708,
+      "sha256": "c707436157bf913e212f1a60f7fadd3638ab0898c5ff9d4c87eabaf4da5bd4a3",
+      "fetchedAt": "2026-12-24T19:05:20.512Z"
+    },
+    {
+      "stage": 22707,
+      "sha256": "e178ef1317bd57ffbe34b79c003fbc978343476476271a643bd42f49f417334d",
+      "fetchedAt": "2026-12-24T19:03:20.441Z"
+    },
+    {
+      "stage": 22648,
+      "sha256": "c9568064c79ca9c59159ab62eee7869efe9c2ce13099826c3493e75c6c389646",
+      "fetchedAt": "2026-12-24T19:09:20.682Z"
+    },
+    {
+      "stage": 22704,
+      "sha256": "42e12e60cb4ef391f449b9ebb4c8b93c05b68dab8dd4a7fd2592bc911c2ec454",
+      "fetchedAt": "2026-12-24T19:29:20.556Z"
+    }
+  ],
+  "teams": [
+    {
+      "stage": "22708",
+      "team": "Koma Club",
+      "linked": 0,
+      "suggested": 1,
+      "ambiguous": 1,
+      "unavailable": 3
+    },
+    {
+      "stage": "22708",
+      "team": "Daxak Club",
+      "linked": 0,
+      "suggested": 1,
+      "ambiguous": 0,
+      "unavailable": 4
+    },
+    {
+      "stage": "22707",
+      "team": "GPK Club",
+      "linked": 0,
+      "suggested": 1,
+      "ambiguous": 1,
+      "unavailable": 3
+    },
+    {
+      "stage": "22707",
+      "team": "Recrent Club",
+      "linked": 0,
+      "suggested": 1,
+      "ambiguous": 0,
+      "unavailable": 4
+    },
+    {
+      "stage": "22707",
+      "team": "Rostikfacekid Club",
+      "linked": 1,
+      "suggested": 0,
+      "ambiguous": 0,
+      "unavailable": 4
+    },
+    {
+      "stage": "22648",
+      "team": "Yakult Brothers.QuestionMark",
+      "linked": 0,
+      "suggested": 4,
+      "ambiguous": 1,
+      "unavailable": 0
+    },
+    {
+      "stage": "22648",
+      "team": "Resp Gaming",
+      "linked": 0,
+      "suggested": 3,
+      "ambiguous": 0,
+      "unavailable": 2
+    },
+    {
+      "stage": "22648",
+      "team": "Novus Gaming",
+      "linked": 0,
+      "suggested": 5,
+      "ambiguous": 0,
+      "unavailable": 0
+    },
+    {
+      "stage": "22648",
+      "team": "Cloud Rising",
+      "linked": 0,
+      "suggested": 2,
+      "ambiguous": 1,
+      "unavailable": 2
+    },
+    {
+      "stage": "22704",
+      "team": "Eclipse",
+      "linked": 0,
+      "suggested": 1,
+      "ambiguous": 0,
+      "unavailable": 4
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "linked": 0,
+      "suggested": 2,
+      "ambiguous": 0,
+      "unavailable": 3
+    }
+  ],
+  "registrySource": {
+    "endpoint": "/proPlayers",
+    "fetchedAt": "2026-12-24T19:35:55.714Z",
+    "payloadSha256": "777ebb14c0a6934eedb69e7de790ec453a5470233c9e3887cc283d23296f1a65"
+  },
+  "limitation": "Local preparation with OpenDota proPlayers and frozen shared catalogue. Individual external name searches disabled. Suggestions do not verify identity.",
+  "rows": [
+    {
+      "stage": 22708,
+      "team": "Koma Club",
+      "providerPlayerId": "9454",
+      "name": "AfterLife",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22708,
+      "team": "Koma Club",
+      "providerPlayerId": "59013",
+      "name": "Саша",
+      "status": "ambiguous",
+      "candidates": [
+        {
+          "id": "1506739232",
+          "name": "m.k.v.z",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        },
+        {
+          "id": "1807875382",
+          "name": "yurushn",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        }
+      ]
+    },
+    {
+      "stage": 22708,
+      "team": "Koma Club",
+      "providerPlayerId": "67836",
+      "name": "YuraPivo",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22708,
+      "team": "Koma Club",
+      "providerPlayerId": "69581",
+      "name": "mary_day",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22708,
+      "team": "Daxak Club",
+      "providerPlayerId": "15395",
+      "name": "Daxak",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22708,
+      "team": "Daxak Club",
+      "providerPlayerId": "61992",
+      "name": "Нексюша",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22708,
+      "team": "Daxak Club",
+      "providerPlayerId": "66169",
+      "name": "Unique",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22708,
+      "team": "Daxak Club",
+      "providerPlayerId": "69578",
+      "name": "rouszztrash",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "GPK Club",
+      "providerPlayerId": "21079",
+      "name": "Gaethje",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "GPK Club",
+      "providerPlayerId": "40906",
+      "name": "Alagon",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "1143275789",
+          "name": "angelofvexbtw",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        }
+      ]
+    },
+    {
+      "stage": 22707,
+      "team": "GPK Club",
+      "providerPlayerId": "68647",
+      "name": "convulsx",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "GPK Club",
+      "providerPlayerId": "69577",
+      "name": "poisonika",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Recrent Club",
+      "providerPlayerId": "39741",
+      "name": "ktAmOp",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Recrent Club",
+      "providerPlayerId": "59037",
+      "name": "Earthq",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Recrent Club",
+      "providerPlayerId": "62456",
+      "name": "Recrent",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Recrent Club",
+      "providerPlayerId": "62492",
+      "name": "nosense",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Rostikfacekid Club",
+      "providerPlayerId": "59023",
+      "name": "Avice",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Rostikfacekid Club",
+      "providerPlayerId": "59104",
+      "name": "MMA",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Rostikfacekid Club",
+      "providerPlayerId": "62450",
+      "name": "uglyfacekid",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22707,
+      "team": "Rostikfacekid Club",
+      "providerPlayerId": "62451",
+      "name": "blindzone",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22648,
+      "team": "Yakult Brothers.QuestionMark",
+      "providerPlayerId": "10295",
+      "name": "Dust",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "199222238",
+          "name": "Dust",
+          "proMaps": null,
+          "local": false,
+          "directory": true
+        }
+      ]
+    },
+    {
+      "stage": 22648,
+      "team": "Yakult Brothers.QuestionMark",
+      "providerPlayerId": "19018",
+      "name": "QYQX",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "136421659",
+          "name": "QYQX",
+          "proMaps": null,
+          "local": false,
+          "directory": true
+        }
+      ]
+    },
+    {
+      "stage": 22648,
+      "team": "Resp Gaming",
+      "providerPlayerId": "30575",
+      "name": "生死",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22648,
+      "team": "Resp Gaming",
+      "providerPlayerId": "34223",
+      "name": "ukiyo",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "1101855381",
+          "name": "ukiyo",
+          "proMaps": null,
+          "local": false,
+          "directory": true
+        }
+      ]
+    },
+    {
+      "stage": 22648,
+      "team": "Resp Gaming",
+      "providerPlayerId": "52474",
+      "name": "Crash",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22648,
+      "team": "Novus Gaming",
+      "providerPlayerId": "58041",
+      "name": "xiN",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "1721375247",
+          "name": "Xin<3",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        }
+      ]
+    },
+    {
+      "stage": 22648,
+      "team": "Novus Gaming",
+      "providerPlayerId": "68486",
+      "name": "snow",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "403819304",
+          "name": "snow",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        }
+      ]
+    },
+    {
+      "stage": 22648,
+      "team": "Cloud Rising",
+      "providerPlayerId": "42443",
+      "name": "Undyne",
+      "status": "ambiguous",
+      "candidates": [
+        {
+          "id": "136342177",
+          "name": "Undyne",
+          "proMaps": null,
+          "local": false,
+          "directory": true
+        },
+        {
+          "id": "191597529",
+          "name": "Undyne_",
+          "proMaps": null,
+          "local": false,
+          "directory": true
+        }
+      ]
+    },
+    {
+      "stage": 22648,
+      "team": "Cloud Rising",
+      "providerPlayerId": "52541",
+      "name": "根性 Nanami",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22648,
+      "team": "Cloud Rising",
+      "providerPlayerId": "57770",
+      "name": "N1nelie",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Eclipse",
+      "providerPlayerId": "68351",
+      "name": "Юрец",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Eclipse",
+      "providerPlayerId": "68353",
+      "name": "Thedarkestwne",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Eclipse",
+      "providerPlayerId": "69575",
+      "name": "unknownslayer",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Eclipse",
+      "providerPlayerId": "69576",
+      "name": "noragami aragotto",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Troll Division",
+      "providerPlayerId": "33880",
+      "name": "Dinozavrik",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Troll Division",
+      "providerPlayerId": "40298",
+      "name": "Dominic",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "228516683",
+          "name": "Dominic",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        }
+      ]
+    },
+    {
+      "stage": 22704,
+      "team": "Troll Division",
+      "providerPlayerId": "56139",
+      "name": "Supremacy",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Troll Division",
+      "providerPlayerId": "69142",
+      "name": "mikio`sora",
+      "status": "source_unavailable",
+      "candidates": []
+    },
+    {
+      "stage": 22704,
+      "team": "Troll Division",
+      "providerPlayerId": "69144",
+      "name": "smertin",
+      "status": "suggested",
+      "candidates": [
+        {
+          "id": "1140134683",
+          "name": "smertin",
+          "proMaps": null,
+          "local": false,
+          "directory": false
+        }
+      ]
+    }
+  ]
+}

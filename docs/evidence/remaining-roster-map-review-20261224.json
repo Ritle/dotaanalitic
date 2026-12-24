@@ -1,0 +1,286 @@
+{
+  "format": "fresh-roster-directory-map-review-v1",
+  "checkedAt": "2026-12-24T19:38:41.812Z",
+  "registrySource": {
+    "endpoint": "/proPlayers",
+    "fetchedAt": "2026-12-24T19:35:55.714Z",
+    "payloadSha256": "777ebb14c0a6934eedb69e7de790ec453a5470233c9e3887cc283d23296f1a65"
+  },
+  "receipts": [
+    {
+      "kind": "stage",
+      "stage": "22707",
+      "league": "20680",
+      "checkedAt": "2026-12-24T18:42:23.247Z",
+      "sha256": "b64fa738e0f08a07500dcf5c0afd8deeb52528d544c13810c834a52f3795c4c4"
+    },
+    {
+      "kind": "stage",
+      "stage": "22708",
+      "league": "20680",
+      "checkedAt": "2026-12-24T18:42:23.247Z",
+      "sha256": "b64fa738e0f08a07500dcf5c0afd8deeb52528d544c13810c834a52f3795c4c4"
+    },
+    {
+      "kind": "stage",
+      "stage": "22704",
+      "league": "20212",
+      "checkedAt": "2026-12-24T17:42:28.326Z",
+      "sha256": "91163e7272a4ca50b66ac15f24345dd569535bdaaecf5d3dbd57450083043d85"
+    },
+    {
+      "kind": "recent",
+      "league": "20277",
+      "checkedAt": "2026-12-24T18:12:27.649Z",
+      "sha256": "d131c4816bbb9922a0378672b1a88ebc8c90e2e13ed7e5f1f0921ff383829dc2"
+    }
+  ],
+  "archive": {
+    "checkedAt": "2026-12-24T19:38:17.148188+00:00",
+    "maps": [
+      {
+        "map": "8852623851",
+        "side": "radiant",
+        "sha256": "43a562da3dea08df4456e1a107145926f921b4592d3f481ee2adf0f6578bffd3"
+      },
+      {
+        "map": "8852665706",
+        "side": "radiant",
+        "sha256": "76389d2f7fa9a399e87cde51d1180bc74459b3eaba92c6c3986b8719f4ebc7c8"
+      },
+      {
+        "map": "9046963442",
+        "side": "dire",
+        "sha256": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906"
+      },
+      {
+        "map": "9047006372",
+        "side": "dire",
+        "sha256": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c"
+      }
+    ]
+  },
+  "limitation": "Current stage and supplemental league caches. Archive queried for Novus Gaming, Cloud Rising and Yakult Brothers.QuestionMark only. Same nickname does not verify player identity.",
+  "checks": [
+    {
+      "stage": "22708",
+      "team": "Koma Club",
+      "name": "Саша",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 9,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "1506739232",
+          "appearances": []
+        },
+        {
+          "id": "1807875382",
+          "appearances": []
+        }
+      ]
+    },
+    {
+      "stage": "22707",
+      "team": "GPK Club",
+      "name": "Alagon",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 9,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "1143275789",
+          "appearances": []
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Yakult Brothers.QuestionMark",
+      "name": "Dust",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 0,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "199222238",
+          "appearances": []
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Yakult Brothers.QuestionMark",
+      "name": "QYQX",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 0,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "136421659",
+          "appearances": []
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Resp Gaming",
+      "name": "ukiyo",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 16,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "1101855381",
+          "appearances": [
+            {
+              "source": "recent",
+              "provider": "valve",
+              "teamId": "10252235",
+              "leagueId": "20277",
+              "mapId": "9160874240",
+              "startedAt": "2026-12-22T06:24:32.000Z",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "maps": 3
+            },
+            {
+              "source": "recent",
+              "provider": "valve",
+              "teamId": "10340711",
+              "leagueId": "20277",
+              "mapId": "9160761362",
+              "startedAt": "2026-12-22T04:18:28.000Z",
+              "fetchedAt": "2026-12-23T22:42:29.851Z",
+              "maps": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Novus Gaming",
+      "name": "xiN",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 0,
+      "archiveTeamMaps": 2,
+      "candidates": [
+        {
+          "id": "1721375247",
+          "appearances": []
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Novus Gaming",
+      "name": "snow",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 0,
+      "archiveTeamMaps": 2,
+      "candidates": [
+        {
+          "id": "403819304",
+          "appearances": []
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Cloud Rising",
+      "name": "Undyne",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 14,
+      "archiveTeamMaps": 2,
+      "candidates": [
+        {
+          "id": "136342177",
+          "appearances": []
+        },
+        {
+          "id": "191597529",
+          "appearances": [
+            {
+              "source": "recent",
+              "provider": "valve",
+              "teamId": "9886289",
+              "leagueId": "20277",
+              "mapId": "9160874240",
+              "startedAt": "2026-12-22T06:24:32.000Z",
+              "fetchedAt": "2026-12-23T22:42:28.852Z",
+              "maps": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "name": "Dominic",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 8,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "228516683",
+          "appearances": [
+            {
+              "source": "stage",
+              "provider": "valve",
+              "teamId": "10355981",
+              "leagueId": "20212",
+              "mapId": "9163209630",
+              "startedAt": "2026-12-23T09:57:06.000Z",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "maps": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22704",
+      "team": "Troll Division",
+      "name": "smertin",
+      "basis": "fresh-directory-preparation",
+      "teamMapsAvailable": 8,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "1140134683",
+          "appearances": [
+            {
+              "source": "stage",
+              "provider": "valve",
+              "teamId": "10355981",
+              "leagueId": "20212",
+              "mapId": "9163209630",
+              "startedAt": "2026-12-23T09:57:06.000Z",
+              "fetchedAt": "2026-12-24T14:42:33.219Z",
+              "maps": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "22648",
+      "team": "Yakult Brothers.QuestionMark",
+      "name": "Emo",
+      "basis": "Previously reviewed ambiguous accounts; not a new identity selection",
+      "teamMapsAvailable": 0,
+      "archiveTeamMaps": 0,
+      "candidates": [
+        {
+          "id": "202217968",
+          "appearances": []
+        },
+        {
+          "id": "1174621879",
+          "appearances": []
+        }
+      ]
+    }
+  ]
+}
