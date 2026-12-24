@@ -1,0 +1,522 @@
+{
+  "format": "participant-stratz-review-v1",
+  "checkedAt": "2026-12-24T20:05:07.260Z",
+  "scopePlayers": 20,
+  "localCacheBefore": {
+    "accounts": 46,
+    "observations": 6,
+    "fresh": 0
+  },
+  "remoteCacheRows": 0,
+  "requestedProfiles": 25,
+  "batches": 5,
+  "freshProfiles": 25,
+  "withoutProfessionalName": 22,
+  "observations": [
+    {
+      "accountId": "165671428",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:165671428",
+        "fetchedAt": "2026-12-24T20:04:02.680Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "381169b75b8a5a9bceeda1702b31e3f10989bdefef056dca4ddd2875dc38bbe0",
+        "players": [
+          {
+            "accountId": "165671428",
+            "providerPlayerId": "165671428",
+            "providerTeamId": "8724984",
+            "name": "Koma`",
+            "roles": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "accountId": "166937875",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:166937875",
+        "fetchedAt": "2026-12-24T20:04:02.680Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "381169b75b8a5a9bceeda1702b31e3f10989bdefef056dca4ddd2875dc38bbe0",
+        "players": []
+      }
+    },
+    {
+      "accountId": "213543897",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:213543897",
+        "fetchedAt": "2026-12-24T20:04:02.680Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "381169b75b8a5a9bceeda1702b31e3f10989bdefef056dca4ddd2875dc38bbe0",
+        "players": []
+      }
+    },
+    {
+      "accountId": "145638195",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:145638195",
+        "fetchedAt": "2026-12-24T20:04:02.680Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "381169b75b8a5a9bceeda1702b31e3f10989bdefef056dca4ddd2875dc38bbe0",
+        "players": []
+      }
+    },
+    {
+      "accountId": "1674223965",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1674223965",
+        "fetchedAt": "2026-12-24T20:04:02.680Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "381169b75b8a5a9bceeda1702b31e3f10989bdefef056dca4ddd2875dc38bbe0",
+        "players": []
+      }
+    },
+    {
+      "accountId": "1337215347",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1337215347",
+        "fetchedAt": "2026-12-24T20:04:03.277Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "2b9ed8cd7cbb23abc888650489afa8d6ea049953b743817cb8d36986c1a78332",
+        "players": []
+      }
+    },
+    {
+      "accountId": "314385372",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:314385372",
+        "fetchedAt": "2026-12-24T20:04:03.277Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "2b9ed8cd7cbb23abc888650489afa8d6ea049953b743817cb8d36986c1a78332",
+        "players": []
+      }
+    },
+    {
+      "accountId": "177411785",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:177411785",
+        "fetchedAt": "2026-12-24T20:04:03.277Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "2b9ed8cd7cbb23abc888650489afa8d6ea049953b743817cb8d36986c1a78332",
+        "players": [
+          {
+            "accountId": "177411785",
+            "providerPlayerId": "177411785",
+            "providerTeamId": "3322951",
+            "name": "Daxak",
+            "roles": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "accountId": "163412639",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:163412639",
+        "fetchedAt": "2026-12-24T20:04:03.277Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "2b9ed8cd7cbb23abc888650489afa8d6ea049953b743817cb8d36986c1a78332",
+        "players": [
+          {
+            "accountId": "163412639",
+            "providerPlayerId": "163412639",
+            "providerTeamId": null,
+            "name": "bowbowbow",
+            "roles": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "accountId": "1115202362",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1115202362",
+        "fetchedAt": "2026-12-24T20:04:03.277Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "2b9ed8cd7cbb23abc888650489afa8d6ea049953b743817cb8d36986c1a78332",
+        "players": []
+      }
+    },
+    {
+      "accountId": "114142900",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:114142900",
+        "fetchedAt": "2026-12-24T20:04:04.792Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "a42d3877052b7588f346f2df615b5d00c3ce1c9379a5a80607dc97086c503d32",
+        "players": []
+      }
+    },
+    {
+      "accountId": "147408273",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:147408273",
+        "fetchedAt": "2026-12-24T20:04:04.792Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "a42d3877052b7588f346f2df615b5d00c3ce1c9379a5a80607dc97086c503d32",
+        "players": []
+      }
+    },
+    {
+      "accountId": "49292857",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:49292857",
+        "fetchedAt": "2026-12-24T20:04:04.792Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "a42d3877052b7588f346f2df615b5d00c3ce1c9379a5a80607dc97086c503d32",
+        "players": []
+      }
+    },
+    {
+      "accountId": "1296693692",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1296693692",
+        "fetchedAt": "2026-12-24T20:04:04.792Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "a42d3877052b7588f346f2df615b5d00c3ce1c9379a5a80607dc97086c503d32",
+        "players": []
+      }
+    },
+    {
+      "accountId": "191734430",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:191734430",
+        "fetchedAt": "2026-12-24T20:04:04.792Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "a42d3877052b7588f346f2df615b5d00c3ce1c9379a5a80607dc97086c503d32",
+        "players": []
+      }
+    },
+    {
+      "accountId": "303615577",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:303615577",
+        "fetchedAt": "2026-12-24T20:04:05.724Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "caec2a140ebd123217f26ff9efb63f5760d9bc335a8f62dc7ed6cc36ee756298",
+        "players": []
+      }
+    },
+    {
+      "accountId": "152095304",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:152095304",
+        "fetchedAt": "2026-12-24T20:04:05.724Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "caec2a140ebd123217f26ff9efb63f5760d9bc335a8f62dc7ed6cc36ee756298",
+        "players": []
+      }
+    },
+    {
+      "accountId": "373667079",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:373667079",
+        "fetchedAt": "2026-12-24T20:04:05.724Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "caec2a140ebd123217f26ff9efb63f5760d9bc335a8f62dc7ed6cc36ee756298",
+        "players": []
+      }
+    },
+    {
+      "accountId": "355409883",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:355409883",
+        "fetchedAt": "2026-12-24T20:04:05.724Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "caec2a140ebd123217f26ff9efb63f5760d9bc335a8f62dc7ed6cc36ee756298",
+        "players": []
+      }
+    },
+    {
+      "accountId": "435460860",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:435460860",
+        "fetchedAt": "2026-12-24T20:04:05.724Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "caec2a140ebd123217f26ff9efb63f5760d9bc335a8f62dc7ed6cc36ee756298",
+        "players": []
+      }
+    },
+    {
+      "accountId": "107013189",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:107013189",
+        "fetchedAt": "2026-12-24T20:04:06.902Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "6e0ee5c40a23f0731781f2749591c9b0a278bbe60cd217a126faf2b7104ce297",
+        "players": []
+      }
+    },
+    {
+      "accountId": "71966310",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:71966310",
+        "fetchedAt": "2026-12-24T20:04:06.902Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "6e0ee5c40a23f0731781f2749591c9b0a278bbe60cd217a126faf2b7104ce297",
+        "players": []
+      }
+    },
+    {
+      "accountId": "1806140917",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1806140917",
+        "fetchedAt": "2026-12-24T20:04:06.902Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "6e0ee5c40a23f0731781f2749591c9b0a278bbe60cd217a126faf2b7104ce297",
+        "players": []
+      }
+    },
+    {
+      "accountId": "1599596492",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1599596492",
+        "fetchedAt": "2026-12-24T20:04:06.902Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "6e0ee5c40a23f0731781f2749591c9b0a278bbe60cd217a126faf2b7104ce297",
+        "players": []
+      }
+    },
+    {
+      "accountId": "1060950662",
+      "fresh": true,
+      "reason": null,
+      "observation": {
+        "provider": "stratz",
+        "sourceKey": "stratz:player:1060950662",
+        "fetchedAt": "2026-12-24T20:04:06.902Z",
+        "knownAt": null,
+        "eventAt": null,
+        "payloadSha256": "6e0ee5c40a23f0731781f2749591c9b0a278bbe60cd217a126faf2b7104ce297",
+        "players": []
+      }
+    }
+  ],
+  "newHint": {
+    "name": "Daxak",
+    "accountId": "177411785",
+    "team": "Daxak Club",
+    "maps": [
+      {
+        "id": "9163360440",
+        "teamId": "10241769",
+        "startedAt": "2026-12-23T11:38:58.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-23T12:42:23.417Z",
+          "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+        }
+      },
+      {
+        "id": "9163250079",
+        "teamId": "10241769",
+        "startedAt": "2026-12-23T10:27:11.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-23T12:42:23.417Z",
+          "payloadSha256": "c7807c45fbd664867b0ee5ab4974465f7acc7490a23ee945361287df0ab83e85"
+        }
+      },
+      {
+        "id": "9160156395",
+        "teamId": "10241769",
+        "startedAt": "2026-12-21T19:12:58.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9159989351",
+        "teamId": "10241769",
+        "startedAt": "2026-12-21T17:50:20.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9159827823",
+        "teamId": "10241769",
+        "startedAt": "2026-12-21T16:35:36.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9159588906",
+        "teamId": "10241769",
+        "startedAt": "2026-12-21T14:53:18.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9159375387",
+        "teamId": "10241769",
+        "startedAt": "2026-12-21T13:25:07.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9157982324",
+        "teamId": "10241769",
+        "startedAt": "2026-12-20T18:58:49.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9157831971",
+        "teamId": "10241769",
+        "startedAt": "2026-12-20T17:50:42.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      },
+      {
+        "id": "9157618489",
+        "teamId": "10241769",
+        "startedAt": "2026-12-20T16:21:32.000Z",
+        "source": {
+          "provider": "opendota",
+          "fetchedAt": "2026-12-22T13:31:50.927Z",
+          "payloadSha256": "778d888d70d2b6f41df3171c470b58d633b691073c54ff4f9940792eed7ce666"
+        }
+      }
+    ],
+    "labels": [
+      {
+        "accountId": "177411785",
+        "name": "Daxak",
+        "source": "stratz",
+        "observedAt": "2026-12-24T20:04:03.277Z",
+        "profileTeamId": "3322951",
+        "priorAppearance": {
+          "teamId": "10241769",
+          "mapId": "9160156395",
+          "startedAt": "2026-12-21T19:12:58.000Z",
+          "observedAt": "2026-12-22T13:31:50.927Z"
+        }
+      }
+    ]
+  },
+  "remainingPlayers": 19,
+  "verification": "Production label functions with frozen VPS maps, shared Steam projections and fresh local profile cache; no browser or writes",
+  "limitations": "Profile names are review hints. No owner confirmations, browser verification or deployment."
+}
