@@ -15,11 +15,16 @@ try{
         WHERE watch_until>now() ORDER BY stage`.execute(tx)).rows;
       const rows=(await sql`WITH current_receipts AS (
         SELECT stage,max(receipt_id) AS receipt_id FROM preparation_authority.worker_results GROUP BY stage
-      ) SELECT w.stage,w.status,w.reasons,w.checked_at,g.revision IS DISTINCT FROM w.general_revision AS changed,
-        h.stage IS NOT NULL AS requested,h.checked_at AS history_at,
+      ) SELECT w.stage,w.status,w.reasons,w.checked_at,
+        CASE WHEN a.revision IS NOT NULL THEN a.revision IS DISTINCT FROM w.account_five_revision
+          ELSE w.account_five_revision IS NOT NULL OR g.revision IS DISTINCT FROM w.general_revision END AS changed,
+        d.stage IS NOT NULL AS requested,h.checked_at AS history_at,
         h.checked_at>now()-interval '15 minutes' AS fresh,h.exact_maps,h.usable_maps,h.stable
       FROM preparation_authority.worker_results w JOIN current_receipts USING(stage,receipt_id)
       LEFT JOIN preparation_authority.history_status h ON h.stage=w.stage AND h.provider_team_id=w.provider_team_id
+      LEFT JOIN preparation_authority.current_history_demands d ON d.stage=w.stage AND d.provider_team_id=w.provider_team_id
+      LEFT JOIN LATERAL (SELECT revision FROM preparation_authority.account_five_selections
+        WHERE tournament_id=w.stage AND provider_team_id=w.provider_team_id ORDER BY revision DESC LIMIT 1) a ON true
       LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=w.provider_team_id`.execute(tx)).rows;
       return {discovery:{...discovery,pageLimit},pins,stages:stages.map(s=>{
         const latest=rows.filter(r=>r.stage===s.stage);

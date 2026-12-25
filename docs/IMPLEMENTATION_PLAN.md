@@ -1,7 +1,8 @@
 # План разработки Codex — приоритеты и зависимости (v5 engineering decision update)
 
 - [x] **S2-01 / account-five-inbox-readiness** — актуальная проверка общей пятёрки и ролей через current_snapshots при чтении списка; source/clock/SHA/overlap, 13 unit и 14 PG/API тестов. Без новых прав, без перезаписи worker_results.
-- [ ] **S2-01 / account-five-worker-readiness** — согласовать фоновые счётчики и history_demand с account-five, учитывая свежесть и конкурентную ревизию. Приёмка клиента ПК2 отдельно остаётся открытой.
+- [x] **S2-01 / account-five-worker-readiness** — реализованы проверенная owner-редакция в worker_results, актуальные подписки истории и CLI-счётчики. Подготовлены migration117, адресный установщик и репетиция ограниченных прав. Это локальная реализация, не установка на VPS.
+- [ ] **S2-01 / account-five-worker-release** — после свежей сверки и backup установить только117 и новый worker на VPS, проверить штатный цикл и сохранность owner-решений. Приёмка клиента ПК2 отдельно остаётся открытой.
 
 - [x] **S2-01 / descriptive-gap-review** — [сверены 382 карты ПК1 и проверен локальный повтор](DESCRIPTIVE_REGISTRY_FEED.md#сверка-недостающих-карт-пк1-24-декабря-2026-года).
 - [x] **S2-01 / descriptive-gap-delivery** — [перенесены и сверены 382 карты и 3820 строк участников](DESCRIPTIVE_REGISTRY_FEED.md#итог-переноса-на-vps). В архиве 2818 pro-карт. Повтор не добавил строк.

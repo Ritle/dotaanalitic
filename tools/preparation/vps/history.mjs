@@ -83,13 +83,9 @@ export async function refreshHistory(db,archive){
     await sql`SET LOCAL lock_timeout='3s'`.execute(tx);
     const [lock]=(await sql`SELECT pg_try_advisory_xact_lock(304091,318) AS held`.execute(tx)).rows;
     if(!lock.held)return {status:'busy'};
-    const due=(await sql`SELECT d.accounts FROM preparation_authority.history_demand d
-      JOIN preparation_authority.stage_scope s USING(stage)
-      JOIN preparation_authority.worker_results w USING(stage,provider_team_id)
-      LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=d.provider_team_id
+    const due=(await sql`SELECT d.accounts FROM preparation_authority.current_history_demands d
       LEFT JOIN preparation_authority.history_coverage c ON c.accounts=d.accounts
-      WHERE s.watch_until>now() AND s.failure IS NULL AND g.revision IS NOT DISTINCT FROM w.general_revision
-        AND (c.checked_at IS NULL OR c.checked_at<=now()-interval '15 minutes')
+      WHERE (c.checked_at IS NULL OR c.checked_at<=now()-interval '15 minutes')
       GROUP BY d.accounts,c.checked_at ORDER BY c.checked_at NULLS FIRST,d.accounts LIMIT 20`.execute(tx)).rows;
     if(!due.length)return {status:'idle'};
     const ids=new Set();

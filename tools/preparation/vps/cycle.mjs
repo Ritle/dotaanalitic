@@ -5,6 +5,7 @@ import {firstPage,rememberStages} from './discovery.mjs';
 import {PreparationPreview} from '../../../apps/api/dist/modules/upcoming/preparation-preview.js';
 import {currentStageCheck} from '../../../apps/api/dist/modules/upcoming/stage-check.js';
 import {archiveRoles} from './history.mjs';
+import {inspectAccountFive} from './account-five.mjs';
 
 const sha=text=>createHash('sha256').update(text).digest('hex');
 const fingerprint=selection=>canonicalContextJson({players:selection.players,policy:selection.policyVersion,
@@ -44,6 +45,20 @@ export async function prepareTeam(tx,owner,scope,id,roleTrial){
   // Same serialization point as migration 108. A competing edit either wins
   // before the snapshot or invalidates it through its newer general revision.
   await sql`SELECT pg_advisory_xact_lock(hashtextextended('general-team:'||${team}::text,0))`.execute(tx);
+  const accountFive=await inspectAccountFive(tx,scope,id);
+  if(accountFive){
+    const {status,reasons,revision,accounts}=accountFive;
+    await sql`INSERT INTO preparation_authority.worker_results(stage,receipt_id,provider_team_id,status,reasons,account_five_revision)
+      VALUES(${scope.tournamentId},${id},${team},${status},${reasons}::text[],${revision})
+      ON CONFLICT(stage,provider_team_id) DO UPDATE SET receipt_id=excluded.receipt_id,status=excluded.status,
+      reasons=excluded.reasons,account_five_revision=excluded.account_five_revision,decision_revision=NULL,general_revision=NULL,
+      stage_check_sha256=NULL,stage_check_receipt_id=NULL,checked_at=clock_timestamp()`.execute(tx);
+    if(accounts)await sql`INSERT INTO preparation_authority.history_demand AS d(stage,provider_team_id,accounts)
+      VALUES(${scope.tournamentId},${team},${JSON.stringify(accounts)}::jsonb) ON CONFLICT(stage,provider_team_id)
+      DO UPDATE SET accounts=excluded.accounts,requested_at=clock_timestamp() WHERE d.accounts<>excluded.accounts`.execute(tx);
+    else await sql`DELETE FROM preparation_authority.history_demand WHERE stage=${scope.tournamentId} AND provider_team_id=${team}`.execute(tx);
+    return {status,reasons,changed:false};
+  }
   const [general]=(await sql`SELECT revision FROM preparation_authority.current_general_lineups WHERE provider_team_id=${team}`.execute(tx)).rows;
   const stageCheck=await currentStageCheck(tx,owner,scope);
   const preview=await new PreparationPreview(tx).inspect(owner,scope,id);
@@ -88,7 +103,7 @@ export async function prepareTeam(tx,owner,scope,id,roleTrial){
       ${checked?stageCheck.key:null},${checked?id:null})
     ON CONFLICT(stage,provider_team_id) DO UPDATE SET receipt_id=excluded.receipt_id,status=excluded.status,
     stage_check_sha256=excluded.stage_check_sha256,stage_check_receipt_id=excluded.stage_check_receipt_id,
-    reasons=excluded.reasons,decision_revision=excluded.decision_revision,general_revision=excluded.general_revision,checked_at=clock_timestamp()`.execute(tx);
+    reasons=excluded.reasons,decision_revision=excluded.decision_revision,general_revision=excluded.general_revision,account_five_revision=NULL,checked_at=clock_timestamp()`.execute(tx);
   if(selection&&(status==='ready'||reasons.length===1&&reasons[0]==='roles_missing')){
     const accounts=JSON.stringify(selection.players.map(p=>p.accountId).sort());
     await sql`INSERT INTO preparation_authority.history_demand AS d(stage,provider_team_id,accounts)

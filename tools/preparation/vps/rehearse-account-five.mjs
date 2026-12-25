@@ -10,7 +10,8 @@ import {AccountFiveConflict,saveAccountFive,saveAccountFiveRoles,readAccountFive
  from '../../../apps/api/dist/modules/upcoming/account-five-store.js';
 
 // Restores schema only into a NEW loopback cluster. Never accepts a database URL.
-assert.equal(process.argv.length,5,'Usage: rehearse-account-five.mjs PG16_BIN SCHEMA_SNAPSHOT REPORT.json');
+const workerMode=process.argv[5]==='--worker';
+assert(process.argv.length===5||process.argv.length===6&&workerMode,'Usage: rehearse-account-five.mjs PG16_BIN SCHEMA_SNAPSHOT REPORT.json [--worker]');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const [bin,snapshot]=await Promise.all(process.argv.slice(2,4).map(p=>realpath(p)));
 const reportFile=resolve(process.argv[4]);
@@ -38,12 +39,16 @@ const clients=[],dbs=[],checks=[];let started=false,step='bootstrap';
 const connection=async(db,user='postgres')=>{const c=new pg.Client({connectionString:uri(db,user)});await c.connect();clients.push(c);return c;};
 const psql=(db,file)=>execFileSync(exe('psql'),['-X','-v','ON_ERROR_STOP=1','-f',file],{...options,env:{...env,PGHOST:'127.0.0.1',PGPORT:port,PGUSER:'postgres',PGPASSWORD:password,PGDATABASE:db}});
 try{
+ step='initialize isolated PostgreSQL';
  const passwordFile=join(work,'password');await writeFile(passwordFile,password,{mode:0o600});
  execFileSync(exe('initdb'),['-D',data,'-U','postgres','--no-locale','-E','UTF8','-A','scram-sha-256','--pwfile='+passwordFile],options);
  await rm(passwordFile);await writeFile(join(data,'postgresql.auto.conf'),"listen_addresses='127.0.0.1'\nport="+port+"\nunix_socket_directories=''\n");
+ step='start isolated PostgreSQL';
  execFileSync(exe('pg_ctl'),['-D',data,'-l',join(work,'pg.log'),'-w','start'],{...options,stdio:'ignore'});started=true;
  const admin=await connection('postgres');
+ step='verify isolated cluster';
  assert.equal(await realpath((await admin.query("SELECT current_setting('data_directory') p")).rows[0].p),await realpath(data));
+ step='create rehearsal roles';
  for(const name of metadata.roles){assert.equal(typeof name,'string');assert(!name.startsWith('pg_')&&name!=='postgres');await admin.query('CREATE ROLE '+q(name)+' NOLOGIN');}
  for(const name of ['dota_registry_pc1','dota_registry_pc2'])await admin.query('ALTER ROLE '+q(name)+" LOGIN PASSWORD '"+secret.get(name)+"'");
  for(const m of metadata.memberships??[]){assert(metadata.roles.includes(m.member));assert(metadata.roles.includes(m.role));await admin.query('GRANT '+q(m.role)+' TO '+q(m.member));}
@@ -113,12 +118,61 @@ try{
  await assert.rejects(withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,input(3),snapshotFive)),{code:'42501'});
  assert.equal(await readAccountFive(localDb,scope),null);install(target);checks.push('authority_missing_or_denied_never_writes_local_copy');
  assert.deepEqual(await readAccountFive(pc1,scope),confirmed);
+ let worker=null;
+ if(workerMode){
+  step='worker migration guards';
+  const file='117_account_five_worker.sql',installer='install-account-five-worker.sql';
+  const migrationSha256=createHash('sha256').update(await readFile(join(root,'packages/db/migrations',file))).digest('hex');
+  assert.equal(migrationSha256,'a0524df2b2f2c2eb753372728baa800570ea51760db6554eb346f0359cc3020b');
+  await copyFile(join(root,'packages/db/migrations',file),join(work,file));
+  await copyFile(join(root,'tools/preparation/vps',installer),join(work,installer));
+  const installWorker=database=>psql(database,join(work,installer));
+  assert.throws(()=>installWorker('postgres'));
+  await control.query("UPDATE schema_migrations SET checksum=repeat('0',64) WHERE filename=$1",[migration]);
+  assert.throws(()=>installWorker(target));
+  assert.equal((await control.query("SELECT to_regclass('preparation_authority.current_history_demands') t")).rows[0].t,null);
+  await control.query('UPDATE schema_migrations SET checksum=$1 WHERE filename=$2',[migrationSha,migration]);
+  const priorLedger=(await control.query('SELECT * FROM schema_migrations ORDER BY filename')).rows;
+  step='worker migration and repeat';installWorker(target);installWorker(target);
+  assert.deepEqual((await control.query('SELECT * FROM schema_migrations WHERE filename<>$1 ORDER BY filename',[file])).rows,priorLedger);
+  checks.push('worker117_guards_idempotency_ledger_preserved');
+  const c=await connection(target);await c.query('SET SESSION AUTHORIZATION "dota-preparation"');
+  assert.equal((await c.query('SELECT * FROM preparation_authority.account_five_selections')).rows.length,3);
+  await c.query('SELECT * FROM preparation_authority.current_history_demands');
+  for(const statement of ['INSERT INTO preparation_authority.account_five_selections(revision) VALUES(4)',
+   'UPDATE preparation_authority.account_five_selections SET revision=4','DELETE FROM preparation_authority.account_five_selections',
+   'TRUNCATE preparation_authority.account_five_selections'])await assert.rejects(c.query(statement),{code:'42501'});
+  for(const db of [pc1,pc2])await sql`SELECT * FROM preparation_authority.current_history_demands`.execute(db);
+  step='worker restricted preparation';
+  const sourceAt=new Date().toISOString();
+  const body=JSON.stringify({data:[{providerTeamId:scope.teamId,name:'Synthetic',players:[]}],source:{provider:'pandascore',
+   adapterVersion:'synthetic-v1',endpoint:'/tournaments/'+scope.tournamentId+'/rosters',fetchedAt:sourceAt,knownAt:null,
+   payloadSha256:snapshotFive.rosterSha256,attempts:1,rateLimitRemaining:null}});
+  await control.query("INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until,attempted_at) VALUES($1,1,now()+interval '1 hour',now())",[scope.tournamentId]);
+  const receipt=(await control.query("INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at) VALUES($1,1,'pandascore',$2,$3,$4) RETURNING id",[scope.tournamentId,body,createHash('sha256').update(body).digest('hex'),sourceAt])).rows[0];
+  const workerDb=createDatabase(uri(target));dbs.push(workerDb);
+  const {prepareTeam}=await import('./cycle.mjs');
+  const run=()=>workerDb.transaction().execute(async tx=>{
+   await sql`SET LOCAL ROLE "dota-preparation"`.execute(tx);
+   return prepareTeam(tx,randomUUID(),{tournamentId:scope.tournamentId,providerTeamId:scope.teamId},receipt.id);
+  });
+  assert.deepEqual(await run(),{status:'ready',reasons:[],changed:false});
+  assert.equal((await c.query('SELECT * FROM preparation_authority.current_history_demands')).rows.length,1);
+  await saveAccountFiveRoles(pc1,scope,{...roleRequest,requestId:randomUUID(),expectedRevision:3,roles:roles.map(p=>({...p,rolePos:6-p.rolePos}))});
+  assert.equal((await c.query('SELECT * FROM preparation_authority.current_history_demands')).rows.length,0);
+  assert.deepEqual(await run(),{status:'ready',reasons:[],changed:false});
+  assert.equal((await c.query('SELECT * FROM preparation_authority.current_history_demands')).rows.length,1);
+  assert.deepEqual(await readAccountFive(pc1,scope),await readAccountFive(pc2,scope));
+  assert.equal((await c.query('SELECT * FROM preparation_authority.account_five_selections')).rows.length,4);
+  checks.push('worker117_read_only_owner_data_restricted_cycle_revision_invalidation');
+  worker={migrationSha256,installerSha256:createHash('sha256').update(await readFile(join(work,installer))).digest('hex')};
+ }
  const applicationFiles=Object.fromEntries(await Promise.all(['apps/api/src/modules/upcoming/account-five-store.ts','apps/api/dist/modules/upcoming/account-five-store.js','apps/api/src/modules/lineup-sync/transport.ts','apps/api/dist/modules/lineup-sync/transport.js'].map(async path=>[path,createHash('sha256').update(await readFile(join(root,path))).digest('hex')])));
  const report={format:'account-five-deployment-rehearsal-v2',checkedAt:new Date().toISOString(),status:'passed',schemaSha256:metadata.schemaSha256,
   schemaCapturedAt:new Date(metadata.capturedAt).toISOString(),sourceVersion:metadata.version,migrationSha256:migrationSha,installerSha256:createHash('sha256').update(await readFile(join(work,'install-account-five.sql'))).digest('hex'),
   rehearsalSha256:createHash('sha256').update(await readFile(fileURLToPath(import.meta.url))).digest('hex'),
   applicationBaseCommit:execFileSync('git',['rev-parse','HEAD'],options).toString().trim(),applicationFiles,
-  sourceMigrations:metadata.migrations.length,checks,operationalRowsExported:0,productionWrites:0,
+  sourceMigrations:metadata.migrations.length,checks,worker,operationalRowsExported:0,productionWrites:0,
   limitations:['Restored real VPS schema and migration ledger; all player/lineup rows synthetic.','Isolated local PostgreSQL 16, not a Linux production deployment.','No operator passwords copied; independent temporary logins used.','Four DL31 research migrations absent on VPS remain outside this targeted installer.']};
  await writeFile(reportFile,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));
 }catch(error){console.error(JSON.stringify({status:'failed',step,code:error.code??error.name}));process.exitCode=1;}
