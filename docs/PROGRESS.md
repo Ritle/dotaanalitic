@@ -13517,3 +13517,45 @@ API/web совместимы со116. Cloud Rising и его отсутству�
 Следующая задача: account-five-worker-release — свежая сверка, backup,
 адресная установка117/пакета, штатный цикл и проверка сохранности owner-строк.
 Рекомендуемая модель: GPT-6 / Astra, High.
+
+### 2026-12-25 — S2-01 / account-five-worker-release
+
+На VPS установлен проверенный код a8bd1450. Перед установкой сверены coordination
+648fefce, исходная116 и текущий пакет; область зарезервирована записью d640af84.
+Новых конфликтующих поручений ПК2 не было. Передан пакет из17 файлов, каждый SHA
+проверен локально и на сервере; node --check/systemd-analyze verify прошли.
+Служебные unit/timer совпали с прежними, их расписание не менялось.
+
+Backup /var/backups/dota-account-worker-8D9ldB8E/before-117.dump: 6 362 345 байт,
+0600, SHA f3804a048a39c09d409eaaba42958b0c98ef749fbb60e7d1f725cf18f1337cae;
+pg_restore --list PASS. Дамп остался на VPS. Пока timer был остановлен, адресный
+установщик применил только117 и права, затем current атомарно переключён на
+/opt/dota-preparation/2c3f6ee44ccfe13758902cb625dd7af6a08679b92f723464c1461a8c3ce6339c.
+Таймер возобновлён; прежний пакет a866fe0d сохранён. SHA117 совпал с репетицией.
+
+Cloud Rising22648/137428 поставлен в ближайший штатный проход изменением только
+next_at. PASS service Result=success/ExecMainStatus=0: accountFiveRevision1,
+roles_missing, decisionRevision=null, одна актуальная подписка с пятью аккаунтами.
+SELECT worker разрешён; table/column INSERT/UPDATE/DELETE/TRUNCATE owner-составов
+запрещены. Sync SELECT не получил. Пять таблиц совпали по числу строк и полному
+SHA до/после DDL, запуска и следующего автоматического цикла: account_five_selections,
+general_lineups, provider_player_links, owner_lineup_templates, expected_roster_catalogue_bindings.
+
+PASS автоматический запуск таймера14:11:19 UTC без systemctl start: refreshHistory
+обработал подписку; exact-five=0/usable=0 в используемом архиве. Это не ноль личной
+pro-истории и не доказательство отсутствия совместных игр. Запрос догрузки виден
+роли dota-history-fill через gap_requests, её таймер active; следующий сетевой
+проход ещё не наблюдался. CLI status через штатный operator transport PASS.
+Рабочая owner-редакция осталась1, ролей0; API/web и модели не менялись.
+
+[Квитанция установки](evidence/account-five-worker-rollout-20261225.json) собрана
+из фактических SSH/SQL/systemd ответов с проверкой ожидаемых полей. Код и зависимости
+не менялись, полные1251 unit/21 PG и сборка из a8bd1450 повторно не запускались.
+Проверены новая документация, ссылки и git diff. Runbook уточняет откат: старый
+worker не очищает новую account_five_revision, поэтому перед возвратом надо снять
+производные history_demand/worker_results этого пути, сохраняя owner-таблицы.
+Откат не выполнялся. Приёмка физического клиента ПК2 остаётся открытой.
+
+Следующая задача: account-five-history-gap — сверить карты-основания Cloud Rising
+с текущим архивом и результатом штатной догрузки; убрать подтверждённые пропуски,
+не подменяя отсутствие данных нулевой историей. Рекомендуемая модель GPT-6 / Astra, High.

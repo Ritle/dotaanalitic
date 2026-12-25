@@ -1,0 +1,91 @@
+{
+  "format": "account-five-worker-rollout-v1",
+  "phase": "verified",
+  "checkedAt": "2026-12-25T14:09:11.043693+00:00",
+  "backup": "/var/backups/dota-account-worker-8D9ldB8E/before-117.dump",
+  "backupBytes": 6362345,
+  "backupSha256": "f3804a048a39c09d409eaaba42958b0c98ef749fbb60e7d1f725cf18f1337cae",
+  "previousRelease": "/opt/dota-preparation/a866fe0da03f5464b5732bb6f1a9c86347b4bdb32e48647edc91e3cdccef45d8",
+  "release": "/opt/dota-preparation/2c3f6ee44ccfe13758902cb625dd7af6a08679b92f723464c1461a8c3ce6339c",
+  "ownerBefore": [
+    {
+      "table": "account_five_selections",
+      "rows": "1",
+      "sha256": "25f7804ed0bdc4dcb83e0f4213356900a8801c4e1432bcfc7ad1d2027ad52961"
+    },
+    {
+      "table": "general_lineups",
+      "rows": "35",
+      "sha256": "9799f75cf5d8f4d700b528eb07e967b83fb9544d5e78b7024fff7455b7318c20"
+    },
+    {
+      "table": "provider_player_links",
+      "rows": "210",
+      "sha256": "3551f830bf4f98e158b084ef09634408b7c8377cebb103cbd79cbdff3c598883"
+    },
+    {
+      "table": "owner_lineup_templates",
+      "rows": "43",
+      "sha256": "94cc5b2d17fb896ebd09618dfde2d5412bc73099276a51ebb8f60694b6db0855"
+    },
+    {
+      "table": "expected_roster_catalogue_bindings",
+      "rows": "44",
+      "sha256": "d4c02b744923bbaf44733fa6a263cd4f431dcfcc474805c1a7a4fd0a49b954ac"
+    }
+  ],
+  "ownerUnchangedAfterDdl": true,
+  "migration": "117_account_five_worker.sql",
+  "sourceCommit": "a8bd145054251d2da50c38a42c514de3a8dbf5f3",
+  "observedAt": "2026-12-25T14:11:44Z",
+  "ownerUnchangedAfterCycle": true,
+  "ownerUnchangedAfterTimer": true,
+  "preparationTimerActive": true,
+  "serviceResult": "success",
+  "cloud": {
+    "stage": "22648",
+    "team": "137428",
+    "status": "review",
+    "reasons": [
+      "roles_missing"
+    ],
+    "accountFiveRevision": 1,
+    "decisionRevision": null,
+    "checkedAt": "2026-12-25T17:09:56.79139+03:00"
+  },
+  "demand": {
+    "activeDemands": 1,
+    "accountCount": 5
+  },
+  "privileges": {
+    "workerSelect": true,
+    "workerWrite": false,
+    "workerColumnWrite": false,
+    "syncSelect": false
+  },
+  "history": {
+    "stage": "22648",
+    "team": "137428",
+    "accountCount": 5,
+    "historyCheckedAt": "2026-12-25T17:11:19.929+03:00",
+    "exactMaps": 0,
+    "usableMaps": 0,
+    "stableRoles": false
+  },
+  "owner": {
+    "accountFiveRows": 1,
+    "revision": 1,
+    "roleRows": 0
+  },
+  "historyFill": {
+    "cloudRequestPresent": true,
+    "needsRoles": true,
+    "timerActive": true,
+    "forcedRun": false
+  },
+  "limitations": [
+    "Zero exact-five maps refers to the current descriptive archive and its filters, not zero professional experience.",
+    "History fill request and permissions verified; its next provider-fetch cycle has not yet been observed.",
+    "No roles assigned and no owner revision created. Physical PC2 client acceptance remains open."
+  ]
+}
