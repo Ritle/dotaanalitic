@@ -1,0 +1,37 @@
+{
+  "format": "account-five-deployment-rehearsal-v2",
+  "checkedAt": "2026-12-24T23:12:43.630Z",
+  "status": "passed",
+  "schemaSha256": "e4201deef621ec1012652103e6a0618da745ff388bc5e79a35762f6b5adef488",
+  "schemaCapturedAt": "2026-12-24T22:34:24.128Z",
+  "sourceVersion": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+  "migrationSha256": "9e89c92dd4adce3f79d78e9c58cb6c2612982635e282bcb83e0a7eaa96e1d608",
+  "installerSha256": "5b33f485574b1e0da3e0c65a7682b809e839dba44b74158386f35395c3a89d94",
+  "rehearsalSha256": "1e47cde97ad4fac2acecbda8225f9336761c3b0be7323bd9311973d91586d78d",
+  "applicationBaseCommit": "2e7ba8cf7105fbe6ed85eacdef057fdf203c9a0a",
+  "applicationFiles": {
+    "apps/api/src/modules/upcoming/account-five-store.ts": "0894b79f4b6d26dc47a62d7fb6c443fa3639ba825b31733f9c222da61e21c93d",
+    "apps/api/dist/modules/upcoming/account-five-store.js": "550dd632ace0c556ed82841d13f619f6053639000b4809a35418622988daed71",
+    "apps/api/src/modules/lineup-sync/transport.ts": "41c13b219271515e975da82ce253c43f470e94c192deac172d47508e1a28d662",
+    "apps/api/dist/modules/lineup-sync/transport.js": "c2fbade1d134985f8ef36e8161a68313a38fd86e4f4656aa3b8d21f234343673"
+  },
+  "sourceMigrations": 115,
+  "checks": [
+    "wrong_database_rejected",
+    "changed_parent_rejected_without_table",
+    "invalid_operator_rejected",
+    "idempotent_install_old_ledger_and_sentinel_preserved",
+    "two_logins_CAS_replay_shared_only",
+    "roles_visible_to_both_server_writer",
+    "immutable_no_destructive_rights_no_forged_audit_no_public_worker_sync",
+    "authority_missing_or_denied_never_writes_local_copy"
+  ],
+  "operationalRowsExported": 0,
+  "productionWrites": 0,
+  "limitations": [
+    "Restored real VPS schema and migration ledger; all player/lineup rows synthetic.",
+    "Isolated local PostgreSQL 16, not a Linux production deployment.",
+    "No operator passwords copied; independent temporary logins used.",
+    "Four DL31 research migrations absent on VPS remain outside this targeted installer."
+  ]
+}

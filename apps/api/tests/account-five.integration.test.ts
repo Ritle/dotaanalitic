@@ -109,7 +109,7 @@ test('updating the same numeric five retains roles; a replacement requires new r
 });
 
 test('missing shared authority never falls back to local storage outside tests',async()=>{
- const action=vi.fn();vi.stubEnv('VITEST','');vi.stubEnv('NODE_ENV','production');vi.stubEnv('PANDASCORE_SHARED_DATABASE_URL','');
+ const action=vi.fn();vi.stubEnv('VITEST','');vi.stubEnv('NODE_ENV','production');vi.stubEnv('RESEARCH_DATABASE_URL','');
  try{await expect(withAccountFiveAuthority(database.db,action)).rejects.toThrow('account_five_authority_not_configured');expect(action).not.toHaveBeenCalled();}
  finally{vi.unstubAllEnvs();}
 });

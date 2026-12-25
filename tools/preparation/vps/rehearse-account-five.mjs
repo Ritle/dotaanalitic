@@ -22,15 +22,15 @@ const archive=await readFile(join(snapshot,'schema.dump'));
 assert.equal(createHash('sha256').update(archive).digest('hex'),metadata.schemaSha256);
 const migration='116_account_five_selections.sql',migrationSha='9e89c92dd4adce3f79d78e9c58cb6c2612982635e282bcb83e0a7eaa96e1d608';
 assert.equal(createHash('sha256').update(await readFile(join(root,'packages/db/migrations',migration))).digest('hex'),migrationSha);
-const env=Object.fromEntries(Object.entries(process.env).filter(([n])=>!/^PG|DATABASE_URL|PANDASCORE_SHARED_DATABASE_URL|VITEST|NODE_ENV/.test(n)));
-delete process.env.VITEST;delete process.env.NODE_ENV;
+const env=Object.fromEntries(Object.entries(process.env).filter(([n])=>!/^PG|DATABASE_URL|PANDASCORE_SHARED_DATABASE_URL|RESEARCH_DATABASE_URL|LINEUP_SYNC_SSH_DIR|VITEST|NODE_ENV/.test(n)));
+delete process.env.VITEST;delete process.env.NODE_ENV;delete process.env.LINEUP_SYNC_SSH_DIR;
 const exe=n=>join(bin,n+(process.platform==='win32'?'.exe':''));
 const options={windowsHide:true,stdio:'pipe',env,cwd:root,timeout:120000,maxBuffer:8*1024*1024};
 assert.match(execFileSync(exe('initdb'),['--version'],options).toString(),/PostgreSQL\) 16\./);
 const tools=join(root,'.tools');await mkdir(tools,{recursive:true});
 const work=await mkdtemp(join(tools,'account-five-trial-')),data=join(work,'data');
 const port=String(49000+randomBytes(2).readUInt16BE()%15000),password=randomBytes(24).toString('hex');
-const target='prep_trial_'+randomBytes(8).toString('hex'),local='prep_trial_'+randomBytes(8).toString('hex');
+const target='dota_operations_stage',local='prep_trial_'+randomBytes(8).toString('hex');
 const secret=new Map([['postgres',password],['dota_registry_pc1',randomBytes(24).toString('hex')],['dota_registry_pc2',randomBytes(24).toString('hex')]]);
 const uri=(db,user='postgres')=>{const u=new URL('postgresql://127.0.0.1:'+port+'/'+db);u.username=user;u.password=secret.get(user);return u.href;};
 const q=n=>'"'+n.replaceAll('"','""')+'"';
@@ -71,7 +71,9 @@ try{
  control=await connection(target);
  const pc1=createDatabase(uri(target,'dota_registry_pc1')),pc2=createDatabase(uri(target,'dota_registry_pc2'));dbs.push(pc1,pc2);
  const localUrl=uri(local);process.env.DATABASE_URL=localUrl;const localDb=createDatabase(localUrl);dbs.push(localDb);
- process.env.PANDASCORE_SHARED_DATABASE_URL=uri(target,'dota_registry_pc1');
+ process.env.RESEARCH_DATABASE_URL=uri('dota_registry','dota_registry_pc1');
+ // Deliberately different, overprivileged service connection: it must never be selected.
+ process.env.PANDASCORE_SHARED_DATABASE_URL=uri(local);
  const scope={tournamentId:'99991',teamId:'99992'},at=new Date().toISOString();
  const snapshotFive={tournamentId:scope.tournamentId,providerTeamId:scope.teamId,rosterSha256:'a'.repeat(64),
   map:{id:'99993',provider:'valve',side:'radiant',teamId:'99994',startedAt:at,fetchedAt:at,sha256:'b'.repeat(64)},
@@ -80,6 +82,7 @@ try{
  step='two operator save and replay';
  const firstRequest=input(0),first=await withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,firstRequest,snapshotFive));
  assert.equal(first.revision,1);assert.deepEqual(await readAccountFive(pc2,scope),first);assert.equal(await readAccountFive(localDb,scope),null);
+ assert.equal((await control.query('SELECT writer FROM preparation_authority.account_five_selections WHERE revision=1')).rows[0].writer,'dota_registry_pc1');
  const a=input(1),b=input(1);const results=await Promise.allSettled([saveAccountFive(pc1,scope,a,snapshotFive),saveAccountFive(pc2,scope,b,snapshotFive)]);
  assert.equal(results.filter(r=>r.status==='fulfilled').length,1);assert(results.find(r=>r.status==='rejected').reason instanceof AccountFiveConflict);
  assert.deepEqual(await saveAccountFive(pc2,scope,firstRequest,snapshotFive),first);
@@ -102,17 +105,19 @@ try{
  assert.equal((await control.query("SELECT count(*)::int n FROM pg_class c CROSS JOIN LATERAL aclexplode(c.relacl) a WHERE c.oid='preparation_authority.account_five_selections'::regclass AND a.grantee=0")).rows[0].n,0);
  await assert.rejects(control.query('DELETE FROM preparation_authority.account_five_selections'));checks.push('immutable_no_destructive_rights_no_forged_audit_no_public_worker_sync');
  step='authority outage';
- delete process.env.PANDASCORE_SHARED_DATABASE_URL;await assert.rejects(withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,input(0),snapshotFive)),/authority_not_configured/);
- process.env.PANDASCORE_SHARED_DATABASE_URL=uri('account_five_missing_database','dota_registry_pc1');await assert.rejects(withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,input(0),snapshotFive)),{code:'3D000'});
- process.env.PANDASCORE_SHARED_DATABASE_URL=uri(target,'dota_registry_pc2');
+ delete process.env.RESEARCH_DATABASE_URL;await assert.rejects(withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,input(0),snapshotFive)),/authority_not_configured/);
+ const missing=new URL(uri('dota_registry','dota_registry_pc1'));missing.username='account_five_missing_operator';
+ process.env.RESEARCH_DATABASE_URL=missing.href;await assert.rejects(withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,input(0),snapshotFive)),{code:'28P01'});
+ process.env.RESEARCH_DATABASE_URL=uri('dota_registry','dota_registry_pc2');
  await control.query('REVOKE INSERT(tournament_id,provider_team_id,revision,request_id,request,selection) ON preparation_authority.account_five_selections FROM dota_registry_pc2');
  await assert.rejects(withAccountFiveAuthority(localDb,db=>saveAccountFive(db,scope,input(3),snapshotFive)),{code:'42501'});
  assert.equal(await readAccountFive(localDb,scope),null);install(target);checks.push('authority_missing_or_denied_never_writes_local_copy');
  assert.deepEqual(await readAccountFive(pc1,scope),confirmed);
- const report={format:'account-five-deployment-rehearsal-v1',checkedAt:new Date().toISOString(),status:'passed',schemaSha256:metadata.schemaSha256,
+ const applicationFiles=Object.fromEntries(await Promise.all(['apps/api/src/modules/upcoming/account-five-store.ts','apps/api/dist/modules/upcoming/account-five-store.js','apps/api/src/modules/lineup-sync/transport.ts','apps/api/dist/modules/lineup-sync/transport.js'].map(async path=>[path,createHash('sha256').update(await readFile(join(root,path))).digest('hex')])));
+ const report={format:'account-five-deployment-rehearsal-v2',checkedAt:new Date().toISOString(),status:'passed',schemaSha256:metadata.schemaSha256,
   schemaCapturedAt:new Date(metadata.capturedAt).toISOString(),sourceVersion:metadata.version,migrationSha256:migrationSha,installerSha256:createHash('sha256').update(await readFile(join(work,'install-account-five.sql'))).digest('hex'),
   rehearsalSha256:createHash('sha256').update(await readFile(fileURLToPath(import.meta.url))).digest('hex'),
-  applicationCommit:execFileSync('git',['rev-parse','HEAD'],options).toString().trim(),
+  applicationBaseCommit:execFileSync('git',['rev-parse','HEAD'],options).toString().trim(),applicationFiles,
   sourceMigrations:metadata.migrations.length,checks,operationalRowsExported:0,productionWrites:0,
   limitations:['Restored real VPS schema and migration ledger; all player/lineup rows synthetic.','Isolated local PostgreSQL 16, not a Linux production deployment.','No operator passwords copied; independent temporary logins used.','Four DL31 research migrations absent on VPS remain outside this targeted installer.']};
  await writeFile(reportFile,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));

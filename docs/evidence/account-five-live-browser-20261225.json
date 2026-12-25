@@ -1,0 +1,84 @@
+{
+  "format": "account-five-live-browser-v1",
+  "checkedAt": "2026-12-25T10:50:27.458Z",
+  "status": "passed",
+  "url": "http://localhost:5173/preparation",
+  "tournamentId": "22648",
+  "providerTeamId": "137428",
+  "selection": {
+    "revision": 1,
+    "tournamentId": "22648",
+    "providerTeamId": "137428",
+    "recordedAt": "2026-12-25T10:50:21.934Z",
+    "rosterSha256": "d2cd90ff47f09ac082e95694eaa56ecabe68e0dd8fc11aeb5a2f2e142dceb7af",
+    "map": {
+      "id": "9167074012",
+      "provider": "valve",
+      "side": "dire",
+      "teamId": "9886289",
+      "startedAt": "2026-12-25T05:31:09.000Z",
+      "fetchedAt": "2026-12-25T07:12:41.078Z",
+      "sha256": "b4077ceeafd9e222dc61eda36321e073231e22ba5faacb9bc29819b46f9db9de"
+    },
+    "players": [
+      {
+        "accountId": "373667079",
+        "name": "Yumeyume-",
+        "profile": {
+          "source": "local",
+          "fetchedAt": "2026-12-25T10:50:19.330Z",
+          "sha256": "a308015212805e4bc112908f23c66fb011829a4f3627f6d2c52b73f574713980"
+        }
+      },
+      {
+        "accountId": "355409883",
+        "name": "毁灭",
+        "profile": {
+          "source": "local",
+          "fetchedAt": "2026-12-25T10:50:19.814Z",
+          "sha256": "e0e6b60cabb7f3f6931b25342f72ff7abf46844366469906bbe697f57747034c"
+        }
+      },
+      {
+        "accountId": "307291170",
+        "name": "Q7",
+        "profile": {
+          "source": "local",
+          "fetchedAt": "2026-12-25T10:50:20.272Z",
+          "sha256": "d954db24db91646b15948184fc00d228feeafb60293d2f94082843a8eae484c9"
+        }
+      },
+      {
+        "accountId": "435460860",
+        "name": "根",
+        "profile": {
+          "source": "local",
+          "fetchedAt": "2026-12-25T10:50:20.745Z",
+          "sha256": "e33de56e709a7d4b1f8426c9fe023c38407a1dc825136573b84971d0a1e65ecd"
+        }
+      },
+      {
+        "accountId": "191597529",
+        "name": "Q",
+        "profile": {
+          "source": "local",
+          "fetchedAt": "2026-12-25T10:50:21.224Z",
+          "sha256": "43c88a9a5c3d3ecd01e2fe200ad5d0636ca3a4a83c30268327383b4b51c0f3a8"
+        }
+      }
+    ],
+    "basis": "owner_selected_map_participants"
+  },
+  "checks": [
+    "fresh_editor_actual_map_accounts",
+    "owner_save_revision_1",
+    "reload_same_revision",
+    "http_reread_exact",
+    "no_browser_errors"
+  ],
+  "limitations": [
+    "No roles assigned or inferred.",
+    "PC2 client installation not verified.",
+    "Worker-ready counters not changed."
+  ]
+}

@@ -1,4 +1,5 @@
-import {sql,configuredScheduleAuthority,withScheduleAuthority,type Db} from '@dota/db';
+import {sql,isApplicationConnection,type Db} from '@dota/db';
+import {withOperations} from '../lineup-sync/transport.js';
 import {AccountFiveSchema,AccountFiveWriteSchema,AccountFiveRolesWriteSchema,type AccountFive,type AccountFiveWrite,type AccountFiveRolesWrite} from './account-five-contract.js';
 export class AccountFiveConflict extends Error{}
 type Scope={tournamentId:string;teamId:string};
@@ -9,10 +10,11 @@ function value(row:Row){
  return result;
 }
 export async function withAccountFiveAuthority<T>(local:Db,action:(db:Db)=>Promise<T>){
- const authority=configuredScheduleAuthority(local);
- if(authority)return withScheduleAuthority(authority,action);
  // Isolated tests only. An operator must never save an authoritative choice to a local fallback.
  if(process.env.VITEST||process.env.NODE_ENV==='test')return action(local);
+ // Schedule collection may use a sync/service login, which must not write owner decisions.
+ const operator=isApplicationConnection(local)?process.env.RESEARCH_DATABASE_URL:undefined;
+ if(operator)return withOperations(operator,process.env.LINEUP_SYNC_SSH_DIR,action);
  throw Error('account_five_authority_not_configured');
 }
 export async function replayAccountFive(db:Db,scope:Scope,input:AccountFiveWrite|AccountFiveRolesWrite){
