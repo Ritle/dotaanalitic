@@ -10,6 +10,7 @@ import {AuthService} from '../src/modules/auth/service';
 import {RosterCatalogueService} from '../src/modules/upcoming/catalogue-service';
 import {AccountFiveSchema,AccountFiveWriteSchema,AccountFiveRolesWriteSchema,type AccountFive} from '../src/modules/upcoming/account-five-contract';
 import {AccountFiveConflict,readAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from '../src/modules/upcoming/account-five-store';
+import * as accountStore from '../src/modules/upcoming/account-five-store';
 import type {FastifyInstance} from 'fastify';
 import type {RosterCataloguePrepared} from '@dota/contracts';
 import {GeneralLineups} from '../src/modules/lineup-sync/general';
@@ -113,6 +114,24 @@ test('missing shared authority never falls back to local storage outside tests',
  const action=vi.fn();vi.stubEnv('VITEST','');vi.stubEnv('NODE_ENV','production');vi.stubEnv('RESEARCH_DATABASE_URL','');
  try{await expect(withAccountFiveAuthority(database.db,action)).rejects.toThrow('account_five_authority_not_configured');expect(action).not.toHaveBeenCalled();}
  finally{vi.unstubAllEnvs();}
+});
+
+test('history read requires owner, CSRF and current revision and never changes the selection',async()=>{
+ const current=await readAccountFive(database.db,scope);expect(current).not.toBeNull();
+ const before=(await sql`SELECT * FROM preparation_authority.account_five_selections ORDER BY tournament_id,provider_team_id,revision`.execute(database.db)).rows;
+ const anonymous=await app.inject({method:'POST',url:base+'account-five-history',payload:{revision:current!.revision}});
+ expect(anonymous.statusCode).toBe(401);
+ expect((await app.inject({method:'POST',url:base+'account-five-history',headers:{cookie,origin:'http://localhost:5173'},payload:{revision:current!.revision}})).statusCode).toBe(403);
+ expect((await post('account-five-history',{})).statusCode).toBe(400);
+ expect((await post('account-five-history',{revision:current!.revision+1})).statusCode).toBe(409);
+ const response=await post('account-five-history',{revision:current!.revision});
+ expect(response.statusCode,response.body).toBe(200);
+ expect(response.json()).toMatchObject({revision:current!.revision,archive:{status:'not_configured',exactFiveMaps:null}});
+ const reading=vi.spyOn(accountStore,'readAccountFive')
+  .mockResolvedValueOnce(current!).mockResolvedValueOnce({...current!,revision:current!.revision+1});
+ try{expect((await post('account-five-history',{revision:current!.revision})).statusCode).toBe(409);}
+ finally{reading.mockRestore();}
+ expect((await sql`SELECT * FROM preparation_authority.account_five_selections ORDER BY tournament_id,provider_team_id,revision`.execute(database.db)).rows).toEqual(before);
 });
 
 test('inbox uses current account revision and fresh limited snapshots without rewriting worker results',async()=>{

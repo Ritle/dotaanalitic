@@ -34,9 +34,18 @@ test.beforeAll(async()=>{
  await api.listen({host:'127.0.0.1',port:3151});
 });
 test.afterAll(async()=>{RosterCatalogueService.prototype.prepareTournamentTeam=original;await api?.close();await database?.close();});
-test('save numeric fives without aliases, reopen, choose roles and use both teams in a match',async({page})=>{
+test('save numeric fives without aliases, reopen, choose roles and use both teams in a match',async({page},testInfo)=>{
  test.setTimeout(150000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ let historyFails=false,historyConflict=false;
+ await page.route('**/teams/74001/catalogue/account-five-history',route=>{
+  if(historyFails)return route.fulfill({status:503,json:{error:{message:'Синтетический архив недоступен.'}}});
+  if(historyConflict)return route.fulfill({status:409,json:{error:{code:'ACCOUNT_FIVE_CHANGED'}}});
+  const {revision}=route.request().postDataJSON();const at=new Date().toISOString();
+  return route.fulfill({json:{revision,checkedAt:at,fromAt:new Date(Date.now()-30*86400000).toISOString(),
+   participation:{status:'ready',maps:19,observedAt:at,sources:['valve'],leagues:[{id:'2',tier:'excluded',checkedAt:at}]},
+   archive:{status:'ready',exactFiveMaps:0,knownMapsImported:0,players:fixture.players.slice(0,5).map(p=>({accountId:String(p.account_id),maps:0}))}}});
+ });
  await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-account-five-ui');await page.getByLabel('Пароль').fill(password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('heading',{name:'Справочники',exact:true}).waitFor();
  await page.goto('/upcoming');await page.getByRole('button',{name:'Обновить расписание',exact:true}).click();
@@ -48,6 +57,20 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
   await panel.getByRole('button',{name:'Сохранить эту ожидаемую пятёрку',exact:true}).click();
   await expect(panel).toContainText('Сохранены пять аккаунтов · редакция 1');
   if(name==='Синтетическая Alpha'){
+   const history=panel.getByRole('region',{name:'История выбранной пятёрки',exact:true});
+   await expect(history).toContainText('Из найденных игр в pro-архив вошло 0 из 19.');
+   await expect(history).toContainText('не доказывает любительский уровень');
+   await expect(history).toContainText('не имеют опыта');
+   await history.screenshot({path:testInfo.outputPath('account-five-history.png')});
+   historyFails=true;await history.getByRole('button',{name:'Перечитать историю',exact:true}).click();
+   await expect(history.getByRole('alert')).toContainText('недоступна');
+   await expect(history.getByText('Совместные карты в pro-архиве',{exact:true})).toHaveCount(0);
+   historyFails=false;await history.getByRole('button',{name:'Перечитать историю',exact:true}).click();
+   await expect(history).toContainText('Из найденных игр в pro-архив вошло 0 из 19.');
+   historyConflict=true;await history.getByRole('button',{name:'Перечитать историю',exact:true}).click();
+   await expect(history.getByRole('alert')).toContainText('Состав изменился');
+   historyConflict=false;await history.getByRole('button',{name:'Перечитать пятёрку',exact:true}).click();
+   await expect(history).toContainText('Из найденных игр в pro-архив вошло 0 из 19.');
    await panel.getByRole('button',{name:'Назначить роли',exact:true}).click();
    const selects=panel.getByRole('combobox'),saveRoles=panel.getByRole('button',{name:'Сохранить роли пятёрки',exact:true});
    await expect(selects).toHaveCount(5);await expect(saveRoles).toBeDisabled();
@@ -56,6 +79,7 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
    await selects.nth(4).selectOption('5');await saveRoles.click();
    await expect(panel.getByRole('button',{name:'Изменить роли',exact:true})).toBeVisible();
    await expect(panel).toContainText('Сохранены пять аккаунтов · редакция 2');
+   await expect(history).toContainText('редакция состава 2');
   }
  }
  await page.reload();

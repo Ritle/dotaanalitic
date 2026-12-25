@@ -40,6 +40,9 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
   }
   if(!response.ok&&path.endsWith('/save-five')&&response.status===503)
     throw new CatalogRequestError(503,'Сохранение не подтверждено. Повторите отправку без изменения формы.');
+  if(!response.ok&&path.endsWith('/account-five-history'))
+    throw new CatalogRequestError(response.status,response.status===403?'Проверка сессии устарела. Обновите страницу.':response.status===409?'Состав изменился. Перечитайте сохранённую пятёрку перед проверкой истории.':
+      'История сейчас недоступна. Сохранённая пятёрка не изменена; повторите чтение позже.');
   if(!response.ok&&/\/(?:account-five|select-account-five|resolve-account-five|account-five-roles)$/.test(path))
     throw new CatalogRequestError(response.status,response.status===409?'Ожидаемая пятёрка или источник изменились. Перечитайте состав и проверьте выбор.':
       response.status===400?'Выберите пять разных аккаунтов и роли 1–5.':'VPS или источник временно недоступен. Сохранение не подтверждено; повторите запрос без изменения формы.');

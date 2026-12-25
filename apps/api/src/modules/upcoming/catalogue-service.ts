@@ -1,4 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
+import {accountFiveHistory,readFiveParticipation} from './account-five-history.js';
+import {AccountFiveConflict} from './account-five-store.js';
 import {AccountFiveSchema,AccountFiveWriteSchema,ResolvedAccountFiveSchema,type AccountFiveWrite,type AccountFiveRolesWrite} from './account-five-contract.js';
 import {readAccountFive,replayAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from './account-five-store.js';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
@@ -93,6 +95,24 @@ export class RosterCatalogueService{
  async accountFive(scope:TournamentTeam){
   // Reading an existing choice must not need a fresh provider response.
   return {current:await withAccountFiveAuthority(this.db,db=>readAccountFive(db,scope))};
+ }
+ async accountFiveHistory(scope:TournamentTeam,revision:number,archive?:Db){
+  return withAccountFiveAuthority(this.db,async authority=>{
+   const current=await readAccountFive(authority,scope);
+   if(!current||current.revision!==revision)throw new AccountFiveConflict();
+   const report=await accountFiveHistory(current,archive,async(accounts,at)=>{
+    const url=configuredScheduleAuthority(this.db);
+    if(!url)throw Error('source_unavailable');
+    return withScheduleAuthority(url,remote=>remote.transaction().execute(async tx=>{
+     await sql`SET TRANSACTION READ ONLY`.execute(tx);
+     await sql`SET LOCAL statement_timeout='5s'`.execute(tx);
+     return readFiveParticipation(tx,accounts,at);
+    }));
+   });
+   // Same transport, separate statements: see a concurrent owner revision without a second SSH handshake.
+   if((await readAccountFive(authority,scope))?.revision!==revision)throw new AccountFiveConflict();
+   return report;
+  });
  }
  async selectAccountFive(owner:string,scope:TournamentTeam,input:AccountFiveWrite){
   input=AccountFiveWriteSchema.parse(input);

@@ -5,6 +5,7 @@ import {AccountFiveStateSchema,type AccountFive} from '../../../api/src/modules/
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 import {saveAccountRoles,sameAccountRoles} from '../account-five';
+import AccountFiveHistory from './AccountFiveHistory.vue';
 const props=defineProps<{path:string;rosterSha:string;fives:RecentFive[];disabled?:boolean}>();
 const emit=defineEmits<{saving:[value:boolean]}>();
 const readyFives=computed(()=>props.fives.filter(f=>f.map.status==='ready'));
@@ -91,6 +92,7 @@ function name(five:RecentFive,id:string){
     <p>{{dateLabel(current.recordedAt)}} · карта {{current.map.id}} от {{dateLabel(current.map.startedAt)}}</p>
     <p>Ожидаемый состав этого этапа. Связи игроков PandaScore и общие шаблоны ролей не изменены.</p>
    </details>
+   <AccountFiveHistory :path="path" :selection="current" @reload="load"/>
   </template>
   <details v-if="readyFives.length" class="alternatives" :open="!current">
    <summary>{{current?'Выбрать другой состав':'Составы из сыгранных карт'}} <span class="count">{{readyFives.length}}</span></summary>
