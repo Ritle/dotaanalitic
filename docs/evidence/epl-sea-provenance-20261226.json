@@ -1,0 +1,930 @@
+{
+  "format": "epl-sea-provenance-review-v1",
+  "reviewedAt": "2026-12-25T22:20:01.559Z",
+  "reviewer": "pc1",
+  "event": {
+    "leagueId": "20277",
+    "name": "EPL World Series: Southeast Asia Season 21",
+    "tier": "tier_3",
+    "organizer": "EPL",
+    "startsAt": "2026-12-07T16:00:00.000Z",
+    "endsAt": "2026-12-27T16:00:00.000Z",
+    "prizeUsd": 10000,
+    "providerTier": "excluded",
+    "reviewedProfessionalOrigin": true,
+    "blanketLeagueAdmission": false
+  },
+  "sources": [
+    {
+      "url": "https://liquipedia.net/dota2/EPL/World_Series/Southeast_Asia/21",
+      "access": "search_index_only",
+      "supports": [
+        "tier_3",
+        "organizer",
+        "dates",
+        "prize"
+      ],
+      "directOpen": "unavailable"
+    },
+    {
+      "url": "https://cyberscore.live/en/tournaments/epl-ws-southeast-asia-s21/",
+      "access": "opened",
+      "supports": [
+        "organizer",
+        "dates",
+        "prize",
+        "format"
+      ]
+    },
+    {
+      "url": "https://www.gosugamers.net/dota2/tournaments/63272-epl-world-series-southeast-asia-season-21",
+      "access": "opened",
+      "supports": [
+        "organizer",
+        "prize",
+        "format"
+      ]
+    },
+    {
+      "url": "https://stats.ru.spectral.gg/lrg2/?cat=ongoing",
+      "access": "opened",
+      "supports": [
+        "league_id_20277",
+        "season_21",
+        "minor_sea_event"
+      ],
+      "reportCounts": "not_used_as_completeness"
+    },
+    {
+      "url": "https://eplesports.com/",
+      "access": "opened",
+      "supports": [
+        "organizer_identity_only"
+      ]
+    }
+  ],
+  "meetings": [
+    {
+      "date": "2026-12-12",
+      "team": "Cloud Rising",
+      "opponent": "Team Nemesis Academy",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1178258",
+        "1178266"
+      ],
+      "mapIds": [
+        "9136657553",
+        "9136754453"
+      ],
+      "eventSource": "https://dotascore.org/matches/team-nemesis-academy-vs-cloud-rising-epl-world-series-southeast-asia-season-21-2026-12-12-5306",
+      "binding": "dated_meeting_page_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    },
+    {
+      "date": "2026-12-16",
+      "team": "Cloud Rising",
+      "opponent": "Yangon Galacticos",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1179503",
+        "1179510",
+        "1179520"
+      ],
+      "mapIds": [
+        "9147118730",
+        "9147215511",
+        "9147312204"
+      ],
+      "eventSource": "https://dotascore.org/matches/yangon-galacticos-vs-cloud-rising-epl-world-series-southeast-asia-season-21-2026-12-16-5321",
+      "binding": "dated_meeting_page_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    },
+    {
+      "date": "2026-12-17",
+      "team": "Cloud Rising",
+      "opponent": "Direborn Esports",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1179746"
+      ],
+      "mapIds": [
+        "9149286135",
+        "9149352599",
+        "9149447650"
+      ],
+      "eventSource": "https://dotascore.org/matches/cloud-rising-vs-direborn-esports-epl-world-series-southeast-asia-season-21-2026-12-17-5324",
+      "binding": "dated_meeting_page_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    },
+    {
+      "date": "2026-12-18",
+      "team": "Cloud Rising",
+      "opponent": "Su4 Gaming",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1179992"
+      ],
+      "mapIds": [
+        "9151270447",
+        "9151326918"
+      ],
+      "eventSource": "https://dotascore.org/id/matches/cloud-rising-vs-su4-gaming-epl-world-series-southeast-asia-season-21-2026-12-18-5326",
+      "binding": "dated_meeting_page_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    },
+    {
+      "date": "2026-12-21",
+      "team": "Cloud Rising",
+      "opponent": "RyVex Esports",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1180960"
+      ],
+      "mapIds": [
+        "9158654127",
+        "9158703461",
+        "9158765108"
+      ],
+      "eventSource": "https://dotascore.org/matches/cloud-rising-vs-ryvex-esports-epl-world-series-southeast-asia-season-21-2026-12-21-5513",
+      "binding": "dated_meeting_page_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    },
+    {
+      "date": "2026-12-22",
+      "team": "Cloud Rising",
+      "opponent": "Resp Gaming",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1181187",
+        "1181192"
+      ],
+      "mapIds": [
+        "9160761362",
+        "9160811682",
+        "9160874240"
+      ],
+      "eventSource": "https://dotascore.org/matches/cloud-rising-vs-resp-gaming-epl-world-series-southeast-asia-season-21-2026-12-22-5972",
+      "binding": "dated_meeting_page_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    },
+    {
+      "date": "2026-12-25",
+      "team": "Cloud Rising",
+      "opponent": "Yangon Galacticos",
+      "bestOf": 3,
+      "valveSeriesIds": [
+        "1181844"
+      ],
+      "mapIds": [
+        "9167006248",
+        "9167074012",
+        "9167140697"
+      ],
+      "eventSource": "https://ensigame.com/tournaments/dota-2/2026-epl-world-series-southeast-asia-season-21-epl-sea",
+      "binding": "dated_playoff_pairing_and_valve_grid",
+      "verifiedMapNumbers": false,
+      "verifiedPandaScoreMeetingId": null
+    }
+  ],
+  "mapIds": [
+    "9136657553",
+    "9136754453",
+    "9147118730",
+    "9147215511",
+    "9147312204",
+    "9149286135",
+    "9149352599",
+    "9149447650",
+    "9151270447",
+    "9151326918",
+    "9158654127",
+    "9158703461",
+    "9158765108",
+    "9160761362",
+    "9160811682",
+    "9160874240",
+    "9167006248",
+    "9167074012",
+    "9167140697"
+  ],
+  "valveSeriesIds": [
+    "1178258",
+    "1178266",
+    "1179503",
+    "1179510",
+    "1179520",
+    "1179746",
+    "1179992",
+    "1180960",
+    "1181187",
+    "1181192",
+    "1181844"
+  ],
+  "participation": {
+    "count": 19,
+    "byTeam": {
+      "9886289": 17,
+      "10364158": 2
+    },
+    "maps": [
+      {
+        "mapId": "9136657553",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "10364158",
+        "startedAt": "2026-12-12T04:05:53.000Z",
+        "fetchedAt": "2026-12-25T03:42:23.849Z",
+        "payloadSha256": "189ebcdbac43ab793ea9bf73ee9c342f3e56194e645e8d9f6a9f93051e119f08",
+        "projectionSha256": "dee1f71f55b6a3c6fcba7147c273d7ead29a779e1fd821c6c0b738566325f1bc",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9136754453",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-12T05:17:18.000Z",
+        "fetchedAt": "2026-12-25T03:12:41.793Z",
+        "payloadSha256": "a8ce5ba1465f1433fd315ffaf0d3c91b434d5646a98e638756ef9e7011c106d2",
+        "projectionSha256": "2417a54ef5b3bacca162abe78d6fdc138d5a78ab46d79c3435c16078ace81b26",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9147118730",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-16T07:27:13.000Z",
+        "fetchedAt": "2026-12-25T01:12:33.135Z",
+        "payloadSha256": "16a225263fba9ce8f87bc808c90b0b966fe9d3356bb215a781e67693b546d7e0",
+        "projectionSha256": "84a9c227d3804ad74b1e5fb3449f3b87d2e010d7b5607a77707fddc2bfe93d11",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9147215511",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "10364158",
+        "startedAt": "2026-12-16T08:47:03.000Z",
+        "fetchedAt": "2026-12-25T01:12:32.122Z",
+        "payloadSha256": "b25eed9c90f7e7190c95b6e31f0d4595af744774cbbc64ac736050ef7a28a17e",
+        "projectionSha256": "ed91c0cae7e2abfb995cffd14319583eb0ce0286febcbf68be312f693c0007f9",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9147312204",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-16T10:07:15.000Z",
+        "fetchedAt": "2026-12-25T01:12:31.366Z",
+        "payloadSha256": "cf599532344be3273c936908513e209fe5a696caf7c7524072a44e42bb597aa1",
+        "projectionSha256": "6290c9df1a08a37adaf414089c758e56605c9e4d58220ae7cb0f21e7969656e1",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9149286135",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-17T07:09:38.000Z",
+        "fetchedAt": "2026-12-25T00:42:32.415Z",
+        "payloadSha256": "b85f9d3009e2eedcf88f186f8567827bb3e18e0601a17edcc087e93820ebbe5c",
+        "projectionSha256": "092ed7428b55ec7cf7b62b1171d9fd0991a5ff1b7eefc60381d76705c981680a",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9149352599",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-17T08:10:32.000Z",
+        "fetchedAt": "2026-12-25T00:42:32.943Z",
+        "payloadSha256": "c0fc7060dbb61768fce93142be3a0826f4d9d5b82d984ae840cf42fa73f7ce0c",
+        "projectionSha256": "567619676752f984d59f4838823ea1c56f3e5180fbc1b34f9825ac29a2b1a914",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9149447650",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-17T09:33:21.000Z",
+        "fetchedAt": "2026-12-25T00:42:34.006Z",
+        "payloadSha256": "6a18c81d8da373c11ee5d689610fd43b80537c23bed6f97c92fb3f153016c271",
+        "projectionSha256": "9269c89ac4465e272a9afdcd93866ed04004f395de376c238ab0c79bd3cdc10a",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9151270447",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-18T04:09:17.000Z",
+        "fetchedAt": "2026-12-25T00:12:27.396Z",
+        "payloadSha256": "e67a3ebdd1520cb96caf11be01df844bd9ac6709a956d0b506ef31c3093ad23c",
+        "projectionSha256": "f22b6bd0062868b277baa3d6c5f849295b0814d323b88177b078151f8a805673",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9151326918",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 0,
+        "teamId": "9886289",
+        "startedAt": "2026-12-18T04:57:39.000Z",
+        "fetchedAt": "2026-12-25T00:12:27.982Z",
+        "payloadSha256": "aff6a6ce3e9b364d9a62dfadcd089bfc990a8970d49938ed984784c2a2894f4e",
+        "projectionSha256": "612ba49b1cad79b0b672229bf7827c5100e7d8d6bf6075413cf7d1fcbe2f2075",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9158654127",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-21T04:15:55.000Z",
+        "fetchedAt": "2026-12-24T23:12:26.720Z",
+        "payloadSha256": "f50a58fc7df3028bd2372f8694d11165ee8d2a34d6bc0fdd133c65f433e9a0c0",
+        "projectionSha256": "933596bcfb9bcedba9775a7d0401fd852fa2b804b8c0fa55c64725258267a245",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9158703461",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-21T05:08:46.000Z",
+        "fetchedAt": "2026-12-24T23:12:27.562Z",
+        "payloadSha256": "9d4e891d382a142334f8353cfd5e8ac9c91a8e9169c0b4bc17c0d1a6aadecd66",
+        "projectionSha256": "0cad2169b0d95926b78bff22f0059e28c64b9104834b48e3a03a029b41d050b7",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9158765108",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-21T06:17:01.000Z",
+        "fetchedAt": "2026-12-24T23:12:28.698Z",
+        "payloadSha256": "a61737f535b3476b491b61a056b949b3c9e14e75f493e875136be9d322f229c4",
+        "projectionSha256": "b51ef02d3626ff0f95c027e9e45219d622944fdcdde32e753c3542a2a8e5d5ae",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9160761362",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-22T04:18:28.000Z",
+        "fetchedAt": "2026-12-24T22:42:34.732Z",
+        "payloadSha256": "d4c188a9585df73d12b8fbfbd546bc0d630fe50a1358f15a6fea7dfd065e9b09",
+        "projectionSha256": "6b5a945fcdc03f288d3f6964bbde79ca47259250332c38da5f4ba0f05667ff99",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9160811682",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-22T05:13:23.000Z",
+        "fetchedAt": "2026-12-24T22:42:32.644Z",
+        "payloadSha256": "0578d1ffda218f8f26ac5611834ac933cd6474c54fe3479884fa8b8303722f4c",
+        "projectionSha256": "3d779af2bbf2de7e82ba2318b182adace537d387743ecabd5167e7d13a280b77",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9160874240",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-22T06:24:32.000Z",
+        "fetchedAt": "2026-12-24T22:42:33.326Z",
+        "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+        "projectionSha256": "3aedf7535a63eb07c5ac1387f0dc742fd2343307e63489e0314b191681c12ac0",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9167006248",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-25T04:13:26.000Z",
+        "fetchedAt": "2026-12-25T11:12:30.649Z",
+        "payloadSha256": "fcdf21e950d8cee15d60fadf42d6bec47d109b506daef38c21e5a387e672aa01",
+        "projectionSha256": "33728527afc474fd98ba500bc720ff504d5591383defe305db27c7ccb36531cf",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9167074012",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-25T05:31:09.000Z",
+        "fetchedAt": "2026-12-25T07:12:41.078Z",
+        "payloadSha256": "b4077ceeafd9e222dc61eda36321e073231e22ba5faacb9bc29819b46f9db9de",
+        "projectionSha256": "eb7b93badd7df5630dff70bd329884d5daf6531b29e48efa63802102cffe1d4b",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9167140697",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-25T06:40:44.000Z",
+        "fetchedAt": "2026-12-25T11:12:31.562Z",
+        "payloadSha256": "57c81ec9b6a5e2cfff7dfac1a5159d8070ffeb7f1f13341cb1431e918be95a96",
+        "projectionSha256": "b7de13371f078020bc7c1653ce5cf9cda75ec920b8adc7eef70eb14347adb330",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      }
+    ]
+  },
+  "observations": {
+    "opendota": {
+      "status": "captured",
+      "returnedMaps": 0,
+      "requestedMaps": 19,
+      "tierFilter": false,
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/explorer?sql=SELECT+match_id%3A%3Atext%2Cleagueid%3A%3Atext%2Cseries_id%3A%3Atext%2Cstart_time%2Cradiant_team_id%3A%3Atext%2Cdire_team_id%3A%3Atext+FROM+matches+WHERE+match_id+IN+%289136657553%2C9136754453%2C9147118730%2C9147215511%2C9147312204%2C9149286135%2C9149352599%2C9149447650%2C9151270447%2C9151326918%2C9158654127%2C9158703461%2C9158765108%2C9160761362%2C9160811682%2C9160874240%2C9167006248%2C9167074012%2C9167140697%29+ORDER+BY+match_id+LIMIT+20",
+        "fetchedAt": "2026-12-25T22:12:41.390Z",
+        "knownAt": null,
+        "payloadSha256": "f10e380c35b47b4b901763457708fbfd71721672690e461c3ddcd4969cfede2d",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 50,
+          "day": 2988,
+          "month": null
+        }
+      },
+      "rawBody": "{\"command\":\"SELECT\",\"rowCount\":0,\"oid\":null,\"rows\":[],\"fields\":[{\"name\":\"match_id\",\"tableID\":0,\"columnID\":0,\"dataTypeID\":25,\"dataTypeSize\":-1,\"dataTypeModifier\":-1,\"format\":\"text\"},{\"name\":\"leagueid\",\"tableID\":0,\"columnID\":0,\"dataTypeID\":25,\"dataTypeSize\":-1,\"dataTypeModifier\":-1,\"format\":\"text\"},{\"name\":\"series_id\",\"tableID\":0,\"columnID\":0,\"dataTypeID\":25,\"dataTypeSize\":-1,\"dataTypeModifier\":-1,\"format\":\"text\"},{\"name\":\"start_time\",\"tableID\":16555,\"columnID\":4,\"dataTypeID\":20,\"dataTypeSize\":8,\"dataTypeModifier\":-1,\"format\":\"text\"},{\"name\":\"radiant_team_id\",\"tableID\":0,\"columnID\":0,\"dataTypeID\":25,\"dataTypeSize\":-1,\"dataTypeModifier\":-1,\"format\":\"text\"},{\"name\":\"dire_team_id\",\"tableID\":0,\"columnID\":0,\"dataTypeID\":25,\"dataTypeSize\":-1,\"dataTypeModifier\":-1,\"format\":\"text\"}],\"_parsers\":[null,null,null,null,null,null],\"_types\":{\"_types\":{\"arrayParser\":{},\"builtins\":{\"BOOL\":16,\"BYTEA\":17,\"CHAR\":18,\"INT8\":20,\"INT2\":21,\"INT4\":23,\"REGPROC\":24,\"TEXT\":25,\"OID\":26,\"TID\":27,\"XID\":28,\"CID\":29,\"JSON\":114,\"XML\":142,\"PG_NODE_TREE\":194,\"SMGR\":210,\"PATH\":602,\"POLYGON\":604,\"CIDR\":650,\"FLOAT4\":700,\"FLOAT8\":701,\"ABSTIME\":702,\"RELTIME\":703,\"TINTERVAL\":704,\"CIRCLE\":718,\"MACADDR8\":774,\"MONEY\":790,\"MACADDR\":829,\"INET\":869,\"ACLITEM\":1033,\"BPCHAR\":1042,\"VARCHAR\":1043,\"DATE\":1082,\"TIME\":1083,\"TIMESTAMP\":1114,\"TIMESTAMPTZ\":1184,\"INTERVAL\":1186,\"TIMETZ\":1266,\"BIT\":1560,\"VARBIT\":1562,\"NUMERIC\":1700,\"REFCURSOR\":1790,\"REGPROCEDURE\":2202,\"REGOPER\":2203,\"REGOPERATOR\":2204,\"REGCLASS\":2205,\"REGTYPE\":2206,\"UUID\":2950,\"TXID_SNAPSHOT\":2970,\"PG_LSN\":3220,\"PG_NDISTINCT\":3361,\"PG_DEPENDENCIES\":3402,\"TSVECTOR\":3614,\"TSQUERY\":3615,\"GTSVECTOR\":3642,\"REGCONFIG\":3734,\"REGDICTIONARY\":3769,\"JSONB\":3802,\"REGNAMESPACE\":4089,\"REGROLE\":4096}},\"text\":{},\"binary\":{}},\"RowCtor\":null,\"rowAsArray\":false,\"_prebuiltEmptyResultObject\":{\"match_id\":null,\"leagueid\":null,\"series_id\":null,\"start_time\":null,\"radiant_team_id\":null,\"dire_team_id\":null},\"err\":null}"
+    },
+    "metadataArtifact": {
+      "name": "epl-sea-provenance-source-20261226.json",
+      "sha256": "584386ef09238119c9895dba602c3602623a15e24ff2c0a293d5c336b3370489"
+    },
+    "registry": {
+      "snapshots": 52,
+      "counts": {
+        "mapIds": 18711,
+        "openDotaSeriesIds": 8441,
+        "pandaScoreMeetingIds": 625
+      },
+      "checks": {
+        "mapIds": {
+          "shared": [],
+          "r4": []
+        },
+        "openDotaSeriesIds": {
+          "shared": [],
+          "r4": []
+        },
+        "pandaScoreMeetingIds": {
+          "shared": [],
+          "r4": []
+        }
+      },
+      "registrations": [
+        {
+          "kind": "registrations",
+          "database": "dota_operations_stage",
+          "claims": 0,
+          "receipts": 0,
+          "conditional": 0,
+          "real": 0,
+          "dl30": 0,
+          "datasets": 0,
+          "datasetMaps": 0,
+          "swissPlans": 0
+        },
+        {
+          "kind": "registrations",
+          "database": "dota_registry",
+          "claimsTable": false,
+          "receiptsTable": false,
+          "conditional": 0,
+          "real": 0,
+          "dl30": 0,
+          "datasets": 0,
+          "datasetMaps": 0
+        }
+      ],
+      "claims": []
+    },
+    "registryRevisions": [
+      "05a9c53d2980e37d7e075cb2c8be26276f2f059df953acf7da0db596f05c29b0",
+      "0a6773e20b9bb7916a78e9906e9d8d8728faf2eea57308ded0fd6aecce789cbc",
+      "0ada57b52bb899eaba1dc93650cc755d7cad3b7c163bafdb3e3c1351930891ed",
+      "0e3a2bb7706bd830320697e58142d51df13d5437ab27ce38036d3194c504b3e0",
+      "23a0ac7ef846159df7bc10a412895329cc4bc8d66f023380449ddd09a55bd5a3",
+      "26fc7496d26554258b950a69836cf4f05682b69ff55e85fda6b70e67feace53a",
+      "2b8f775aca64e3bf102a19b05f776b3ad308180397b43339f2c09ae43410acfb",
+      "3070b64ae080af02fc315f755a7524e962dea890351b48a1d515c063aee84a20",
+      "3378b7e65e973221fac1706e73253ba44708a767eea37949fa7e48cc5162dc90",
+      "35df38978ec8d53a14bcb02efac1904e8661a7ac313629bd87e385cfe6c61cb0",
+      "36ec74a7e2433568fd87d8a54d6e79bc07b8d9578b409978b65e6ddc76dfeb4e",
+      "3978be2354304692f7dd44f308867e176bbab7b939a423899c01fed62347fc2f",
+      "404e280d6de577a93cc7653e37da4579a6b9cdc749e83af346a111a64e78d7b4",
+      "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+      "4d89fb62da74a8941712f97b9d28b76de787c28b9dc733595c1aa34781c1c199",
+      "5d5f617748e8ccc063d2d4fab32b0a2527c7a46e6a4a17eb8f994f45c1209859",
+      "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+      "65ae27432329d30c6d6069f6ce681d745d894088f475aee629e7d3176375c64b",
+      "66ce4adc790450c16d92001c33ac9e4cf5a4126ee088e2c621861c541d354481",
+      "6737763608e68611b247dd19e083b9dbc8578828fc6f1e36e9b93b7b8ec586df",
+      "67dde1a79cef86c83aac12dd0191e667f24b16380dc0e4594fbb1958fa6c52f2",
+      "71afed31d2bb64e9813dd1e2dc07a15d794f999129cad53993750f43a690cc47",
+      "75cc9a33a50e322539fec153bc279e5f092ec1f4313ae70d0d24e3c626e5ba8b",
+      "75ff4350023b40d3ace6b1632498f053cf6a1247522e4fcdb790eb467463e97c",
+      "7dd8e688e67a1700546aeaccc46927dc70eb85ede3b671906eaf34209e421eef",
+      "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+      "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+      "8982e2bf419906869e0f5648dc6ee8779cd8aefb2ced3764164bc7a47cf9e743",
+      "8fef67c7944f79156c03fb0e90f10ce16f18015dea568f3594a7064975da405d",
+      "9fc0fa586d06392ef90aca3958158dcf714e64d623606243eb45362e6660380b",
+      "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+      "b0fc3b5a1ce912d0cd9b39da028c0087cedf49a53c2cf34a70ab2886d562f172",
+      "b1a553101e689dd1307a6287f9b4369625cce147db466875f6a94564e3394663",
+      "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+      "b925aca1e07f050f0b9e5595a9c210ccdcf5773d7720f2e09169e58534960bdc",
+      "bc9f0e7062b83c5b25cc613c9122bc86384698d26fec523d7c6b00f756d5fcab",
+      "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+      "be708972c98c6f817eafab9e34e6448fbf76b62b4e7c0c4df956ea540ac2f219",
+      "bfdf16d1903de409d8a4703561d3bf3ee1892b294ce7a597d552c178f36d5b29",
+      "c065e9e1708b503b33dde95a17f022524a7c259083b04f1e2aeace7548fc9f7d",
+      "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a",
+      "cbc5a0e10b9370627118cdc3c3eb376fdc2d8581bdd602a6666e91fe7275689c",
+      "cf5414ed10bec648bd7891c10188e1053fbfd81ae1edff2e927992d9aece2511",
+      "d94a043a43cbdc9f1fd1e46927b361648529512c2a64b2b58d0112c29ba12dfa",
+      "e3037f796f7c1bf1051775215bca3cadffaa120c281c89e15620e77f313f253b",
+      "e6bd91533eae637de3f5fe48395223057579308a4933569fea84958a0404cc91",
+      "ea5f6815affa6063ce95163c0097e2bb3d047e7e3d0434bbc4c05743be61cfd4",
+      "ecd32e5f3cd77b0b8aa5557fe66cb7aad54b2ce671a2f98d19e69d01a822f968",
+      "f16f7e8595e7ffff34a7a3975aac37f67a2fce36807fe98ae5e0b59f8abf0cc7",
+      "f1ec3f3540427ca6f46ceb61e0d9704c303ae32de43715c53a66fdafcb5554ca",
+      "f46d2f2819e501f23634613fff5b917bfd49468f6a4c9640b9803595655c3eec",
+      "ff1957eaef7eed44513a01c9308359e64d6455804613a80057bfc80240ba3a82"
+    ],
+    "frozen": {
+      "checks": {
+        "bo3V2": {
+          "mapsChecked": 301,
+          "openDotaChecked": 150,
+          "pandaScoreChecked": 156,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "bo3V2History": {
+          "mapsChecked": 2452,
+          "openDotaChecked": 1102,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "bo3Screen2024": {
+          "mapsChecked": 0,
+          "openDotaChecked": 187,
+          "pandaScoreChecked": 193,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "bo3Candidates2026": {
+          "mapsChecked": 278,
+          "openDotaChecked": 121,
+          "pandaScoreChecked": 9,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "bo3FreshSeries": {
+          "mapsChecked": 0,
+          "openDotaChecked": 143,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "bo3FreshAllowed": {
+          "mapsChecked": 145,
+          "openDotaChecked": 0,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "draftR1": {
+          "mapsChecked": 2232,
+          "openDotaChecked": 1081,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "draftR2": {
+          "mapsChecked": 2260,
+          "openDotaChecked": 1096,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "h3BracketBatches": {
+          "mapsChecked": 41,
+          "openDotaChecked": 21,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "h3Profile": {
+          "mapsChecked": 1582,
+          "openDotaChecked": 763,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        },
+        "h3Expansion": {
+          "mapsChecked": 1657,
+          "openDotaChecked": 801,
+          "pandaScoreChecked": 0,
+          "direct": [],
+          "sibling": [],
+          "openDota": [],
+          "pandaScore": []
+        }
+      },
+      "overlaps": [],
+      "draftOriginalPartitions": [],
+      "bo3Held": [],
+      "editions": [
+        "16632",
+        "16669",
+        "16881",
+        "16935",
+        "17119",
+        "17272",
+        "17509",
+        "19099",
+        "19269",
+        "19435",
+        "19422",
+        "19543",
+        "19656",
+        "19696",
+        "19101",
+        "19785",
+        "20009",
+        "19719",
+        "20279",
+        "19102",
+        "20395",
+        "20486",
+        "20395",
+        "20359",
+        "20393",
+        "20279",
+        "19944",
+        "18941",
+        "19090",
+        "19089",
+        "19422",
+        "17765",
+        "18324",
+        "18988",
+        "19239",
+        "19245",
+        "19247",
+        "19246",
+        "19248",
+        "19130",
+        "19099",
+        "19269",
+        "19435",
+        "19543"
+      ],
+      "sources": {
+        "s3-09-bo3-v2-registration": "212cb38ad0daa4b09534c07de90855e8888f4ccf6dc45c0ba4e8b30aad707e27",
+        "s3-09-bo3-v2-inventory": "669d2f7b43bdfa24ef62ff6631ca34a964b38b624167a0b3e1f4bb6cbe26c7de",
+        "s3-09-bo3-2024-screen": "76dcd42fff716ddc0ea5a42bda7904dda3901615275f1f76349d392cc5131703",
+        "s3-09-bo3-2026-candidates": "c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904",
+        "s3-09-bo3-fresh-paired-gate": "46063ad8b8d2571c73ce224192dfc00ba640c630e98a4ff543577d0eaaab3404",
+        "s3-09-bo3-fresh-history-inventory": "c36e516b7b8974b761139eadc181e242d5bb20c4e091e3003ea78f3670b5ad43",
+        "s3-04-r2-protocol": "b0a7b34dd5d4caf88217e8d5a14310328f8368b52b94cd01727691ab50625efe",
+        "s3-04-conditional-protocol": "7f88a919de2bbd2cf3e61b95476c0bb7c435dd4d8f191aff2365838c2ef9eeab",
+        "s304-r2-metadata-r1": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+        "s3-04-h3-bracket-request-plan": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+        "s3-04-h3-profile-comparison-plan": "dba52bc4f361ea33e024972020d9e5f029bb0ecbc2c3db29a0690eeece775513",
+        "s3-04-h3-expansion": "0f1d407b6f0806e8713ece0490829e6fda76fcca1455b33629173b0204899451",
+        "s3-04-h3-kill-rate-plan": "282048c0e80d473b9ec62564a9cd2be0f4aadb3a231c04b64c1e60471635af3b",
+        "s3-04-h3-role-practice-plan": "fbc1899ce930abf5a7f063d9ff6d60e527b24ffb3e476a44e1e48fd9d9cb837d",
+        "s3-04-h3-core-economy-plan": "417ff234a321217087e87ac00b58125321f9fb7df6a33ee04838e7d057c58178",
+        "s3-04-h3-mid-economy-plan": "b287e5380fca46c6fba3468e3ccad4d98b62c84c5948f94db7623467f7a68eba",
+        "s3-04-h3-first-tower-plan": "31af55eb7aaa3c9a8e7af0980ed9f8b86bb408ecbc61b9254d8e8ac68ab48fbe"
+      }
+    },
+    "valveSeriesNamespace": "Not asserted equal to OpenDota series IDs. Numeric collision probes are conservative only."
+  },
+  "exposure": {
+    "webResultsVisible": true,
+    "independentEvaluationAllowed": false,
+    "reviewedMeetingMapIds": [
+      "9136657553",
+      "9136754453",
+      "9147118730",
+      "9147215511",
+      "9147312204",
+      "9149286135",
+      "9149352599",
+      "9149447650",
+      "9151270447",
+      "9151326918",
+      "9158654127",
+      "9158703461",
+      "9158765108",
+      "9160761362",
+      "9160811682",
+      "9160874240",
+      "9167006248",
+      "9167074012",
+      "9167140697"
+    ],
+    "relatedResultReferences": [
+      "EPL SEA Season 20 head-to-head and related results",
+      "ESL Challenger China Season 4 and Open Qualifier 2 related results"
+    ],
+    "relatedReferencesFullyResolved": false,
+    "action": "Publish reviewed 19 map IDs; retain source-page exposure warning for related results. Do not treat this report as independent-test clearance."
+  },
+  "import": {
+    "performed": false,
+    "route": "reviewed Valve descriptive batch",
+    "existingValveImporterAcceptsExcluded": false,
+    "existingQualifierExceptionProvider": "opendota_only",
+    "rolesRequiredForDescriptiveImport": false,
+    "rawProtocolsCapturedByThisReview": false,
+    "required": [
+      "approved finite map scope and whole-meeting exposure",
+      "full validated Valve protocols with immutable SHA",
+      "independent verified outcomes or reviewed consistent whole-meeting source",
+      "reviewed admission preserving provider tier",
+      "idempotent rehearsal before VPS import"
+    ]
+  },
+  "ownerSelectionChanged": false,
+  "modelsChanged": false
+}

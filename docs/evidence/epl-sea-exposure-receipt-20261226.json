@@ -1,0 +1,18 @@
+{
+  "format": "epl-sea-exposure-receipt-v1",
+  "checkedAt": "2026-12-25T22:21:56.955Z",
+  "snapshotSha256": "0f3e6e12a5fbe23f45fcdf9ca69fb2c31e45df551e7ef51fc67ffa9f3b8c0cbd",
+  "snapshotText": "{\"format\":\"research-exposure-snapshot-v1\",\"producer\":\"series-review\",\"codeSha256\":\"be3f064dbbd80681490e94ed8ca54950d18eb16f787cd8293155e3ed97b760f0\",\"inputs\":{\"audit\":\"2f49b71a75a0da32cd0acf33ebc77250e67e3d1a6830d5d4efd95b67bf6ebca7\",\"metadata\":\"584386ef09238119c9895dba602c3602623a15e24ff2c0a293d5c336b3370489\"},\"inventory\":{\"mapIds\":[\"9136657553\",\"9136754453\",\"9147118730\",\"9147215511\",\"9147312204\",\"9149286135\",\"9149352599\",\"9149447650\",\"9151270447\",\"9151326918\",\"9158654127\",\"9158703461\",\"9158765108\",\"9160761362\",\"9160811682\",\"9160874240\",\"9167006248\",\"9167074012\",\"9167140697\"],\"openDotaSeriesIds\":[],\"pandaScoreMeetingIds\":[]}}",
+  "recordedAt": "2026-12-25T22:21:56.899Z",
+  "baselineSha256": "9c435174648a781f76e214c1b506085961482ca432ff6cdcfba0dc971304fedb",
+  "auditSha256": "2f49b71a75a0da32cd0acf33ebc77250e67e3d1a6830d5d4efd95b67bf6ebca7",
+  "revisionCount": 53,
+  "counts": {
+    "mapIds": 18730,
+    "openDotaSeriesIds": 8441,
+    "pandaScoreMeetingIds": 625
+  },
+  "repeatInserted": 0,
+  "mapImportPerformed": false,
+  "relatedReferencesFullyResolved": false
+}
