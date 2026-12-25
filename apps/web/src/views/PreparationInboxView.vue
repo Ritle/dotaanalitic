@@ -50,6 +50,8 @@ const reasons:Record<string,string>={
  manual_protected:'Есть отдельное решение владельца',source_stale:'Заявка устарела',
  identity_unverified:'Не подтверждена принадлежность аккаунта игроку',identity_conflict:'Данные аккаунта противоречат друг другу',
  source_older_than_decision:'Заявка получена раньше последнего подтверждения',source_receipt_missing:'Нет свежей заявки турнира'
+ ,account_five_invalid:'Проверьте сохранённую пятёрку',source_receipt_mismatch:'Не удалось проверить источник заявки',
+ team_not_in_roster:'Команды нет в текущей заявке',source_duplicate_team:'Команда повторяется в заявке',source_duplicate_player:'Игрок повторяется в заявке'
 };
 function reasonLabel(key:string){return reasons[key]??'Проверьте данные заявки';}
 function preparationResult(row:Delivery){

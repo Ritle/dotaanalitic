@@ -12,6 +12,7 @@ import {AccountFiveSchema,AccountFiveWriteSchema,AccountFiveRolesWriteSchema,typ
 import {AccountFiveConflict,readAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from '../src/modules/upcoming/account-five-store';
 import type {FastifyInstance} from 'fastify';
 import type {RosterCataloguePrepared} from '@dota/contracts';
+import {GeneralLineups} from '../src/modules/lineup-sync/general';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,rosterSha:string;
 const fixture=syntheticCatalogue(),scope={tournamentId:'71001',teamId:'74001'},base='/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/';
 const at=new Date().toISOString(),started=new Date(Date.now()-86400000).toISOString(),mapSha='b'.repeat(64);
@@ -112,4 +113,25 @@ test('missing shared authority never falls back to local storage outside tests',
  const action=vi.fn();vi.stubEnv('VITEST','');vi.stubEnv('NODE_ENV','production');vi.stubEnv('RESEARCH_DATABASE_URL','');
  try{await expect(withAccountFiveAuthority(database.db,action)).rejects.toThrow('account_five_authority_not_configured');expect(action).not.toHaveBeenCalled();}
  finally{vi.unstubAllEnvs();}
+});
+
+test('inbox uses current account revision and fresh limited snapshots without rewriting worker results',async()=>{
+ const scoped={tournamentId:'98991',teamId:'98992'},db=database.db;
+ const snapshot=selection(scoped),first=await saveAccountFive(db,scoped,input(),snapshot);
+ const fetched=new Date().toISOString();
+ const body=JSON.stringify({data:[{providerTeamId:scoped.teamId,name:'Synthetic',players:[]}],source:{provider:'pandascore',adapterVersion:'synthetic-v1',endpoint:'/tournaments/'+scoped.tournamentId+'/rosters',fetchedAt:fetched,knownAt:null,payloadSha256:rosterSha,attempts:1,rateLimitRemaining:null}});
+ await sql`INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until,attempted_at)
+  VALUES(${scoped.tournamentId},1,now()+interval '1 hour',now()-interval '1 minute')`.execute(db);
+ const receipt=(await sql<{id:string}>`INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at)
+  VALUES(${scoped.tournamentId},1,'pandascore',${body},encode(sha256(convert_to(${body},'UTF8')),'hex'),${fetched}) RETURNING id`.execute(db)).rows[0]!;
+ await sql`INSERT INTO preparation_authority.worker_results(stage,receipt_id,provider_team_id,status,reasons)
+  VALUES(${scoped.tournamentId},${receipt.id},${scoped.teamId},'review',ARRAY['account_link_missing'])`.execute(db);
+ const read=async()=>new GeneralLineups(fn=>fn(db)).pendingTeams();
+ expect((await read())[0]).toMatchObject({status:'review',reasons:['roles_missing'],changed:false,stageCheck:null});
+ await saveAccountFiveRoles(db,scoped,{requestId:randomUUID(),expectedRevision:first.revision,confirmedByOwner:true,roles:players.map((p,i)=>({accountId:p.accountId,rolePos:i+1}))});
+ expect((await read())[0]).toMatchObject({status:'ready',reasons:[],changed:false,stageCheck:null});
+ const other={tournamentId:scoped.tournamentId,teamId:'98993'};
+ await saveAccountFive(db,other,input(),selection(other));
+ expect((await read())[0]).toMatchObject({status:'review',reasons:['entrant_overlap']});
+ expect((await sql`SELECT status,reasons FROM preparation_authority.worker_results WHERE stage=${scoped.tournamentId}`.execute(db)).rows[0]).toEqual({status:'review',reasons:['account_link_missing']});
 });

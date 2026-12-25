@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {createHash} from 'node:crypto';
 import {CatalogIdSchema,Steam32Schema,type RosterCatalogueBinding} from '@dota/contracts';
 import {RosterCatalogueRepository,sql,type Db} from '@dota/db';
+import {accountFiveReadiness} from '../upcoming/account-five-readiness.js';
 import type {LineupTemplateWrite} from '../catalog/lineup-templates-contract.js';
 
 const pair=z.object({providerPlayerId:CatalogIdSchema,accountId:Steam32Schema}).strict();
@@ -62,7 +63,16 @@ export class GeneralLineups{
   async pendingTeams(){
     return this.remote(async db=>{
       // A stage can lose entrants between snapshots. Exclude rows from earlier attempts.
-      const {rows}=await sql`SELECT s.stage::text AS "tournamentId",s.failure,s.attempted_at AS attempted,
+      const {rows}=await sql<Record<string,unknown>>`SELECT s.stage::text AS "tournamentId",s.failure,s.attempted_at AS attempted,
+        a.selection AS account_selection,a.revision AS account_revision,a.recorded_at AS account_recorded,
+        snap.body AS source_body,snap.digest AS source_digest,snap.fetched_at AS source_fetched,snap.recorded_at AS source_recorded,
+        statement_timestamp() AS checked_now,
+        EXISTS(SELECT 1 FROM (
+          SELECT DISTINCT ON(provider_team_id) provider_team_id,selection FROM preparation_authority.account_five_selections
+          WHERE tournament_id=s.stage ORDER BY provider_team_id,revision DESC
+        ) other CROSS JOIN LATERAL jsonb_array_elements(other.selection->'players') p
+        WHERE other.provider_team_id<>w.provider_team_id AND p->>'accountId' IN
+          (SELECT v->>'accountId' FROM jsonb_array_elements(a.selection->'players') v)) AS account_overlap,
         w.provider_team_id::text AS "providerTeamId",w.checked_at AS checked,w.reasons,
         w.status,coalesce(w.general_revision,0)<>coalesce(g.revision,0) AS changed,
         CASE WHEN to_jsonb(w)->>'stage_check_receipt_id'=w.receipt_id::text AND w.checked_at<=now() AND s.next_at>now()
@@ -70,11 +80,22 @@ export class GeneralLineups{
         FROM preparation_authority.stage_scope s
         LEFT JOIN preparation_authority.worker_results w ON w.stage=s.stage AND w.checked_at>=s.attempted_at
         LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=w.provider_team_id
+        LEFT JOIN LATERAL (SELECT selection,revision,recorded_at FROM preparation_authority.account_five_selections
+          WHERE tournament_id=s.stage AND provider_team_id=w.provider_team_id ORDER BY revision DESC LIMIT 1) a ON true
+        LEFT JOIN preparation_authority.current_snapshots snap ON snap.cache_key='tournament:'||s.stage
         WHERE s.watch_until>now() ORDER BY s.stage,w.provider_team_id`.execute(db);
       return z.array(z.object({tournamentId:CatalogIdSchema,providerTeamId:CatalogIdSchema.nullable(),
         attempted:z.date().nullable(),failure:z.string().nullable(),checked:z.date().nullable(),
         status:z.enum(['review','ready','unavailable']).nullable(),reasons:z.array(z.string()).nullable(),
-        stageCheck:z.string().regex(/^[0-9a-f]{64}$/).nullable(),changed:z.boolean()})).parse(rows);
+        stageCheck:z.string().regex(/^[0-9a-f]{64}$/).nullable(),changed:z.boolean()})).parse(rows.map(raw=>{
+         if(raw.account_selection===null||!raw.providerTeamId)return raw;
+         const state=accountFiveReadiness({tournamentId:String(raw.tournamentId),teamId:String(raw.providerTeamId)},
+          {...raw.account_selection as object,revision:raw.account_revision,recordedAt:(raw.account_recorded as Date).toISOString()},
+          raw.source_body===null?null:{body:String(raw.source_body),digest:String(raw.source_digest),
+           fetchedAt:(raw.source_fetched as Date).toISOString(),recordedAt:(raw.source_recorded as Date).toISOString()},raw.checked_now as Date)!;
+         return {...raw,failure:null,checked:new Date(state.checkedAt),changed:false,stageCheck:null,
+          status:raw.account_overlap?'review':state.status,reasons:raw.account_overlap?['entrant_overlap']:state.reasons};
+        }));
     }).catch(()=>{throw new GeneralError(false);});
   }
 
