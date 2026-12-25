@@ -1,5 +1,39 @@
 # Журнал параллельной работы
 
+**2026-12-26 · ПК1 · account-five-league-provenance завершён.**
+Коммит **1b94aee7** опубликован в `transfer/pc1-account-five-20261225`.
+Резерв аудита/registry:exposure освобождён. Приёмка клиента ПК2 отдельная.
+Отчёт `docs/EPL_SEA_PROVENANCE.md`: происхождение EPL SEA Season21 подтверждено
+для точного scope, excluded не переопределён. 19 карт Cloud Rising / 7 встреч /
+11 фрагментов Valve; не приравнивать их ключам OpenDota, не объединять организации.
+Explorer без фильтра tier по19 ID вернул0 строк. Нужен проверенный Valve-импорт;
+имеющееся исключение reviewed-qualifiers относится только к OpenDota.
+Роли не обязательны для обычной описательной истории. Полных протоколов пока нет.
+
+Общий реестр: отчёт `epl-sea-provenance-20261226.json`, SHA
+`2f49b71a75a0da32cd0acf33ebc77250e67e3d1a6830d5d4efd95b67bf6ebca7`;
+метаданные `epl-sea-provenance-source-20261226.json`, SHA
+`584386ef09238119c9895dba602c3602623a15e24ff2c0a293d5c336b3370489`;
+квитанция `epl-sea-exposure-receipt-20261226.json`, SHA
+`7f40a89b8d78f87f7246c6c4ccdb1e6fc26dae7e620191fdd7f26bc6808340b9`.
+Source/audit скачаны обратно, байты совпали. При поиске были видны результаты:
+19 ID добавлены в раскрытия, snapshot
+`0f3e6e12a5fbe23f45fcdf9ca69fb2c31e45df551e7ef51fc67ffa9f3b8c0cbd`.
+Baseline52 ревизии (SHA списка `9c435174648a781f76e214c1b506085961482ca432ff6cdcfba0dc971304fedb`),
+после53; карты18711→18730, OpenDota8441/Panda625 прежние; повтор0.
+Новых межпровайдерных ключей нет. Claims/регистрации и исходные snapshot SHA
+перепроверены перед вставкой; frozen scope/model activation не менялись.
+Сопутствующие результаты EPL SEA20, ESL Challenger China4/Open Qualifier2,
+видимые в поиске, не полностью сопоставлены с ID: не использовать как untouched holdout.
+
+PASS точное разбиение19/7/11, даты, checksum, pinned frozen checks, server guards,
+идемпотентность и чтение после COMMIT, 10 doc links/diff. Продуктовый код не менялся,
+общие pnpm/PG/Chromium тесты не повторялись. Импорта карт и выкладки нет.
+Далее **S2-01/account-five-valve-admission**: ограниченный допуск, полные протоколы,
+независимое подтверждение итогов и изолированный импорт с отказами/повтором.
+Рекомендуемая модель GPT-6 / Astra, High. ПК2 не повторять регистрацию19 ID,
+116/117 или установку worker; актуальные инструкции `docs/ACCOUNT_FIVE_PC2_HANDOFF.md`.
+
 **2026-12-26 · ПК1 · account-five-league-provenance · дополнение области.**
 При проверке источников были видны результаты семи встреч Cloud Rising: 19 карт,
 11 фрагментов Valve. Резерв registry:exposure для записи факта раскрытия этих 19 ID;
