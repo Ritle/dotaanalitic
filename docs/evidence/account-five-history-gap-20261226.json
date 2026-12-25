@@ -1,0 +1,684 @@
+{
+  "format": "account-five-history-gap-v1",
+  "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+  "scope": {
+    "tournamentId": "22648",
+    "providerTeamId": "137428",
+    "revision": 1,
+    "accounts": [
+      "191597529",
+      "307291170",
+      "355409883",
+      "373667079",
+      "435460860"
+    ]
+  },
+  "method": "Read-only stored metadata and service journals; no provider HTTP or result fields read by this audit.",
+  "sources": [
+    {
+      "path": ".tools/cloud-gap-read.log",
+      "sha256": "0d2d6bcdd80531d054bd16f37efd246ccb61e75a846a185bd65e286baae8772d"
+    },
+    {
+      "path": ".tools/cloud-gap-latest.log",
+      "sha256": "f86f00b9c70b1e0add3247619a400c0c1a322a2566b6aa4a80195c382905cc54"
+    },
+    {
+      "path": ".tools/cloud-known-sea.log",
+      "sha256": "a6d581e51b767b250986a738041891c288343b1f7acedda88661464b7b09dc0e"
+    },
+    {
+      "path": ".tools/cloud-known-archive.log",
+      "sha256": "7787686ea1140533ded5bd7e6e0e8760961f7cb8b4370139d1e497718c281718"
+    }
+  ],
+  "selection": {
+    "revision": 1,
+    "recordedAt": "2026-12-25T13:50:21.934788+03:00",
+    "map": {
+      "id": "9167074012",
+      "side": "dire",
+      "sha256": "b4077ceeafd9e222dc61eda36321e073231e22ba5faacb9bc29819b46f9db9de",
+      "teamId": "9886289",
+      "provider": "valve",
+      "fetchedAt": "2026-12-25T07:12:41.078Z",
+      "startedAt": "2026-12-25T05:31:09.000Z"
+    },
+    "accounts": [
+      "373667079",
+      "355409883",
+      "307291170",
+      "435460860",
+      "191597529"
+    ]
+  },
+  "leagueClassification": {
+    "provider": "opendota",
+    "checkedAt": "2026-12-25T15:42:20.02163+00:00",
+    "entry": {
+      "name": "EPL World Series: Southeast Asia 2026-2027 Season ",
+      "tier": "excluded",
+      "leagueid": "20277"
+    }
+  },
+  "observations": {
+    "firstHistoryFill": {
+      "checkedAt": "2026-12-25T17:19:44.469914+03:00",
+      "summary": {
+        "due": 0,
+        "fives": 8,
+        "found": 182,
+        "status": "completed",
+        "invalid": 0,
+        "scanned": 5,
+        "accounts": 40,
+        "deferred": 0,
+        "existing": 0,
+        "imported": 0,
+        "requests": 1,
+        "conflicts": 0,
+        "cappedAccounts": 0,
+        "accountsWithMaps": 30,
+        "awaitingExposure": 182
+      }
+    },
+    "latestHistoryFill": {
+      "checkedAt": "2026-12-26T00:04:42.875153+03:00",
+      "summary": {
+        "due": 0,
+        "fives": 7,
+        "found": 185,
+        "status": "completed",
+        "invalid": 0,
+        "scanned": 0,
+        "accounts": 35,
+        "deferred": 0,
+        "existing": 0,
+        "imported": 0,
+        "requests": 0,
+        "conflicts": 0,
+        "cappedAccounts": 0,
+        "accountsWithMaps": 30,
+        "awaitingExposure": 185
+      }
+    },
+    "history": {
+      "checkedAt": "2026-12-26T00:09:20.09+03:00",
+      "exactMaps": 0,
+      "usableMaps": 0,
+      "counts": {
+        "191597529": 0,
+        "307291170": 0,
+        "355409883": 0,
+        "373667079": 0,
+        "435460860": 0
+      },
+      "hasRoleProof": false
+    },
+    "perAccount": [
+      {
+        "account": "191597529",
+        "allMaps": 29,
+        "recentMaps": 0,
+        "acceptedProRecent": 0
+      },
+      {
+        "account": "307291170",
+        "allMaps": 2,
+        "recentMaps": 0,
+        "acceptedProRecent": 0
+      },
+      {
+        "account": "355409883",
+        "allMaps": 9,
+        "recentMaps": 0,
+        "acceptedProRecent": 0
+      },
+      {
+        "account": "373667079",
+        "allMaps": 13,
+        "recentMaps": 0,
+        "acceptedProRecent": 0
+      },
+      {
+        "account": "435460860",
+        "allMaps": 6,
+        "recentMaps": 0,
+        "acceptedProRecent": 0
+      }
+    ],
+    "indexes": [
+      {
+        "account": "191597529",
+        "fetchedAt": "2026-12-25T17:19:44.423+03:00",
+        "candidates": 0,
+        "containsTarget": false
+      },
+      {
+        "account": "307291170",
+        "fetchedAt": "2026-12-25T17:19:44.423+03:00",
+        "candidates": 0,
+        "containsTarget": false
+      },
+      {
+        "account": "355409883",
+        "fetchedAt": "2026-12-25T17:19:44.423+03:00",
+        "candidates": 0,
+        "containsTarget": false
+      },
+      {
+        "account": "373667079",
+        "fetchedAt": "2026-12-25T17:19:44.423+03:00",
+        "candidates": 0,
+        "containsTarget": false
+      },
+      {
+        "account": "435460860",
+        "fetchedAt": "2026-12-25T17:19:44.423+03:00",
+        "candidates": 0,
+        "containsTarget": false
+      }
+    ]
+  },
+  "knownParticipation": {
+    "count": 19,
+    "byTeam": {
+      "9886289": 17,
+      "10364158": 2
+    },
+    "maps": [
+      {
+        "mapId": "9136657553",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "10364158",
+        "startedAt": "2026-12-12T04:05:53.000Z",
+        "fetchedAt": "2026-12-25T03:42:23.849Z",
+        "payloadSha256": "189ebcdbac43ab793ea9bf73ee9c342f3e56194e645e8d9f6a9f93051e119f08",
+        "projectionSha256": "dee1f71f55b6a3c6fcba7147c273d7ead29a779e1fd821c6c0b738566325f1bc",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9136754453",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-12T05:17:18.000Z",
+        "fetchedAt": "2026-12-25T03:12:41.793Z",
+        "payloadSha256": "a8ce5ba1465f1433fd315ffaf0d3c91b434d5646a98e638756ef9e7011c106d2",
+        "projectionSha256": "2417a54ef5b3bacca162abe78d6fdc138d5a78ab46d79c3435c16078ace81b26",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9147118730",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-16T07:27:13.000Z",
+        "fetchedAt": "2026-12-25T01:12:33.135Z",
+        "payloadSha256": "16a225263fba9ce8f87bc808c90b0b966fe9d3356bb215a781e67693b546d7e0",
+        "projectionSha256": "84a9c227d3804ad74b1e5fb3449f3b87d2e010d7b5607a77707fddc2bfe93d11",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9147215511",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "10364158",
+        "startedAt": "2026-12-16T08:47:03.000Z",
+        "fetchedAt": "2026-12-25T01:12:32.122Z",
+        "payloadSha256": "b25eed9c90f7e7190c95b6e31f0d4595af744774cbbc64ac736050ef7a28a17e",
+        "projectionSha256": "ed91c0cae7e2abfb995cffd14319583eb0ce0286febcbf68be312f693c0007f9",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9147312204",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-16T10:07:15.000Z",
+        "fetchedAt": "2026-12-25T01:12:31.366Z",
+        "payloadSha256": "cf599532344be3273c936908513e209fe5a696caf7c7524072a44e42bb597aa1",
+        "projectionSha256": "6290c9df1a08a37adaf414089c758e56605c9e4d58220ae7cb0f21e7969656e1",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9149286135",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-17T07:09:38.000Z",
+        "fetchedAt": "2026-12-25T00:42:32.415Z",
+        "payloadSha256": "b85f9d3009e2eedcf88f186f8567827bb3e18e0601a17edcc087e93820ebbe5c",
+        "projectionSha256": "092ed7428b55ec7cf7b62b1171d9fd0991a5ff1b7eefc60381d76705c981680a",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9149352599",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-17T08:10:32.000Z",
+        "fetchedAt": "2026-12-25T00:42:32.943Z",
+        "payloadSha256": "c0fc7060dbb61768fce93142be3a0826f4d9d5b82d984ae840cf42fa73f7ce0c",
+        "projectionSha256": "567619676752f984d59f4838823ea1c56f3e5180fbc1b34f9825ac29a2b1a914",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9149447650",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-17T09:33:21.000Z",
+        "fetchedAt": "2026-12-25T00:42:34.006Z",
+        "payloadSha256": "6a18c81d8da373c11ee5d689610fd43b80537c23bed6f97c92fb3f153016c271",
+        "projectionSha256": "9269c89ac4465e272a9afdcd93866ed04004f395de376c238ab0c79bd3cdc10a",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9151270447",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-18T04:09:17.000Z",
+        "fetchedAt": "2026-12-25T00:12:27.396Z",
+        "payloadSha256": "e67a3ebdd1520cb96caf11be01df844bd9ac6709a956d0b506ef31c3093ad23c",
+        "projectionSha256": "f22b6bd0062868b277baa3d6c5f849295b0814d323b88177b078151f8a805673",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9151326918",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 0,
+        "teamId": "9886289",
+        "startedAt": "2026-12-18T04:57:39.000Z",
+        "fetchedAt": "2026-12-25T00:12:27.982Z",
+        "payloadSha256": "aff6a6ce3e9b364d9a62dfadcd089bfc990a8970d49938ed984784c2a2894f4e",
+        "projectionSha256": "612ba49b1cad79b0b672229bf7827c5100e7d8d6bf6075413cf7d1fcbe2f2075",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9158654127",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-21T04:15:55.000Z",
+        "fetchedAt": "2026-12-24T23:12:26.720Z",
+        "payloadSha256": "f50a58fc7df3028bd2372f8694d11165ee8d2a34d6bc0fdd133c65f433e9a0c0",
+        "projectionSha256": "933596bcfb9bcedba9775a7d0401fd852fa2b804b8c0fa55c64725258267a245",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9158703461",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-21T05:08:46.000Z",
+        "fetchedAt": "2026-12-24T23:12:27.562Z",
+        "payloadSha256": "9d4e891d382a142334f8353cfd5e8ac9c91a8e9169c0b4bc17c0d1a6aadecd66",
+        "projectionSha256": "0cad2169b0d95926b78bff22f0059e28c64b9104834b48e3a03a029b41d050b7",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9158765108",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-21T06:17:01.000Z",
+        "fetchedAt": "2026-12-24T23:12:28.698Z",
+        "payloadSha256": "a61737f535b3476b491b61a056b949b3c9e14e75f493e875136be9d322f229c4",
+        "projectionSha256": "b51ef02d3626ff0f95c027e9e45219d622944fdcdde32e753c3542a2a8e5d5ae",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9160761362",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-22T04:18:28.000Z",
+        "fetchedAt": "2026-12-24T22:42:34.732Z",
+        "payloadSha256": "d4c188a9585df73d12b8fbfbd546bc0d630fe50a1358f15a6fea7dfd065e9b09",
+        "projectionSha256": "6b5a945fcdc03f288d3f6964bbde79ca47259250332c38da5f4ba0f05667ff99",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9160811682",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-22T05:13:23.000Z",
+        "fetchedAt": "2026-12-24T22:42:32.644Z",
+        "payloadSha256": "0578d1ffda218f8f26ac5611834ac933cd6474c54fe3479884fa8b8303722f4c",
+        "projectionSha256": "3d779af2bbf2de7e82ba2318b182adace537d387743ecabd5167e7d13a280b77",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9160874240",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-22T06:24:32.000Z",
+        "fetchedAt": "2026-12-24T22:42:33.326Z",
+        "payloadSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+        "projectionSha256": "3aedf7535a63eb07c5ac1387f0dc742fd2343307e63489e0314b191681c12ac0",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9167006248",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-25T04:13:26.000Z",
+        "fetchedAt": "2026-12-25T11:12:30.649Z",
+        "payloadSha256": "fcdf21e950d8cee15d60fadf42d6bec47d109b506daef38c21e5a387e672aa01",
+        "projectionSha256": "33728527afc474fd98ba500bc720ff504d5591383defe305db27c7ccb36531cf",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9167074012",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-25T05:31:09.000Z",
+        "fetchedAt": "2026-12-25T07:12:41.078Z",
+        "payloadSha256": "b4077ceeafd9e222dc61eda36321e073231e22ba5faacb9bc29819b46f9db9de",
+        "projectionSha256": "eb7b93badd7df5630dff70bd329884d5daf6531b29e48efa63802102cffe1d4b",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      },
+      {
+        "mapId": "9167140697",
+        "leagueId": "20277",
+        "seasonId": "epl-sea-21",
+        "side": 1,
+        "teamId": "9886289",
+        "startedAt": "2026-12-25T06:40:44.000Z",
+        "fetchedAt": "2026-12-25T11:12:31.562Z",
+        "payloadSha256": "57c81ec9b6a5e2cfff7dfac1a5159d8070ffeb7f1f13341cb1431e918be95a96",
+        "projectionSha256": "b7de13371f078020bc7c1653ce5cf9cda75ec920b8adc7eef70eb14347adb330",
+        "accounts": [
+          "191597529",
+          "307291170",
+          "355409883",
+          "373667079",
+          "435460860"
+        ]
+      }
+    ]
+  },
+  "archiveCheck": [
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9136657553",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9136754453",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9147118730",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9147215511",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9147312204",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9149286135",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9149352599",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9149447650",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9151270447",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9151326918",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9158654127",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9158703461",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9158765108",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9160761362",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9160811682",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9160874240",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9167006248",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9167074012",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    },
+    {
+      "checkedAt": "2026-12-25T21:12:50.210817+00:00",
+      "mapId": "9167140697",
+      "archived": false,
+      "allowed": false,
+      "attempt": null
+    }
+  ],
+  "conclusions": {
+    "emptyProIndex": true,
+    "leagueExcludedByCurrentProFilter": true,
+    "allKnownMapsMissingInArchive": true,
+    "knownMapsHaveNoImportAllowance": true,
+    "ownerSelectionUnchanged": true,
+    "zeroActualExperienceProven": false,
+    "rolesInParticipationReceipts": false,
+    "proStatusIndependentlyEstablished": false,
+    "openDotaContainsRawMapRows": "not_checked",
+    "newOutcomesReadByThisAudit": false,
+    "productionWritesByThisAudit": false,
+    "automaticHistoryLoadingFixed": false
+  },
+  "nextTask": "S2-01/account-five-history-status: expose known participation separately from imported pro history and show the actual blocking reason."
+}
