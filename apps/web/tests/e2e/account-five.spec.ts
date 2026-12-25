@@ -47,10 +47,20 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
   const panel=team.getByRole('region',{name:'Ожидаемая пятёрка по сыгранным картам',exact:true});
   await panel.getByRole('button',{name:'Сохранить эту ожидаемую пятёрку',exact:true}).click();
   await expect(panel).toContainText('Сохранены пять аккаунтов · редакция 1');
+  if(name==='Синтетическая Alpha'){
+   await panel.getByRole('button',{name:'Назначить роли',exact:true}).click();
+   const selects=panel.getByRole('combobox'),saveRoles=panel.getByRole('button',{name:'Сохранить роли пятёрки',exact:true});
+   await expect(selects).toHaveCount(5);await expect(saveRoles).toBeDisabled();
+   for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));
+   await selects.nth(4).selectOption('1');await expect(saveRoles).toBeDisabled();
+   await selects.nth(4).selectOption('5');await saveRoles.click();
+   await expect(panel.getByRole('button',{name:'Изменить роли',exact:true})).toBeVisible();
+   await expect(panel).toContainText('Сохранены пять аккаунтов · редакция 2');
+  }
  }
  await page.reload();
  await page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha',exact:true})}).getByRole('button',{name:'Проверить пятёрку',exact:true}).click();
- await expect(page.getByRole('region',{name:'Ожидаемая пятёрка по сыгранным картам',exact:true})).toContainText('Сохранены пять аккаунтов · редакция 1');
+ await expect(page.getByRole('region',{name:'Ожидаемая пятёрка по сыгранным картам',exact:true})).toContainText('Сохранены пять аккаунтов · редакция 2');
  // A valid older provider binding must not populate the form over the account-based choice.
  const legacyState=await (await page.request.get('/api/v1/upcoming/70001/catalogue')).json(),at=new Date().toISOString();
  legacyState.teams[0].binding=RosterCatalogueBindingSchema.parse({providerTeamId:'74001',teamId:'99991',teamName:'Synthetic obsolete five',revision:1,recordedAt:at,usable:true,
@@ -60,10 +70,11 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
  await page.goto('/upcoming');await page.getByRole('button',{name:'Выбрать',exact:true}).click();
  const panels=page.getByRole('region',{name:'Сохранённая пятёрка по картам',exact:true});await expect(panels).toHaveCount(2);
  await expect(page.getByRole('article',{name:'Выбранный состав A'})).not.toContainText('Synthetic obsolete');
- for(const panel of await panels.all()){
-  const use=panel.getByRole('button',{name:'Подтвердить роли и использовать пятёрку',exact:true});await expect(use).toBeDisabled();
+ for(const [index,panel] of (await panels.all()).entries()){
+  const use=panel.getByRole('button',{name:'Подтвердить роли и использовать пятёрку',exact:true});
   const selects=panel.getByRole('combobox');await expect(selects).toHaveCount(5);
-  for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));
+  if(index===0){await expect(use).toBeEnabled();for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));}
+  else{await expect(use).toBeDisabled();for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));}
   await use.click();await expect(use).toBeEnabled();await expect(panel).toContainText('редакция 2');
  }
  await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();

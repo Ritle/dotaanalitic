@@ -4,11 +4,24 @@ import type {RecentFive} from '@dota/contracts';
 import {AccountFiveStateSchema,type AccountFive} from '../../../api/src/modules/upcoming/account-five-contract';
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
+import {saveAccountRoles,sameAccountRoles} from '../account-five';
 const props=defineProps<{path:string;rosterSha:string;fives:RecentFive[];disabled?:boolean}>();
 const emit=defineEmits<{saving:[value:boolean]}>();
 const readyFives=computed(()=>props.fives.filter(f=>f.map.status==='ready'));
 const current=ref<AccountFive|null>(null),loading=ref(true),busy=ref(false),error=ref(''),loaded=ref(false);
 const roleNames=['Carry','Mid','Offlane','SemiSupport','Hard Support'];
+const editingRoles=ref(false),assignments=ref<Record<string,number>>({}),roleRetry={text:'',id:''};
+const validRoles=computed(()=>!!current.value&&current.value.players.every(p=>Number.isInteger(assignments.value[p.accountId])&&assignments.value[p.accountId]!>=1&&assignments.value[p.accountId]!<=5)&&new Set(current.value.players.map(p=>assignments.value[p.accountId])).size===5);
+const changedRoles=computed(()=>!!current.value&&!sameAccountRoles(current.value,assignments.value));
+function editRoles(){assignments.value=Object.fromEntries(current.value?.roles?.map(p=>[p.accountId,p.rolePos])??[]);editingRoles.value=true;error.value='';}
+async function confirmRoles(){
+ if(props.disabled||busy.value||loading.value||!current.value||!validRoles.value||!changedRoles.value)return;
+ busy.value=true;emit('saving',true);error.value='';
+ try{const saved=await saveAccountRoles(props.path,current.value,{...assignments.value},roleRetry,controller.signal);
+  if(!controller.signal.aborted){current.value=saved;editingRoles.value=false;}}
+ catch(e){if(!controller.signal.aborted)error.value=e instanceof Error?e.message:'Не удалось сохранить роли.';}
+ finally{busy.value=false;emit('saving',false);}
+}
 const savedPlayers=computed(()=>[...(current.value?.players??[])].sort((a,b)=>
  (current.value?.roles?.find(r=>r.accountId===a.accountId)?.rolePos??6)-(current.value?.roles?.find(r=>r.accountId===b.accountId)?.rolePos??6)));
 function role(id:string){const pos=current.value?.roles?.find(r=>r.accountId===id)?.rolePos;return pos?roleNames[pos-1]:'Роль не назначена';}
@@ -17,7 +30,7 @@ const post=(body:unknown)=>({method:'POST',headers:{'content-type':'application/
 async function load(){
  loading.value=true;error.value='';
  try{const state=await readCatalog(props.path+'/account-five',AccountFiveStateSchema,controller.signal,post({}));
-  if(!controller.signal.aborted){current.value=state.current;loaded.value=true;}}
+  if(!controller.signal.aborted){current.value=state.current;loaded.value=true;editingRoles.value=false;}}
  catch(e){if(!controller.signal.aborted)error.value=e instanceof Error?e.message:'Не удалось прочитать состав.';}
  finally{loading.value=false;}
 }
@@ -30,7 +43,7 @@ async function save(five:RecentFive){
  const text=JSON.stringify(body);if(text!==lastBody){lastBody=text;requestId=crypto.randomUUID();}
  busy.value=true;emit('saving',true);error.value='';
  try{const state=await readCatalog(props.path+'/select-account-five',AccountFiveStateSchema,controller.signal,post({...body,requestId}));
-  if(!controller.signal.aborted)current.value=state.current;}
+  if(!controller.signal.aborted){current.value=state.current;editingRoles.value=false;}}
  catch(e){if(!controller.signal.aborted)error.value=e instanceof Error?e.message:'Не удалось сохранить состав.';}
  finally{busy.value=false;emit('saving',false);}
 }
@@ -49,13 +62,29 @@ function name(five:RecentFive,id:string){
   <p class="description">Участники недавних карт команды. Перед игрой проверьте возможные замены.</p>
   <p v-if="loading" role="status">Читаем сохранённый состав…</p>
   <template v-if="current">
-   <ul class="player-grid" aria-label="Сохранённые игроки">
+   <ul v-if="!editingRoles" class="player-grid" aria-label="Сохранённые игроки">
     <li v-for="p in savedPlayers" :key="p.accountId">
      <span class="player-role" :class="{pending:!current.roles}">{{role(p.accountId)}}</span>
      <strong>{{p.name}}</strong>
      <a :href="'https://www.dotabuff.com/esports/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}} ↗</a>
     </li>
    </ul>
+   <fieldset v-else :disabled="busy||loading||disabled" class="role-editor">
+    <legend>Роли сохранённой пятёрки</legend>
+    <div class="player-grid">
+     <label v-for="p in current.players" :key="p.accountId">
+      <strong>{{p.name}}</strong><small>ID {{p.accountId}}</small>
+      <select v-model.number="assignments[p.accountId]" :aria-label="'Роль '+p.name">
+       <option :value="undefined" disabled>Выберите роль</option>
+       <option v-for="(name,index) in roleNames" :key="index" :value="index+1">{{name}}</option>
+      </select>
+     </label>
+    </div>
+    <p v-if="!validRoles" class="role-notice">Назначьте пять разных ролей. Порядок игроков на карте не определяет роли.</p>
+    <div class="role-actions"><button type="button" :disabled="!validRoles||!changedRoles" @click="confirmRoles">{{busy?'Сохраняем…':'Сохранить роли пятёрки'}}</button>
+     <button type="button" @click="editingRoles=false">Отмена</button></div>
+   </fieldset>
+   <button v-if="!editingRoles" type="button" :disabled="busy||loading||disabled" @click="editRoles">{{current.roles?'Изменить роли':'Назначить роли'}}</button>
    <p v-if="!current.roles" class="role-notice">Пятёрка сохранена. Роли для этого состава ещё не назначены.</p>
    <details class="evidence"><summary>Источник и время сохранения</summary>
     <p>Сохранены пять аккаунтов · редакция {{current.revision}}</p>
@@ -93,5 +122,6 @@ h3{margin:0;font-size:1.25rem}.description,.candidate-meta,.evidence{color:var(-
 summary{cursor:pointer;padding-block:var(--space-3)}.evidence p{margin-block:var(--space-2)}
 .alternatives{border-top:1px solid var(--color-border);margin-top:var(--space-3)}.count{color:var(--color-muted);margin-left:var(--space-2)}
 .candidate+.candidate{border-top:1px solid var(--color-border);margin-top:var(--space-4);padding-top:var(--space-3)}.error{color:var(--color-danger)}
+.role-editor{border:0;padding:0;min-width:0;margin-top:var(--space-4)}.role-editor label{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;overflow-wrap:anywhere}.role-editor small{color:var(--color-muted)}.role-editor select{width:100%;min-width:0}.role-actions{display:flex;gap:var(--space-3);flex-wrap:wrap}
 @media(max-width:900px){.player-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
 </style>

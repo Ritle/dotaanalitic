@@ -2,10 +2,26 @@ import {afterEach,expect,test,vi} from 'vitest';
 vi.mock('../src/catalog',()=>({readCatalog:vi.fn()}));
 vi.mock('../src/auth',()=>({ownerAuth:{value:{csrfToken:'synthetic-csrf'}}}));
 import {readCatalog} from '../src/catalog';
-import {confirmAccountRoles,sameAccountRoles} from '../src/account-five';
+import {confirmAccountRoles,sameAccountRoles,saveAccountRoles} from '../src/account-five';
 const read=vi.mocked(readCatalog),players=Array.from({length:5},(_,i)=>({accountId:String(1001+i)}));
 const roles=players.map((p,i)=>({...p,rolePos:i+1})),assignments=Object.fromEntries(roles.map(p=>[p.accountId,p.rolePos]));
 afterEach(()=>vi.resetAllMocks());
+
+test('preparation saves roles without resolving local players or applying to a match',async()=>{
+ const current={revision:2,players,roles};read.mockResolvedValue({current});
+ expect(await saveAccountRoles('upcoming/test',{revision:1,players},assignments,{text:'',id:''},new AbortController().signal)).toEqual(current);
+ expect(read).toHaveBeenCalledTimes(1);expect(read.mock.calls[0]![0]).toBe('upcoming/test/account-five-roles');
+ expect(JSON.parse(read.mock.calls[0]![3]!.body as string)).toMatchObject({expectedRevision:1,roles,confirmedByOwner:true});
+});
+
+test('a rejected role revision preserves the selection and retry key',async()=>{
+ const draft={revision:1,players},retry={text:'',id:''},signal=new AbortController().signal;
+ read.mockRejectedValue(Error('conflict'));
+ await expect(saveAccountRoles('upcoming/test',draft,assignments,retry,signal)).rejects.toThrow('conflict');
+ const request=read.mock.calls[0]![3]!.body;
+ await expect(saveAccountRoles('upcoming/test',draft,assignments,retry,signal)).rejects.toThrow('conflict');
+ expect(read.mock.calls[1]![3]!.body).toBe(request);expect(draft.revision).toBe(1);
+});
 test('only exact account roles can be reused; map order is not a role assignment',()=>{
  expect(sameAccountRoles({players},assignments)).toBe(false);
  expect(sameAccountRoles({players:[...players].reverse(),roles},assignments)).toBe(true);
