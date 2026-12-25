@@ -8,6 +8,10 @@ const props=defineProps<{path:string;rosterSha:string;fives:RecentFive[];disable
 const emit=defineEmits<{saving:[value:boolean]}>();
 const readyFives=computed(()=>props.fives.filter(f=>f.map.status==='ready'));
 const current=ref<AccountFive|null>(null),loading=ref(true),busy=ref(false),error=ref(''),loaded=ref(false);
+const roleNames=['Carry','Mid','Offlane','SemiSupport','Hard Support'];
+const savedPlayers=computed(()=>[...(current.value?.players??[])].sort((a,b)=>
+ (current.value?.roles?.find(r=>r.accountId===a.accountId)?.rolePos??6)-(current.value?.roles?.find(r=>r.accountId===b.accountId)?.rolePos??6)));
+function role(id:string){const pos=current.value?.roles?.find(r=>r.accountId===id)?.rolePos;return pos?roleNames[pos-1]:'Роль не назначена';}
 const controller=new AbortController();onBeforeUnmount(()=>controller.abort());
 const post=(body:unknown)=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
 async function load(){
@@ -36,24 +40,58 @@ function name(five:RecentFive,id:string){
 }
 </script>
 <template>
- <section aria-label="Ожидаемая пятёрка по сыгранным картам">
-  <h3>Ожидаемая пятёрка по сыгранным картам</h3>
-  <p>Выберите фактических участников. Несовпадение имени в заявке не мешает сохранить эту пятёрку. Возможную замену перед будущей игрой нужно проверить.</p>
+ <section class="account-five" aria-label="Ожидаемая пятёрка по сыгранным картам" :aria-busy="loading||busy">
+  <header class="five-heading">
+   <div><p class="eyebrow">СОСТАВ НА ЭТАП</p><h3>Ожидаемая пятёрка</h3></div>
+   <span v-if="current" class="badge">Состав сохранён</span>
+   <span v-else-if="!loading&&!error" class="badge pending">Нужен выбор</span>
+  </header>
+  <p class="description">Участники недавних карт команды. Перед игрой проверьте возможные замены.</p>
   <p v-if="loading" role="status">Читаем сохранённый состав…</p>
   <template v-if="current">
-   <strong>Сохранены пять аккаунтов · редакция {{current.revision}}</strong>
-   <ul><li v-for="p in current.players" :key="p.accountId">{{p.name}} · ID {{p.accountId}}</li></ul>
-   <p>{{dateLabel(current.recordedAt)}} · по карте {{current.map.id}} от {{dateLabel(current.map.startedAt)}}</p>
-   <p class="hint">Это отдельный ожидаемый состав этапа. Связи игроков PandaScore и подтверждённые роли не изменены.</p>
+   <ul class="player-grid" aria-label="Сохранённые игроки">
+    <li v-for="p in savedPlayers" :key="p.accountId">
+     <span class="player-role" :class="{pending:!current.roles}">{{role(p.accountId)}}</span>
+     <strong>{{p.name}}</strong>
+     <a :href="'https://www.dotabuff.com/esports/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}} ↗</a>
+    </li>
+   </ul>
+   <p v-if="!current.roles" class="role-notice">Пятёрка сохранена. Роли для этого состава ещё не назначены.</p>
+   <details class="evidence"><summary>Источник и время сохранения</summary>
+    <p>Сохранены пять аккаунтов · редакция {{current.revision}}</p>
+    <p>{{dateLabel(current.recordedAt)}} · карта {{current.map.id}} от {{dateLabel(current.map.startedAt)}}</p>
+    <p>Ожидаемый состав этого этапа. Связи игроков PandaScore и общие шаблоны ролей не изменены.</p>
+   </details>
   </template>
-  <div v-for="five in readyFives" :key="five.map.mapId+'-'+five.side">
-   <p>Карт вместе: {{five.count}} · последняя {{five.map.mapId}} · {{five.map.status==='ready'?dateLabel(five.map.startedAt):''}}</p>
-   <ul><li v-for="p in five.map.sides.find(s=>s.side===five.side)?.players" :key="p.accountId">
-    {{name(five,p.accountId)}} · <a :href="'https://www.dotabuff.com/esports/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}}</a>
+  <details v-if="readyFives.length" class="alternatives" :open="!current">
+   <summary>{{current?'Выбрать другой состав':'Составы из сыгранных карт'}} <span class="count">{{readyFives.length}}</span></summary>
+  <div v-for="five in readyFives" :key="five.map.mapId+'-'+five.side" class="candidate">
+   <p class="candidate-meta">{{five.count}} карт вместе · {{five.map.status==='ready'?dateLabel(five.map.startedAt):''}}</p>
+   <ul class="player-grid"><li v-for="p in five.map.sides.find(s=>s.side===five.side)?.players" :key="p.accountId">
+    <strong>{{name(five,p.accountId)}}</strong><a :href="'https://www.dotabuff.com/esports/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}} ↗</a>
    </li></ul>
+   <p class="hint">Карта {{five.map.mapId}} · {{five.map.source.provider}} · сверено {{dateLabel(five.checkedAt)}}</p>
    <button type="button" :disabled="disabled||!loaded||loading||busy||five.count<2" @click="save(five)">{{busy?'Сохраняем…':'Сохранить эту ожидаемую пятёрку'}}</button>
   </div>
-  <p v-if="error" role="alert">{{error}}</p>
+  </details>
+  <p v-else-if="!loading&&!current&&!error" class="description">Подходящих карт пока нет. Откройте заявку и поиск аккаунтов ниже.</p>
+  <p v-if="error" role="alert" class="error">{{error}}</p>
   <button v-if="error" type="button" :disabled="loading||busy" @click="load">Перечитать сохранённый состав</button>
  </section>
 </template>
+<style scoped>
+.account-five{padding:var(--space-6);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);margin-bottom:var(--space-4)}
+.five-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.eyebrow{font-size:.72rem;letter-spacing:.1em;color:var(--color-muted);margin:0 0 var(--space-2)}
+h3{margin:0;font-size:1.25rem}.description,.candidate-meta,.evidence{color:var(--color-muted);font-size:.9rem}
+.badge{font-size:.8rem;color:var(--color-success);padding:var(--space-2) var(--space-3);border:1px solid currentColor;border-radius:var(--radius-md)}
+.pending{color:var(--color-warning)}
+.player-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-3);margin:var(--space-4) 0}
+.player-grid li{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-elevated);overflow-wrap:anywhere}
+.player-grid strong{font-size:1.05rem}.player-grid a,.player-role{font-size:.8rem}.player-grid a{color:var(--color-muted)}
+.role-notice{color:var(--color-warning);font-size:.9rem;margin-block:var(--space-3)}
+summary{cursor:pointer;padding-block:var(--space-3)}.evidence p{margin-block:var(--space-2)}
+.alternatives{border-top:1px solid var(--color-border);margin-top:var(--space-3)}.count{color:var(--color-muted);margin-left:var(--space-2)}
+.candidate+.candidate{border-top:1px solid var(--color-border);margin-top:var(--space-4);padding-top:var(--space-3)}.error{color:var(--color-danger)}
+@media(max-width:900px){.player-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+</style>

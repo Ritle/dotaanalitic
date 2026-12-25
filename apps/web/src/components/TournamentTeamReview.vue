@@ -183,6 +183,9 @@ async function save(accountsOnly=false){
 <template>
  <AccountFivePanel :key="path+team.rosterSha256" :path="path" :disabled="saving||conflict||pickingMap"
   :roster-sha="team.rosterSha256" :fives="fives??[]" @saving="value=>{accountFiveSaving=value;emit('saving',value);}"/>
+ <details class="provider-editor" :open="!fives?.length">
+ <summary>Заявка, роли и поиск аккаунтов</summary>
+ <p class="hint">Сопоставление игроков заявки с профилями и редактирование её ролей. Состав по сыгранным картам выше хранится отдельно.</p>
  <TournamentMapFive v-if="pickingMap" :key="path+team.rosterSha256" :members="members" :registry="registry"
   :path="path" :team-name="name" :target="target" :recent="recent" @apply="applyMap" @cancel="pickingMap=false"/>
  <fieldset ref="editor" tabindex="-1" :disabled="accountFiveSaving||saving||conflict||pickingMap" v-show="!pickingMap">
@@ -326,8 +329,11 @@ async function save(accountsOnly=false){
  </fieldset>
  <p v-if="error&&!quickReview" role="alert">{{error}}</p>
  <button v-if="conflict" type="button" @click="emit('reload')">Перечитать заявку</button>
+ </details>
 </template>
 <style scoped>
+.provider-editor{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4)}
+.provider-editor>summary{cursor:pointer;font-weight:600;padding-block:var(--space-2)}
 .quick{border-inline-start:3px solid var(--color-border);padding-inline-start:var(--space-3)}
 .quick div{margin-block:var(--space-3);overflow-wrap:anywhere}
 .quick label{display:block;cursor:pointer}
