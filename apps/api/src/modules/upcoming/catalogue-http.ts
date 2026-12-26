@@ -1,6 +1,6 @@
 import type {FastifyInstance} from 'fastify';
 import {z} from 'zod';
-import {AccountFiveWriteSchema,AccountFiveResolveSchema,AccountFiveRolesWriteSchema} from './account-five-contract.js';
+import {AccountFiveWriteSchema,AccountFiveResolveSchema,AccountFivePrepareSchema,AccountFiveRolesWriteSchema} from './account-five-contract.js';
 import {AccountFiveHistoryRequestSchema} from './account-five-history-contract.js';
 import {AccountFiveConflict} from './account-five-store.js';
 import {ApplyStageOrganizationSchema} from '@dota/contracts';
@@ -8,7 +8,7 @@ import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrga
 import {RosterCatalogueError,RoleProfileQueryError,type Db} from '@dota/db';
 import {AccountEvidenceRequest} from './account-evidence-contract.js';
 import {SteamRefreshRequest} from '../catalog/lineup-templates-contract.js';
-import {RosterCatalogueService} from './catalogue-service.js';
+import {AccountRolesUnavailable,RosterCatalogueService} from './catalogue-service.js';
 import {GeneralError} from '../lineup-sync/general.js';
 import {LineupTemplateError} from '../catalog/lineup-templates-repository.js';
 import {CombinedReviewSchema} from './inbox-contract.js';
@@ -26,10 +26,14 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='account-five'){z.object({}).strict().parse(req.body);return await service.accountFive(scope);}
     if(action==='account-five-history')return await service.accountFiveHistory(scope,AccountFiveHistoryRequestSchema.parse(req.body).revision,archive);
     if(action==='account-role-suggestions')return await service.accountRoleSuggestions(scope,AccountFiveResolveSchema.parse(req.body).revision,archive);
-    if(action==='resolve-account-five')return await service.resolveAccountFive(scope,AccountFiveResolveSchema.parse(req.body).revision);
+    if(action==='resolve-account-five'){
+     const body=AccountFivePrepareSchema.parse(req.body);
+     return await service.resolveAccountFive(scope,body.revision,body.automaticRoles);
+    }
     if(action==='account-five-roles')return await service.confirmAccountFiveRoles(scope,AccountFiveRolesWriteSchema.parse(req.body));
     return await service.selectAccountFive(req.ownerSession.owner.id,scope,AccountFiveWriteSchema.parse(req.body));
    }catch(e){
+    if(e instanceof AccountRolesUnavailable)return reply.code(503).send({error:{code:'ACCOUNT_ROLES_UNAVAILABLE',message:'Готовые автоматические роли пока недоступны. Можно повторить поиск или назначить роли вручную.'}});
     if(e instanceof z.ZodError)return reply.code(400).send({error:{code:'VALIDATION_ERROR',message:'Проверьте выбранную пятёрку.'}});
     if(e instanceof AccountFiveConflict||e instanceof RosterCatalogueError&&e.code!=='source_unavailable')return reply.code(409).send({error:{code:'ACCOUNT_FIVE_CHANGED',message:'Пятёрка или источник изменились. Перечитайте состав перед сохранением.'}});
     req.log.warn({event:'account_five_unavailable'},'Account five storage unavailable');

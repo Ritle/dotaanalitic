@@ -43,6 +43,11 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
   if(!response.ok&&path.endsWith('/account-five-history'))
     throw new CatalogRequestError(response.status,response.status===403?'Проверка сессии устарела. Обновите страницу.':response.status===409?'Состав изменился. Перечитайте сохранённую пятёрку перед проверкой истории.':
       'История сейчас недоступна. Сохранённая пятёрка не изменена; повторите чтение позже.');
+  if(response.status===503&&path.endsWith('/resolve-account-five')){
+    const body=await response.clone().json().catch(()=>null);
+    if(body?.error?.code==='ACCOUNT_ROLES_UNAVAILABLE')throw new CatalogRequestError(503,
+      'Готовые автоматические роли пока недоступны. Можно повторить поиск или назначить роли вручную.','ACCOUNT_ROLES_UNAVAILABLE');
+  }
   if(!response.ok&&/\/(?:account-five|select-account-five|resolve-account-five|account-five-roles)$/.test(path))
     throw new CatalogRequestError(response.status,response.status===409?'Ожидаемая пятёрка или источник изменились. Перечитайте состав и проверьте выбор.':
       response.status===400?'Выберите пять разных аккаунтов и роли 1–5.':'VPS или источник временно недоступен. Сохранение не подтверждено; повторите запрос без изменения формы.');

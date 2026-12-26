@@ -2,7 +2,7 @@
 import {computed,reactive,ref,watch,nextTick,onBeforeUnmount,shallowReactive} from 'vue';
 import {useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
-import {ScenarioInputSchema,ScenarioSnapshotSchema,type DraftInput,type UpcomingMatch} from '@dota/contracts';
+import {CompareRequestSchema,ScenarioInputSchema,ScenarioSnapshotSchema,type DraftInput,type UpcomingMatch} from '@dota/contracts';
 import {CatalogRequestError,readCatalog,dateLabel} from '../catalog';
 import {ownerAuth,accountAccess} from '../auth';
 import {createScenario,unknownSaveOutcome} from '../scenario-creation';
@@ -65,7 +65,8 @@ function accountRoles(slot:'A'|'B'){
  const value=accountFive(slot),rows=slot==='A'?form.lineupA:form.lineupB;
  return Object.fromEntries(value?.players.map(p=>[p.accountId,rows.find(r=>r.playerId===p.playerId)!.rolePos])??[]);
 }
-function accountConfirmed(slot:'A'|'B'){const value=accountFive(slot);return !!value&&sameAccountRoles(value,accountRoles(slot));}
+function accountPrepared(slot:'A'|'B'){const value=accountFive(slot);return !!value&&sameAccountRoles(value,accountRoles(slot));}
+function accountConfirmed(slot:'A'|'B'){return accountPrepared(slot)&&!accountFive(slot)?.automaticRoleReport;}
 function templateScope(slot:'A'|'B'){
  const binding=savedBindings[slot];
  return binding?{tournamentId:props.match.tournament.providerTournamentId,providerTeamId:binding.providerTeamId,bindingRevision:binding.revision}:undefined;
@@ -195,6 +196,7 @@ function useSaved(bindings:(RosterCatalogueBinding|null)[]){
 }
 const complete=computed(()=>!!form.teamAId&&!!form.teamBId&&form.teamAId!==form.teamBId&&
  [...form.lineupA,...form.lineupB].every(p=>p.playerId)&&new Set([...form.lineupA,...form.lineupB].map(p=>p.playerId)).size===10);
+const prepared=computed(()=>complete.value&&(confirmed.value||(['A','B'] as const).every(slot=>accountFive(slot)?accountPrepared(slot):templates[slot]?.confirmed===true)));
 watch(()=>[form.teamAId,form.teamBId,form.lineupA,form.lineupB],()=>{confirmed.value=false;},{deep:true,flush:'sync'});
 // Reusing exact saved assignments does not create another owner confirmation.
 watch(()=>[complete.value,templates.A?.confirmed,templates.B?.confirmed,accountConfirmed('A'),accountConfirmed('B'),busy.value],()=>{
@@ -205,10 +207,10 @@ const input=computed(()=>ScenarioInputSchema.safeParse({...form,lineupA:lineupFo
   confirmedByOwner:confirmed.value,expectedLineupA:null,expectedLineupB:null,
   context:{seriesId:null,leagueId:null,mapNumber:null,teamASeriesWinsBefore:null,teamBSeriesWinsBefore:null,radiantSlot:null,
     firstPickSlot:null,venueKind:null,tournamentStage:null}}));
-const comparisonInput=computed(()=>{const q=input.value;return q.success?{
+const comparisonInput=computed(()=>{if(!prepared.value)return null;const q=CompareRequestSchema.safeParse({
   stage:upcomingParticipants(props.match).complete?{tournamentId:props.match.tournament.providerTournamentId,
     providerTeamAId:props.match.opponents[0]!.providerTeamId,providerTeamBId:props.match.opponents[1]!.providerTeamId}:undefined,
-  teamAId:q.data.teamAId,teamBId:q.data.teamBId,lineupA:q.data.lineupA,lineupB:q.data.lineupB}:null;});
+  teamAId:form.teamAId,teamBId:form.teamBId,lineupA:lineupForRequest(form.lineupA),lineupB:lineupForRequest(form.lineupB)});return q.success?q.data:null;});
 async function create(){
   error.value='';
   const creator=ownerAuth.value?.owner.id;
@@ -299,11 +301,12 @@ async function create(){
     <button v-if="canManageLineups" type="button" :disabled="busy" @click="editLineups">Изменить игроков и роли</button>
     <button v-if="canManageLineups" type="button" :disabled="!canConfirm||confirmed" :aria-pressed="confirmed" @click="confirmLineups">{{busy?'Подтверждаем…':'Подтвердить пятёрки и роли'}}</button>
     <p v-if="confirmed" role="status">Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.</p>
+    <p v-else-if="prepared" role="status">{{live?'Роли применены автоматически. Для сохранения сценария карты или условной Live-оценки подтвердите выбор.':'Пятёрки готовы для сравнения без подтверждения. Автоматические роли можно исправить. Доступность прогноза проверяется отдельно.'}}</p>
     <p v-if="error&&!liveDraft" role="alert" class="error">{{error}}</p>
     <template v-if="participants.complete&&!liveDraft">
       <LiveEstimate v-if="live" :key="match.providerMatchId" :match="match" :input="input.success?input.data:null" :confirmed="confirmed" :disabled="busy" @busy="busy=$event" />
       <SeriesForecastReadiness v-else :match="match"
-        :lineups="confirmed && complete ? {teamA:form.lineupA.map(p=>p.playerId),teamB:form.lineupB.map(p=>p.playerId)} : null"
+        :lineups="prepared ? {teamA:form.lineupA.map(p=>p.playerId),teamB:form.lineupB.map(p=>p.playerId)} : null"
         :labels="preparedLabels" :team-names="[preparedLabels['team:'+form.teamAId] || 'Команда A',preparedLabels['team:'+form.teamBId] || 'Команда B']" />
     </template>
     <UpcomingLineupCompare v-if="!liveDraft" :input="busy?null:comparisonInput" :player-labels="preparedLabels" />
@@ -311,7 +314,7 @@ async function create(){
   <template v-if="canManageLineups&&participants.complete">
    <SavedAccountFive v-for="slot in (['A','B'] as const)" :key="accountFivePath(slot)" :path="accountFivePath(slot)"
     :label="'Команда '+slot" :disabled="busy" @busy="busy=$event" @state="value=>{accountState[slot]=value;useSaved(lastSaved);}"
-    :auto-apply="canUseSavedAutomatically(slot)" :applied-revision="accountConfirmed(slot)?accountFive(slot)?.revision:undefined"
+    :auto-apply="canUseSavedAutomatically(slot)" :applied-revision="accountPrepared(slot)?accountFive(slot)?.revision:undefined"
     @apply="(value,roles,automatic)=>useAccountFive(slot,value,roles,automatic)" />
   </template>
   <fieldset class="catalogue-lock" :disabled="busy||!canManageLineups"><ExpectedRosterCatalogue v-if="participants.complete" ref="catalogue" :match-id="match.providerMatchId" :roster-version="rosterVersion" :automatic-allowed="automaticAllowed" @apply="useBinding" @saved="useSaved" @preparation="preparation=$event" /></fieldset>

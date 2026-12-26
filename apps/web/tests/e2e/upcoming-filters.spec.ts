@@ -26,7 +26,7 @@ test.beforeAll(async()=>{
   await registerHistoryWorker(boss,database.db,()=>syntheticHistoryProvider());
 });
 test.afterAll(async()=>{await boss?.stop({graceful:true,timeout:10000});await api?.close();await database?.close();});
-const section=(page:Page)=>page.getByRole('region',{name:'Сравнение подтверждённых пятёрок',exact:true});
+const section=(page:Page)=>page.getByRole('region',{name:'Сравнение выбранных пятёрок',exact:true});
 const result=(page:Page)=>page.getByRole('region',{name:'Результат сравнения пятёрок',exact:true});
 const compare=(page:Page)=>page.getByRole('button',{name:'Сравнить выбранные пятёрки',exact:true});
 const field=(page:Page,label:string)=>page.getByLabel('Пятёрки: '+label,{exact:true});
@@ -53,6 +53,7 @@ test('UTC window and bigint patch/league filters preserve confirmed lineups, sho
   await field(page,'ID патча').fill('1');await expect(result(page)).toHaveCount(0);await expect(confirmation(page)).toHaveAttribute('aria-pressed','true');expect(requests).toHaveLength(1);
   await field(page,'ID лиги').fill(leagueId);await field(page,'ID лиги').press('Enter');await expect(exactA(page)).toContainText('N = 1');
   const q=scenarioInput();expect(requests[1]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB,
+    stage:{tournamentId:'71001',providerTeamAId:'74001',providerTeamBId:'74002'},
     fromAt:'2024-01-01T00:00:00.000Z',cutoffAt:'2024-01-03T00:00:00.000Z',patchId:'1',leagueId});
   await expect(result(page)).toContainText('synthetic comparison patch');await expect(result(page)).toContainText('Synthetic filter league');
   await expect(page.getByRole('region',{name:'A: игрок 1',exact:true}).getByRole('status')).toHaveAttribute('data-selected-id',q.lineupA[0]!.playerId!);
@@ -64,7 +65,8 @@ test('UTC window and bigint patch/league filters preserve confirmed lineups, sho
   await page.getByRole('button',{name:'Сбросить фильтры пятёрок',exact:true}).click();await expect(result(page)).toHaveCount(0);await expect(confirmation(page)).toHaveAttribute('aria-pressed','true');
   for(const label of ['начало UTC','срез UTC','ID патча','ID лиги'])await expect(field(page,label)).toHaveValue('');
   expect(requests).toHaveLength(3);await compare(page).click();await expect(exactA(page)).toContainText('N = 0');
-  expect(requests[3]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB});
+  expect(requests[3]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB,
+    stage:{tournamentId:'71001',providerTeamAId:'74001',providerTeamBId:'74002'}});
   await page.getByRole('button',{name:'Сбросить фильтры пятёрок',exact:true}).click();await expect(result(page)).toHaveCount(0);expect(requests).toHaveLength(4);
   expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(0);
 });
@@ -78,7 +80,7 @@ test('invalid filters make no request; filter edits discard delayed/overflow res
   expect(requests).toHaveLength(0);await expect(confirmation(page)).toHaveAttribute('aria-pressed','true');await field(page,'ID лиги').fill(leagueId);await field(page,'ID патча').fill('1');
   let release:()=>void=()=>undefined;const gate=new Promise<void>(r=>{release=r;});
   await page.route('**/api/v1/teams/compare',async route=>{const response=await route.fetch();await gate;await route.fulfill({response}).catch(()=>undefined);});
-  await compare(page).click();await expect(section(page).getByText('Сравниваем подтверждённые пятёрки…',{exact:true})).toBeVisible();await field(page,'начало UTC').fill('2024-01-02T00:00');release();
+  await compare(page).click();await expect(section(page).getByText('Сравниваем выбранные пятёрки…',{exact:true})).toBeVisible();await field(page,'начало UTC').fill('2024-01-02T00:00');release();
   await expect(result(page)).toHaveCount(0);await expect(confirmation(page)).toHaveAttribute('aria-pressed','true');await page.unroute('**/api/v1/teams/compare');expect(requests).toHaveLength(1);
   await field(page,'начало UTC').fill('2024-01-01T00:00');await compare(page).click();await expect(exactA(page)).toContainText('N = 1');
   const card=page.getByRole('region',{name:'История организации A',exact:true});await card.getByText('Обновить историю организации A',{exact:true}).click();

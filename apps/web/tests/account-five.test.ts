@@ -2,10 +2,33 @@ import {afterEach,expect,test,vi} from 'vitest';
 vi.mock('../src/catalog',()=>({readCatalog:vi.fn()}));
 vi.mock('../src/auth',()=>({ownerAuth:{value:{csrfToken:'synthetic-csrf'}}}));
 import {readCatalog} from '../src/catalog';
-import {confirmAccountRoles,sameAccountRoles,saveAccountRoles,resolveSavedAccountFive} from '../src/account-five';
+import {confirmAccountRoles,sameAccountRoles,saveAccountRoles,resolveSavedAccountFive,resolveAutomaticAccountFive} from '../src/account-five';
+import {syntheticRoleReport} from '../../../tests/helpers/account-role-report';
 const read=vi.mocked(readCatalog),players=Array.from({length:5},(_,i)=>({accountId:String(1001+i)}));
 const roles=players.map((p,i)=>({...p,rolePos:i+1})),assignments=Object.fromEntries(roles.map(p=>[p.accountId,p.rolePos]));
 afterEach(()=>vi.resetAllMocks());
+
+test('ready statistical roles opt in to resolve without confirmation, and reject changed evidence',async()=>{
+ const value={revision:1,players},report=syntheticRoleReport(players.map(p=>p.accountId));
+ const resolved={...value,roles,automaticRoleReport:report},signal=new AbortController().signal;
+ read.mockResolvedValueOnce(resolved);
+ expect(await resolveAutomaticAccountFive('upcoming/test',value,assignments,report,signal)).toEqual(resolved);
+ expect(JSON.parse(read.mock.calls[0]![3]!.body as string)).toEqual({revision:1,automaticRoles:true});
+ for(const result of [{...resolved,revision:2},{...resolved,automaticRoleReport:undefined},
+  {...resolved,automaticRoleReport:{...report,checkedAt:'2026-01-01T00:00:00.000Z'}},
+  {...resolved,roles:roles.map(p=>({...p,rolePos:6-p.rolePos}))}]){
+  read.mockResolvedValueOnce(result);
+  await expect(resolveAutomaticAccountFive('upcoming/test',value,assignments,report,signal)).rejects.toThrow('изменились');
+ }
+ expect(read.mock.calls.every(c=>c[0].endsWith('/resolve-account-five'))).toBe(true);
+});
+test('explicitly confirming automatic roles writes an owner decision even when positions are unchanged',async()=>{
+ const report=syntheticRoleReport(players.map(p=>p.accountId));
+ read.mockResolvedValueOnce({current:{revision:2}}).mockResolvedValueOnce({revision:2,players,roles});
+ await confirmAccountRoles('upcoming/test',{revision:1,players,roles,automaticRoleReport:report},assignments,{text:'',id:''},new AbortController().signal);
+ expect(read.mock.calls.map(c=>c[0])).toEqual(['upcoming/test/account-five-roles','upcoming/test/resolve-account-five']);
+ expect(JSON.parse(read.mock.calls[0]![3]!.body as string)).toMatchObject({confirmedByOwner:true,expectedRevision:1});
+});
 
 test('preparation saves roles without resolving local players or applying to a match',async()=>{
  const current={revision:2,players,roles};read.mockResolvedValue({current});

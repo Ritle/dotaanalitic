@@ -42,12 +42,12 @@ function resetFilters(){filterForm.value?.reset();period.value='90';Object.assig
 const rate=(value:number|null)=>value===null?'нет данных':new Intl.NumberFormat('ru-RU',{style:'percent',maximumFractionDigits:1}).format(value);
 </script>
 <template>
-  <section class="lineup-compare" aria-label="Сравнение подтверждённых пятёрок">
+  <section class="lineup-compare" aria-label="Сравнение выбранных пятёрок">
     <form ref="filterForm" novalidate @submit.prevent="compare">
       <div class="filter-actions"><label>Период сравнения<select v-model="period" aria-label="Период сравнения" @change="filters.from=''"><option value="90">Последние 90 дней</option><option value="365">Последний год</option><option value="730">Последние 2 года</option></select></label>
         <button type="submit" :disabled="!input||query.isFetching.value">Сравнить выбранные пятёрки</button></div>
       <p v-if="filters.from" class="hint">Задано своё начало периода: {{filters.from}} UTC.</p>
-      <p v-if="!input" class="hint">Для сравнения выберите и подтвердите десять разных игроков выше.</p>
+      <p v-if="!input" class="hint">Для сравнения нужны десять разных игроков и готовые роли. Дождитесь подготовки или задайте составы выше.</p>
       <details><summary>Точные даты, патч и лига</summary>
       <div class="filter-grid">
         <label>Начало истории, UTC<input v-model="filters.from" type="datetime-local" step="0.001" aria-label="Пятёрки: начало UTC" /></label>
@@ -61,7 +61,7 @@ const rate=(value:number|null)=>value===null?'нет данных':new Intl.Numb
       <p v-if="validation" class="error" role="alert">{{validation}}</p>
     </form>
     <ComparisonHistory v-if="applied" :input="applied" :trigger="historyTrigger" @updated="query.refetch()" />
-    <p v-if="applied&&query.isFetching.value" role="status">Сравниваем подтверждённые пятёрки…</p>
+    <p v-if="applied&&query.isFetching.value" role="status">Сравниваем выбранные пятёрки…</p>
     <div v-if="applied&&query.isError.value" role="alert"><p class="error">{{query.error.value?.message}}</p><button type="button" @click="query.refetch()">Повторить сравнение пятёрок</button></div>
     <p v-if="applied&&!query.isFetching.value&&!query.isError.value&&query.data.value?.status==='unavailable'" class="warning" role="status">{{query.data.value.message}} Уточните начало истории выше и запустите сравнение снова. Окно не расширяется автоматически.</p>
     <section v-if="report" aria-label="Результат сравнения пятёрок">
@@ -87,7 +87,7 @@ const rate=(value:number|null)=>value===null?'нет данных':new Intl.Numb
         <div role="group" :aria-label="`Точная пятёрка ${col.slot} в организации`"><p>Выбранная пятёрка · эта организация</p><CompareStat :stats="col.team.selectedFiveOrganization" /></div>
         <SampleNote :evidence="col.team.cohesion.actual.exactFive.sampleEvidence" />
         <p class="hint">Совместные карты: {{dateLabel(col.team.cohesion.actual.exactFive.firstAt)}} — {{dateLabel(col.team.cohesion.actual.exactFive.lastAt)}}. Данные пятёрки обновлены: {{dateLabel(col.team.cohesion.actual.exactFive.dataUpdatedAt)}}.</p>
-        <p class="hint">Исторические личности подтверждены для {{col.team.cohesion.actual.players.filter(p=>p.identityStatus==='verified').length}}/5 игроков. Роли выбраны вручную; участие в турнире этим не подтверждается.</p>
+        <p class="hint">Исторические личности подтверждены для {{col.team.cohesion.actual.players.filter(p=>p.identityStatus==='verified').length}}/5 игроков. Роли относятся к выбранному составу; участие в турнире этим не подтверждается.</p>
         </details>
         <p v-if="col.team.cohesion.coverage.incompleteSides||col.team.cohesion.coverage.duplicateIdentityMaps||col.team.cohesion.coverage.knownPatchMaps<col.team.cohesion.coverage.eligibleMaps||col.team.cohesion.coverage.lateFetchedMaps||col.team.cohesion.coverage.sourceFetchUnknown" class="warning">Есть пропуски покрытия; подробности раскрыты ниже.</p>
         <details><summary>{{col.slot}} · 10 пар в любых организациях</summary>

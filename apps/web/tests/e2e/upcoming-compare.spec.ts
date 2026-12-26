@@ -62,7 +62,8 @@ test('explicit confirmed comparison separates organization and exact-five histor
   await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('1');
   await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
   expect(requests).toHaveLength(0);await compare(page).click();await expect(result(page)).toBeVisible();
-  const q=scenarioInput();expect(requests[0]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB});
+  const q=scenarioInput();expect(requests[0]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB,
+    stage:{tournamentId:'71001',providerTeamAId:'74001',providerTeamBId:'74002'}});
   const a=result(page).getByRole('article',{name:'Пятёрка A',exact:true});
   await expect(a.getByRole('heading',{level:4})).toHaveText('A · Synthetic Aurora');
   await expect(a.getByRole('heading',{name:'Закрытые квалификации'})).toBeVisible();
@@ -97,7 +98,7 @@ test('explicit confirmed comparison separates organization and exact-five histor
 test('edits and unconfirmation discard pending results; retry and unavailable remain explicit without saving a scenario',async({page})=>{
   await prepare(page);await confirm(page).click();let release:()=>void=()=>undefined;const gate=new Promise<void>(r=>{release=r;});
   await page.route('**/api/v1/teams/compare',async route=>{const response=await route.fetch();await gate;await route.fulfill({response}).catch(()=>undefined);});
-  await compare(page).click();await expect(page.getByText('Сравниваем подтверждённые пятёрки…',{exact:true})).toBeVisible();
+  await compare(page).click();await expect(page.getByText('Сравниваем выбранные пятёрки…',{exact:true})).toBeVisible();
   await page.getByLabel('A: замена игрока 1',{exact:false}).check();await expect(confirm(page)).toHaveAttribute('aria-pressed','false');release();
   await expect(result(page)).toHaveCount(0);await page.unroute('**/api/v1/teams/compare');await confirm(page).click();await compare(page).click();await expect(result(page)).toBeVisible();
   const role=page.getByLabel('A: роль игрока 1',{exact:true});
@@ -106,7 +107,7 @@ test('edits and unconfirmation discard pending results; retry and unavailable re
   await role.selectOption('1');
   await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
   await page.route('**/api/v1/teams/compare',route=>route.fulfill({status:503,json:{error:{code:'SYNTHETIC_COMPARE_FAILURE'}}}));
-  await compare(page).click();const section=page.getByRole('region',{name:'Сравнение подтверждённых пятёрок',exact:true});await expect(section.getByRole('alert')).toBeVisible();await expect(result(page)).toHaveCount(0);
+  await compare(page).click();const section=page.getByRole('region',{name:'Сравнение выбранных пятёрок',exact:true});await expect(section.getByRole('alert')).toBeVisible();await expect(result(page)).toHaveCount(0);
   await page.unroute('**/api/v1/teams/compare');await section.getByRole('button',{name:'Повторить сравнение пятёрок',exact:true}).click();await expect(result(page)).toBeVisible();
   await page.route('**/api/v1/teams/compare',route=>route.fulfill({json:{status:'unavailable',reason:'WINDOW_TOO_LARGE',maxCandidates:5000,message:'В окне больше 5000 карт. Уточните начальную дату.'}}));
   await compare(page).click();await expect(section.getByRole('status').filter({hasText:'В окне больше 5000 карт'})).toBeVisible();await expect(result(page)).toHaveCount(0);

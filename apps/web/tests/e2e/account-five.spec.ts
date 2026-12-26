@@ -11,6 +11,7 @@ import {buildApp} from '../../../api/src/app';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
 import {RosterCatalogueService} from '../../../api/src/modules/upcoming/catalogue-service';
+import {syntheticRoleReport} from '../../../../tests/helpers/account-role-report';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string;
 const original=RosterCatalogueService.prototype.prepareTournamentTeam;
 const fixture=syntheticCatalogue();
@@ -19,6 +20,10 @@ test.setTimeout(150000);
 test.beforeAll(async()=>{
  process.env.NODE_ENV='test'; // Authority writes in this fixture must stay in its isolated DB.
  database=await testDatabase();password=randomBytes(24).toString('base64url');
+ const betaReport=syntheticRoleReport(fixture.players.slice(6,11).map(p=>String(p.account_id))),body=JSON.stringify(betaReport);
+ await sql`INSERT INTO preparation_authority.account_role_jobs(accounts,report_text,report_sha256,checked_at,expires_at)
+  VALUES(${JSON.stringify(betaReport.players.map(p=>p.accountId).sort())}::jsonb,${body},encode(sha256(convert_to(${body},'UTF8')),'hex'),
+   ${betaReport.checkedAt},${betaReport.checkedAt}::timestamptz+interval '1 hour')`.execute(database.db);
  await new AuthService(database.db).provision('synthetic-account-five-ui',password);
  // Synthetic map evidence only. Numeric lookup, save, resolve and role writes use the real API/database.
  RosterCatalogueService.prototype.prepareTournamentTeam=async function(...args){
@@ -45,10 +50,10 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
  const roleHintGate=new Promise<void>(resolve=>{releaseRoleHints=resolve;});
  await page.route('**/catalogue/account-role-suggestions',async route=>{
   const alpha=route.request().url().includes('/74001/');
+  if(!alpha)return route.continue(); // Real API reads the synthetic shared report.
   if(alpha)await roleHintGate;
-  const {revision}=route.request().postDataJSON(),at=new Date().toISOString(),offset=alpha?0:6;
-  await route.fulfill({json:{revision,policy:'account-role-frequency-v1',checkedAt:at,fromAt:new Date(Date.now()-60*86400000).toISOString(),windowDays:60,maxMaps:20,source:'stratz_map_position',basis:'provider_estimate',status:'ready',reason:null,availableMaps:3,sampledMaps:3,
-   players:fixture.players.slice(offset,offset+5).map((p,i)=>{const rolePos=alpha&&i<2?2-i:i+1;return {accountId:String(p.account_id),rolePos,scope:'exact_five',n:3,topCount:3,distribution:Array.from({length:5},(_,k)=>k===rolePos-1?3:0),evidence:[],reasons:[]};})}});
+  const {revision}=route.request().postDataJSON();
+  await route.fulfill({json:syntheticRoleReport(fixture.players.slice(0,5).map(p=>String(p.account_id)),revision,new Date().toISOString(),[2,1,3,4,5])});
  });
  await page.route('**/teams/74001/catalogue/account-five-history',route=>{
   if(historyFails)return route.fulfill({status:503,json:{error:{message:'Синтетический архив недоступен.'}}});
@@ -109,21 +114,43 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
  await page.goto('/upcoming');await page.getByRole('button',{name:'Выбрать',exact:true}).click();
  const panels=page.getByRole('region',{name:'Сохранённая пятёрка по картам',exact:true});await expect(panels).toHaveCount(2);
  // Owner roles saved in preparation must fill the match without another confirmation.
+ await expect(panels.first()).toContainText('Сохранённая пятёрка и роли применены.');
  await expect(page.getByRole('article',{name:'Выбранный состав A'})).toContainText('Synthetic');
  await expect(page.getByRole('article',{name:'Выбранный состав A'})).not.toContainText('Synthetic obsolete');
  for(const [index,panel] of (await panels.all()).entries()){
-  const use=panel.getByRole('button',{name:'Подтвердить роли и использовать пятёрку',exact:true});
   const selects=panel.getByRole('combobox');await expect(selects).toHaveCount(5);
   if(index===0){
    await expect(panel).toContainText('Сохранённая пятёрка и роли применены.');
    for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));
    continue;
   }
-  else{await expect(panel).toContainText('Основные роли подставлены по частоте игр');await expect(use).toBeEnabled();for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));}
-  await use.click();await expect(panel).toContainText('Сохранённая пятёрка и роли применены.');await expect(panel).toContainText('редакция 2');
+  await expect(panel).toContainText('Роли применены автоматически по частоте pro-игр');
+  for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));
+  await expect(panel).toContainText('редакция 1');
  }
- await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();
+ await expect(page.getByText('Пятёрки готовы для сравнения без подтверждения.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Подтвердить пятёрки и роли',exact:true})).toHaveAttribute('aria-pressed','false');
+ expect(roleWrites).toBe(1); // Alpha owner save only. Beta automatic roles do not forge owner confirmation.
+ const betaDecisions=(await sql<{selection:{roles?:unknown}}> `SELECT selection FROM preparation_authority.account_five_selections WHERE provider_team_id='74002'`.execute(database.db)).rows;
+ expect(betaDecisions).toHaveLength(1);expect(betaDecisions[0]!.selection.roles).toBeUndefined();
+ await expect(page.getByRole('button',{name:'Сравнить выбранные пятёрки',exact:true})).toBeEnabled();
  for(const slot of ['A','B'])await expect(page.getByRole('article',{name:'Выбранный состав '+slot})).toContainText('Synthetic');
+ // A delayed estimated-role response also preserves manual selection, without owner writes.
+ const betaPath='**/teams/74002/catalogue/resolve-account-five';
+ let releaseBeta!:()=>void,betaStarted!:()=>void;
+ const betaDelayed=new Promise<void>(r=>{releaseBeta=r;}),betaCaptured=new Promise<void>(r=>{betaStarted=r;});
+ await page.route(betaPath,async route=>{const response=await route.fetch();betaStarted();await betaDelayed;await route.fulfill({response});});
+ await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();await betaCaptured;
+ await expect(panels.first()).toContainText('Сохранённая пятёрка и роли применены.');
+ await page.getByText('Выбрать игроков для анализа одной карты',{exact:true}).click();
+ const betaPicker=page.getByRole('region',{name:'B: игрок 1',exact:true});
+ await betaPicker.getByRole('searchbox').fill('Synthetic Player 8');await betaPicker.getByRole('searchbox').press('Enter');
+ await betaPicker.locator('button[data-catalog-id]').first().click();releaseBeta();
+ await expect(panels.nth(1).getByText('Подготавливаем сохранённую пятёрку…',{exact:true})).not.toBeVisible();
+ await expect(page.getByRole('article',{name:'Выбранный состав B'})).toContainText('Выбрано 1 / 5');
+ expect(roleWrites).toBe(1);await page.unroute(betaPath);
+ await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ await expect(panels.nth(1)).toContainText('Роли применены автоматически по частоте pro-игр');
  // A role swap must go to the account-based revision, without writing the legacy template.
  await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');
  const confirm=page.getByRole('button',{name:'Подтвердить пятёрки и роли',exact:true});await expect(confirm).toBeEnabled();await confirm.click();

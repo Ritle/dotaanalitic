@@ -1,5 +1,7 @@
 import {z} from 'zod';
 import {CatalogIdSchema,Steam32Schema} from '@dota/contracts';
+import {AccountRoleReportSchema} from './account-role-contract.js';
+import {automaticAccountRoles} from './account-role-application.js';
 const sha=z.string().regex(/^[a-f0-9]{64}$/);
 const roles=z.array(z.object({accountId:Steam32Schema,rolePos:z.number().int().min(1).max(5)}).strict()).length(5)
  .refine(rows=>new Set(rows.map(p=>p.accountId)).size===5&&new Set(rows.map(p=>p.rolePos)).size===5);
@@ -19,8 +21,14 @@ export const AccountFiveSchema=z.object({revision:z.number().int().positive(),to
 export type AccountFive=z.infer<typeof AccountFiveSchema>;
 export const AccountFiveStateSchema=z.object({current:AccountFiveSchema.nullable()}).strict();
 export const AccountFiveResolveSchema=z.object({revision:z.number().int().positive()}).strict();
+export const AccountFivePrepareSchema=AccountFiveResolveSchema.extend({automaticRoles:z.literal(true).optional()});
 export const ResolvedAccountFiveSchema=z.object({revision:z.number().int().positive(),teamId:CatalogIdSchema,teamName:z.string(),recordedAt:z.iso.datetime(),
  roles:roles.optional(),
+ automaticRoleReport:AccountRoleReportSchema.optional(),
  players:z.array(z.object({playerId:CatalogIdSchema,accountId:Steam32Schema,name:z.string()}).strict()).length(5)
- .refine(rows=>new Set(rows.map(p=>p.playerId)).size===5&&new Set(rows.map(p=>p.accountId)).size===5)}).strict();
+ .refine(rows=>new Set(rows.map(p=>p.playerId)).size===5&&new Set(rows.map(p=>p.accountId)).size===5)}).strict().refine(value=>{
+ if(!value.automaticRoleReport)return true;
+ const automatic=automaticAccountRoles(value.players.map(p=>p.accountId),value.revision,value.automaticRoleReport);
+ return !!automatic&&!!value.roles&&automatic.every(p=>value.roles!.some(r=>r.accountId===p.accountId&&r.rolePos===p.rolePos));
+});
 export type ResolvedAccountFive=z.infer<typeof ResolvedAccountFiveSchema>;

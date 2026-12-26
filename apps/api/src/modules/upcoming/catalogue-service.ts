@@ -2,6 +2,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {accountFiveHistory,readFiveParticipation} from './account-five-history.js';
 import type {AccountRoleService} from './account-role-service.js';
 import {readSharedAccountRoles} from './account-role-shared.js';
+import {automaticAccountRoles} from './account-role-application.js';
 import {AccountFiveConflict} from './account-five-store.js';
 import {AccountFiveSchema,AccountFiveWriteSchema,ResolvedAccountFiveSchema,type AccountFiveWrite,type AccountFiveRolesWrite} from './account-five-contract.js';
 import {readAccountFive,replayAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from './account-five-store.js';
@@ -56,6 +57,7 @@ function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:Pick<Hist
 function requireOwnerReview(binding:RosterCatalogueBinding|null,sha:string){
  if(binding&&(binding.source.selectionBasis||binding.source.rosterSha256!==sha))binding.usable=false;
 }
+export class AccountRolesUnavailable extends Error{}
 export class RosterCatalogueService{
  readonly repository:RosterCatalogueRepository;
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
@@ -67,9 +69,15 @@ export class RosterCatalogueService{
   private readonly accountRoles?:AccountRoleService){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
- async resolveAccountFive(scope:TournamentTeam,revision:number){
+ async resolveAccountFive(scope:TournamentTeam,revision:number,automaticRoles=false){
   const {current}=await this.accountFive(scope);
   if(!current||current.revision!==revision)throw new RosterCatalogueError('conflict');
+  // Only an explicitly opted-in current preparation can use provider-estimated roles.
+  // Old clients and historical owner snapshots keep their original response semantics.
+  const automaticRoleReport=automaticRoles&&!current.roles
+   ?await withAccountFiveAuthority(this.db,db=>readSharedAccountRoles(db,current)):null;
+  const roles=current.roles??(automaticRoleReport?automaticAccountRoles(current.players.map(p=>p.accountId),revision,automaticRoleReport):null);
+  if(automaticRoles&&!roles)throw new AccountRolesUnavailable();
   const {opponents}=await this.context(scope),name=opponents.find(t=>t.providerTeamId===scope.teamId)?.name;
   if(!name)throw new RosterCatalogueError('source_unavailable');
   const provisioner=new IdentityProvisioner(this.db),selected:Parameters<typeof prepareRosterReviews>[2]=[],profiles:CatalogueObservation[]=[];
@@ -81,16 +89,27 @@ export class RosterCatalogueService{
   }
   const registry=selected.some(p=>!p.localPlayerId&&!p.profileSha256)?await this.source('registry'):null;
   const reviews=prepareRosterReviews(registry,null,selected,profiles,new Date().toISOString()),appliedRows:Awaited<ReturnType<IdentityProvisioner['preview']>>['rows']=[];
-  for(const review of reviews){const plan=await provisioner.preview(review);
+  for(const review of reviews)for(let attempt=0;attempt<3;attempt++){
+   const plan=await provisioner.preview(review);
    if(plan.status==='blocked')throw new RosterCatalogueError('conflict');
-   try{appliedRows.push(...(await provisioner.apply(review,plan.fingerprint)).planAfter.rows);}
-   catch(e){if(e instanceof IdentityProvisionError)throw new RosterCatalogueError('conflict');throw e;}
+   try{appliedRows.push(...(await provisioner.apply(review,plan.fingerprint)).planAfter.rows);break;}
+   catch(e){
+    // Both sides may provision simultaneously. Revalidate identical source evidence,
+    // but never retry identity conflicts or weaken the provisioner's fingerprint check.
+    if(e instanceof IdentityProvisionError&&e.code==='identity_plan_stale'&&attempt<2)continue;
+    if(e instanceof IdentityProvisionError)throw new RosterCatalogueError('conflict');throw e;
+   }
   }
   const players=current.players.map(p=>{const playerId=selected.find(r=>r.accountId===p.accountId)?.localPlayerId??appliedRows.find(r=>r.accountId===p.accountId)?.playerId;
    if(!playerId)throw new RosterCatalogueError('source_unavailable');return {accountId:p.accountId,playerId,name:p.name};});
-  if((await this.accountFive(scope)).current?.revision!==revision)throw new RosterCatalogueError('conflict');
   const team=await this.repository.pandaTeam(scope.teamId,name,{fetchedAt:current.recordedAt,payloadSha256:current.rosterSha256});
-  return ResolvedAccountFiveSchema.parse({revision,teamId:team.id,teamName:team.name,recordedAt:current.recordedAt,players,roles:current.roles});
+  if(automaticRoleReport){
+   const latest=await withAccountFiveAuthority(this.db,db=>readSharedAccountRoles(db,current));
+   if(JSON.stringify(latest)!==JSON.stringify(automaticRoleReport))throw new RosterCatalogueError('conflict');
+  }
+  if((await this.accountFive(scope)).current?.revision!==revision)throw new RosterCatalogueError('conflict');
+  return ResolvedAccountFiveSchema.parse({revision,teamId:team.id,teamName:team.name,recordedAt:current.recordedAt,players,
+   ...(roles?{roles}:{}),...(automaticRoleReport?{automaticRoleReport}:{})});
  }
  async confirmAccountFiveRoles(scope:TournamentTeam,input:AccountFiveRolesWrite){
   return {current:await withAccountFiveAuthority(this.db,db=>saveAccountFiveRoles(db,scope,input))};

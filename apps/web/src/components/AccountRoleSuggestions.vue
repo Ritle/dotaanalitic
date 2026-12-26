@@ -6,7 +6,7 @@ import {suggestedAccountRoles} from '../account-role-suggestions';
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 const props=defineProps<{path:string;current:AccountFive;assignments:Record<string,number>;edited:boolean;disabled?:boolean}>();
-const emit=defineEmits<{suggest:[roles:Record<string,number>]}>();
+const emit=defineEmits<{suggest:[roles:Record<string,number>,report:AccountRoleReport]}>();
 const report=ref<AccountRoleReport|null>(null),loading=ref(false),error=ref(''),applied=ref(false);
 const controller=new AbortController();onBeforeUnmount(()=>controller.abort());
 const names=['Carry','Mid','Offlane','SemiSupport','Hard Support'];
@@ -19,7 +19,7 @@ async function load(){
   if(result.revision!==revision||result.players.some(p=>!props.current.players.some(k=>k.accountId===p.accountId)))throw Error('Состав изменился. Перечитайте пятёрку.');
   report.value=result;
   const roles=suggestedAccountRoles(props.current,result,props.assignments,props.edited);
-  if(roles&&!props.disabled){emit('suggest',roles);applied.value=true;}
+  if(roles&&!props.disabled){emit('suggest',roles,result);applied.value=true;}
  }catch{if(!controller.signal.aborted)error.value='Подсказки ролей недоступны или состав изменился. Роли можно назначить вручную.';}
  finally{loading.value=false;}
 }
@@ -29,7 +29,7 @@ onMounted(load);
  <aside aria-label="Роли по частоте игр" class="role-suggestions">
   <p v-if="loading" role="status">Определяем основные роли по недавним pro-картам…</p>
   <template v-if="report">
-   <p v-if="applied" role="status">Основные роли подставлены по частоте игр. Проверьте и сохраните их.</p>
+   <p v-if="applied" role="status">Основные роли определены по частоте игр. При необходимости их можно исправить.</p>
    <p v-if="report.status==='unavailable'">Недостаточно доступных позиционных данных. Это не означает отсутствие опыта игроков.</p>
    <ul v-else>
     <li v-for="p in report.players" :key="p.accountId">

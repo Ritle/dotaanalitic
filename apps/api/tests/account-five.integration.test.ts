@@ -1,6 +1,6 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {afterAll,beforeAll,expect,test,vi} from 'vitest';
-import {sql} from '@dota/db';
+import {sql,IdentityProvisioner,IdentityProvisionError} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {syntheticCatalogue} from '../../../tests/helpers/roster-catalogue';
 import {syntheticRosters,syntheticSchedule,scheduleToken} from '../../../tests/helpers/upcoming';
@@ -16,6 +16,8 @@ import type {RosterCataloguePrepared} from '@dota/contracts';
 import {GeneralLineups} from '../src/modules/lineup-sync/general';
 import {AccountRoleService} from '../src/modules/upcoming/account-role-service';
 import {accountRoleFrequency} from '../src/modules/upcoming/account-role-contract';
+import {syntheticRoleReport} from '../../../tests/helpers/account-role-report';
+import * as sharedRoles from '../src/modules/upcoming/account-role-shared';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,rosterSha:string;
 const fixture=syntheticCatalogue(),scope={tournamentId:'71001',teamId:'74001'},base='/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/';
 const at=new Date().toISOString(),started=new Date(Date.now()-86400000).toISOString(),mapSha='b'.repeat(64);
@@ -98,11 +100,32 @@ test('HTTP save and resolve use five numeric participants, preserve provider lin
   const count=fixture.calls.length;
   expect((await post('select-account-five',body)).json()).toEqual(saved.json());
   expect(fixture.calls).toHaveLength(count); // Replay cannot request a new source.
-  const resolved=await post('resolve-account-five',{revision:1});expect(resolved.statusCode,resolved.body).toBe(200);
+  const stalePlan=vi.spyOn(IdentityProvisioner.prototype,'apply').mockRejectedValueOnce(new IdentityProvisionError('identity_plan_stale'));
+  const resolved=await post('resolve-account-five',{revision:1});stalePlan.mockRestore();expect(resolved.statusCode,resolved.body).toBe(200);
   expect(new Set(resolved.json().players.map((p:{playerId:string})=>p.playerId)).size).toBe(5);
   expect(resolved.json().players.map((p:{accountId:string})=>p.accountId)).toEqual(players.map(p=>p.accountId));
   expect((await post('resolve-account-five',{revision:2})).statusCode).toBe(409);
   const roles=players.map((p,i)=>({accountId:p.accountId,rolePos:i+1}));
+  const report=syntheticRoleReport(players.map(p=>p.accountId)),accounts=JSON.stringify(players.map(p=>p.accountId).sort());
+  const reportText=JSON.stringify(report);
+  const ownerBefore=await readAccountFive(database.db,scope),callsBefore=fixture.calls.length;
+  // Missing/stale estimates must not provision identities or fall back to another source.
+  expect((await post('resolve-account-five',{revision:1,automaticRoles:true})).statusCode).toBe(503);
+  expect(fixture.calls).toHaveLength(callsBefore);
+  await sql`INSERT INTO preparation_authority.account_role_jobs(accounts,report_text,report_sha256,checked_at,expires_at)
+   VALUES(${accounts}::jsonb,${reportText},encode(sha256(convert_to(${reportText},'UTF8')),'hex'),${report.checkedAt},${report.checkedAt}::timestamptz+interval '1 hour')`.execute(database.db);
+  const automatic=await post('resolve-account-five',{revision:1,automaticRoles:true});
+  expect(automatic.statusCode,automatic.body).toBe(200);
+  expect(automatic.json()).toMatchObject({revision:1,roles,automaticRoleReport:report});
+  expect(await readAccountFive(database.db,scope)).toEqual(ownerBefore);
+  expect((await post('resolve-account-five',{revision:1})).json().roles).toBeUndefined();
+  const changing=vi.spyOn(sharedRoles,'readSharedAccountRoles').mockResolvedValueOnce(report).mockResolvedValueOnce({...report,reason:'shared_stale',status:'unavailable'});
+  try{expect((await post('resolve-account-five',{revision:1,automaticRoles:true})).statusCode).toBe(409);}finally{changing.mockRestore();}
+  const stale=syntheticRoleReport(players.map(p=>p.accountId),1,new Date(Date.now()-7200000).toISOString()),staleText=JSON.stringify(stale);
+  await sql`UPDATE preparation_authority.account_role_jobs SET report_text=${staleText},report_sha256=encode(sha256(convert_to(${staleText},'UTF8')),'hex'),
+   checked_at=${stale.checkedAt},expires_at=${stale.checkedAt}::timestamptz+interval '1 hour' WHERE accounts=${accounts}::jsonb`.execute(database.db);
+  expect((await post('resolve-account-five',{revision:1,automaticRoles:true})).statusCode).toBe(503);
+  expect(await readAccountFive(database.db,scope)).toEqual(ownerBefore);
   const roleRequest={requestId:randomUUID(),expectedRevision:1,roles,confirmedByOwner:true};
   expect(AccountFiveRolesWriteSchema.safeParse({...roleRequest,roles:roles.map(p=>({...p,rolePos:1}))}).success).toBe(false);
   expect((await post('account-five-roles',{...roleRequest,roles:roles.map((p,i)=>i===0?{...p,accountId:'1999'}:p)})).statusCode).toBe(409);
@@ -112,6 +135,10 @@ test('HTTP save and resolve use five numeric participants, preserve provider lin
   expect((await post('account-five-roles',{...roleRequest,requestId:randomUUID()})).statusCode).toBe(409);
   expect((await post('resolve-account-five',{revision:1})).statusCode).toBe(409);
   expect((await post('resolve-account-five',{revision:2})).json()).toMatchObject({revision:2,roles});
+  const ownerResolved=await post('resolve-account-five',{revision:2,automaticRoles:true});
+  expect(ownerResolved.statusCode,ownerResolved.body).toBe(200);
+  expect(ownerResolved.json()).toMatchObject({revision:2,roles});
+  expect(ownerResolved.json().automaticRoleReport).toBeUndefined(); // Owner decision wins even over expired shared estimates.
   expect((await post('account-five',{})).json()).toEqual(roleSave.json());
   for(const table of ['provider_player_links','expected_roster_catalogue_bindings','owner_lineup_templates'])
    expect((await sql.raw('SELECT * FROM '+table).execute(database.db)).rows).toHaveLength(0);
@@ -126,6 +153,19 @@ test('updating the same numeric five retains roles; a replacement requires new r
  expect((await saveAccountFive(database.db,scoped,input(2),{...snapshot,players:[...snapshot.players].reverse()})).roles).toEqual(roles);
  const next={...snapshot,map:{...snapshot.map,id:'910002'},players:snapshot.players.map((p,i)=>i===0?{...p,accountId:'1999'}:p)};
  expect((await saveAccountFive(database.db,scoped,{...input(3),mapId:'910002'},next)).roles).toBeUndefined();
+});
+
+test('provision retries are bounded and real identity conflicts never retry',async()=>{
+ const beta={tournamentId:scope.tournamentId,teamId:'74002'},betaPlayers=fixture.players.slice(6,11).map(p=>({...players[0]!,accountId:String(p.account_id),name:p.name}));
+ await saveAccountFive(database.db,beta,input(),{...selection(beta),players:betaPlayers});
+ for(const [code,calls] of [['identity_provision_conflict',1],['identity_plan_stale',3]] as const){
+  const apply=vi.spyOn(IdentityProvisioner.prototype,'apply').mockRejectedValue(new IdentityProvisionError(code));
+  try{
+   const response=await app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71001/teams/74002/catalogue/resolve-account-five',headers:headers(),payload:{revision:1}});
+   expect(response.statusCode).toBe(409);expect(apply).toHaveBeenCalledTimes(calls);
+  }finally{apply.mockRestore();}
+ }
+ expect((await readAccountFive(database.db,beta))?.revision).toBe(1);
 });
 
 test('missing shared authority never falls back to local storage outside tests',async()=>{
