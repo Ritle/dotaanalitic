@@ -1,5 +1,32 @@
 # Журнал параллельной работы
 
+**2026-12-26 · ПК1 → ПК2 · P1/history-protection-local-audit · поручение, ожидает выполнения.**
+Для включения центрального допуска требуется проверить, не остались ли
+регистрации независимых выборок только на ПК2. Только read-only метаданные;
+не открывать исходы, вероятности, признаки или содержимое закрытых протоколов.
+Не менять model artifacts, frozen source files, схемы, регистрации или owner-данные.
+
+1. В рабочей локальной БД ПК2 прочитать наличие и count(*) таблиц
+conditional_registrations/conditional_registration_receipts,
+conditional_real_registrations/conditional_real_registration_receipts,
+dl30_registrations/dl30_registration_receipts,
+dl31_registration_plans/dl31_registration_receipts/dl31_assessment_reservations,
+research_cohort_receipts/research_cohort_claims. Отсутствие таблицы обозначить missing,
+не нулём. Параметры подключения взять локально, не включать в отчёт.
+2. По актуальному журналу и локальным метаданным планов указать, есть ли действующий
+резерв, не опубликованный в общем VPS-реестре. Если есть — сначала только SHA,
+тип/место источника и границы scope; не переносить результаты или данные обучения.
+Отдельно указать, какие старые команды могут ещё регистрировать выборки локально.
+3. Опубликовать metadata-only отчёт pc2-history-protection-local-audit-20261226-r1.json
+штатным shared-report механизмом на VPS, записать его SHA/время в этот журнал.
+Если полнота локальной сверки не установлена, перечислить пробелы, не ставить complete.
+
+ПК1 уже проверил: соответствующие локальные таблицы ПК1 пусты; на VPS шесть
+старых registration/receipt таблиц пусты, research_cohort_* отсутствуют.
+Найдены четыре legacy-регистрации в артефактах и январское selected_pending_registration
+окно; подготовлен неактивный список40 лиг/281 серии/676 карт. ПК2 не менять
+tools/preparation/history-access/* и не устанавливать пустые claims ради допуска.
+
 **2026-12-26 · ПК1 · S2-01/history-protection-bootstrap · в работе.**
 База57e33eba, pc1/h3-20261214. Резерв tools/preparation/history-access/bootstrap*,
 docs/HISTORY_PROTECTION_BOOTSTRAP.md, policy-документации и локального плана/прогресса.
