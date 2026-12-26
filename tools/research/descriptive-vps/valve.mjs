@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {isDeepStrictEqual} from 'node:util';
 import {sql} from '../../../packages/db/dist/index.js';
 import {assertDestination,digest} from './store.mjs';
+import {valveAdmission} from './reviewed-valve.mjs';
 const {z}=createRequire(new URL('../../../apps/worker/package.json',import.meta.url))('zod');
 const sha=z.string().regex(/^[0-9a-f]{64}$/),time=z.iso.datetime();
 const id=z.union([z.number().int().positive().safe(),z.string().regex(/^[1-9]\d{0,18}$/)])
@@ -19,7 +20,7 @@ function observation(input,endpoint,now){
 }
 export function validateValveBatch(input,now=new Date().toISOString()){
  time.parse(now);
- const b=z.object({format:z.literal('descriptive-valve-batch-v1'),leagueId:id,
+ const b=z.object({format:z.literal('descriptive-valve-batch-v1'),leagueId:id,valveReview:sha.optional(),
   archive:z.object({rawBody:z.string().max(16777216),sha256:sha}).strict(),
   finalPage:z.object({status:z.literal('captured'),endpoint:z.string(),fetchedAt:time,payloadSha256:sha,rawBody:raw}).passthrough(),
   leagues:z.unknown(),heroes:z.unknown()}).strict().parse(input);
@@ -28,7 +29,9 @@ export function validateValveBatch(input,now=new Date().toISOString()){
   receipt:z.object({kind:z.literal('map'),url:z.string(),fetchedAt:time,httpStatus:z.literal(200),error:z.null(),bodySha256:sha}).passthrough(),
   rawBody:raw}).strict()).min(1).max(1000)}).strict().parse(JSON.parse(b.archive.rawBody));
  const leagues=z.array(z.object({leagueid:id,tier:z.string().nullable()})).parse(observation(b.leagues,'/leagues',now));
- assert(leagues.filter(l=>l.leagueid===b.leagueId&&['premium','professional'].includes(l.tier)).length===1,'league_not_pro');
+ assert.equal(new Set(leagues.map(l=>l.leagueid)).size,leagues.length,'duplicate_league');
+ const league=leagues.find(l=>l.leagueid===b.leagueId),review=valveAdmission(b,league,source.items,now);
+ assert(league&&(['premium','professional'].includes(league.tier)||review),'league_not_pro');
  const heroes=z.array(z.object({id:int})).parse(observation(b.heroes,'/heroes',now)).map(h=>h.id);
  assert.equal(new Set(heroes).size,heroes.length,'duplicate_hero_catalogue');
  const page=b.finalPage;
@@ -36,14 +39,16 @@ export function validateValveBatch(input,now=new Date().toISOString()){
  assert.equal(digest(page.rawBody),page.payloadSha256,'summary_digest');
  assert(Date.parse(page.fetchedAt)<=Date.parse(now),'future_summary');
  const summaries=z.array(z.object({match_id:id,leagueid:id,start_time:int,duration:int,radiant_win:z.boolean(),
-  radiant_team_id:id,dire_team_id:id})).min(1).max(10000).parse(JSON.parse(page.rawBody));
+  radiant_team_id:id,dire_team_id:id})).min(review?0:1).max(10000).parse(JSON.parse(page.rawBody));
  assert(summaries.every(m=>m.leagueid===b.leagueId),'summary_league');
  const index=new Map(summaries.map(m=>[m.match_id,m]));assert.equal(index.size,summaries.length,'duplicate_summary');
  const maps=source.items.map(({receipt:r,rawBody})=>{
   assert.equal(digest(rawBody),r.bodySha256,'map_digest');
+  const original=JSON.parse(rawBody);
+  assert(original&&typeof original==='object'&&!Array.isArray(original)&&original.synthetic!==true&&!('_fixture' in original),'synthetic_or_invalid_source');
   const m=z.object({match_id:id,start_time:int,duration:int,lobby_type:z.literal(1),match_outcome:z.union([z.literal(2),z.literal(3)]),
    tourney:z.object({league_id:id,radiant_team_id:id,dire_team_id:id}),
-   players:z.array(z.object({account_id:account,hero_id:int,player_slot:slot,team_number:z.union([z.literal(0),z.literal(1)])})).length(10)}).parse(JSON.parse(rawBody));
+   players:z.array(z.object({account_id:account,hero_id:int,player_slot:slot,team_number:z.union([z.literal(0),z.literal(1)])})).length(10)}).parse(original);
   assert.equal(r.url,'https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id='+b.leagueId+'&match_id='+m.match_id,'map_url');
   assert.equal(m.tourney.league_id,b.leagueId,'map_league');
   assert.notEqual(m.tourney.radiant_team_id,m.tourney.dire_team_id,'same_team');
@@ -51,7 +56,10 @@ export function validateValveBatch(input,now=new Date().toISOString()){
   assert(new Set(m.players.map(p=>p.player_slot)).size===10&&new Set(m.players.map(p=>p.account_id)).size===10
    &&new Set(m.players.map(p=>p.hero_id)).size===10,'duplicate_participant');
   assert(m.players.every(p=>heroes.includes(p.hero_id)&&p.team_number===(p.player_slot<128?0:1)),'hero_or_side');
-  const s=index.get(m.match_id);
+  const approved=review?.maps.find(x=>x.id===m.match_id);
+  // A conflicting provider row is never replaced by the reviewed fallback.
+  const s=index.get(m.match_id)??(approved?{start_time:Date.parse(approved.startedAt)/1000,duration:approved.duration,
+   radiant_team_id:approved.radiantTeamId,dire_team_id:approved.direTeamId,radiant_win:approved.radiantWin}:null);
   assert(s&&s.start_time===m.start_time&&s.duration===m.duration&&s.radiant_team_id===m.tourney.radiant_team_id
    &&s.dire_team_id===m.tourney.dire_team_id&&s.radiant_win===(m.match_outcome===2),'provider_conflict');
   assert((m.start_time+m.duration)*1000<Date.parse(page.fetchedAt),'summary_clock');
@@ -60,10 +68,13 @@ export function validateValveBatch(input,now=new Date().toISOString()){
    fetchedAt:r.fetchedAt,url:r.url,rawBody,payloadSha256:r.bodySha256};
  });
  assert.equal(new Set(maps.map(m=>m.id)).size,maps.length,'duplicate_map');
- return {maps,leagueId:b.leagueId,summaryMaps:summaries.length};
+ return {maps,leagueId:b.leagueId,summaryMaps:summaries.length,
+  eligibility:review?{kind:'reviewed-valve',reviewSha256:b.valveReview,providerTier:league.tier,review}:null};
 }
 export async function importValveBatch(db,input,{now=new Date().toISOString()}={}){
- const batch=validateValveBatch(input,now),text=JSON.stringify(input),sha256=digest(text);
+ const batch=validateValveBatch(input,now);
+ // Freeze the server-side review alongside the original provider responses.
+ const text=JSON.stringify(batch.eligibility?{...input,eligibility:batch.eligibility}:input),sha256=digest(text);
  await assertDestination(db);
  return db.transaction().execute(async tx=>{
   // Serialize with the existing shared-map feed. Patch worker only edits evidence.
@@ -91,6 +102,7 @@ export async function importValveBatch(db,input,{now=new Date().toISOString()}={
    assert(r.fetched_at.toISOString()===m.fetchedAt&&r.payload_sha256===m.payloadSha256&&r.source_url===m.url&&r.raw_body===m.rawBody,'receipt_conflict:'+m.id);
   }
   return {format:'descriptive-valve-import-v1',checkedAt:now,sha256,leagueId:batch.leagueId,sourceMaps:batch.maps.length,
-   summaryMaps:batch.summaryMaps,imported,existing,providerRequests:0,workingHistoryChanged:false,researchChanged:false};
+   summaryMaps:batch.summaryMaps,imported,existing,providerRequests:0,workingHistoryChanged:false,researchChanged:false,
+   ...(batch.eligibility?{valveReview:batch.eligibility.reviewSha256,providerTier:batch.eligibility.providerTier}:{})};
  });
 }

@@ -1,0 +1,380 @@
+[
+  {
+    "format": "reviewed-valve-admission-v1",
+    "scope": "descriptive-only",
+    "reviewer": "PC1 Codex",
+    "reviewedAt": "2026-12-25T22:34:35.121Z",
+    "leagueId": "20277",
+    "providerTier": "excluded",
+    "event": "EPL World Series: Southeast Asia Season 21",
+    "provenanceSha256": "2f49b71a75a0da32cd0acf33ebc77250e67e3d1a6830d5d4efd95b67bf6ebca7",
+    "exposureSha256": "0f3e6e12a5fbe23f45fcdf9ca69fb2c31e45df551e7ef51fc67ffa9f3b8c0cbd",
+    "resultBasis": "Valve completed map protocols with corroborating whole-meeting scores from external publishers; publisher data-feed independence is not established.",
+    "meetings": [
+      {
+        "date": "2026-12-12",
+        "team": "Cloud Rising",
+        "opponent": "Team Nemesis Academy",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1178258",
+          "1178266"
+        ],
+        "mapIds": [
+          "9136657553",
+          "9136754453"
+        ],
+        "eventSource": "https://dotascore.org/matches/team-nemesis-academy-vs-cloud-rising-epl-world-series-southeast-asia-season-21-2026-12-12-5306",
+        "binding": "dated_meeting_page_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 2,
+        "opponentWins": 0,
+        "resultSource": {
+          "url": "https://dotascore.org/matches/team-nemesis-academy-vs-cloud-rising-epl-world-series-southeast-asia-season-21-2026-12-12-5306",
+          "fetchedAt": "2026-12-25T22:32:24.716Z",
+          "payloadSha256": "134a2e8a1e841793bab28b256f212f32e500fd7c91fd3ce95736ca8bbc87a11a"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      },
+      {
+        "date": "2026-12-16",
+        "team": "Cloud Rising",
+        "opponent": "Yangon Galacticos",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1179503",
+          "1179510",
+          "1179520"
+        ],
+        "mapIds": [
+          "9147118730",
+          "9147215511",
+          "9147312204"
+        ],
+        "eventSource": "https://dotascore.org/matches/yangon-galacticos-vs-cloud-rising-epl-world-series-southeast-asia-season-21-2026-12-16-5321",
+        "binding": "dated_meeting_page_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 2,
+        "opponentWins": 1,
+        "resultSource": {
+          "url": "https://dotascore.org/matches/yangon-galacticos-vs-cloud-rising-epl-world-series-southeast-asia-season-21-2026-12-16-5321",
+          "fetchedAt": "2026-12-25T22:32:26.077Z",
+          "payloadSha256": "7e69779a6dd2a2973306571f1894da2d5dd856f4dbcec5116395ede993223286"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      },
+      {
+        "date": "2026-12-17",
+        "team": "Cloud Rising",
+        "opponent": "Direborn Esports",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1179746"
+        ],
+        "mapIds": [
+          "9149286135",
+          "9149352599",
+          "9149447650"
+        ],
+        "eventSource": "https://dotascore.org/matches/cloud-rising-vs-direborn-esports-epl-world-series-southeast-asia-season-21-2026-12-17-5324",
+        "binding": "dated_meeting_page_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 1,
+        "opponentWins": 2,
+        "resultSource": {
+          "url": "https://dotascore.org/matches/cloud-rising-vs-direborn-esports-epl-world-series-southeast-asia-season-21-2026-12-17-5324",
+          "fetchedAt": "2026-12-25T22:32:27.526Z",
+          "payloadSha256": "fb693f98030ced884d09cb45a4bf5b2ea135848ea89ec0f696f81c1f2e9bae1b"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      },
+      {
+        "date": "2026-12-18",
+        "team": "Cloud Rising",
+        "opponent": "Su4 Gaming",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1179992"
+        ],
+        "mapIds": [
+          "9151270447",
+          "9151326918"
+        ],
+        "eventSource": "https://dotascore.org/id/matches/cloud-rising-vs-su4-gaming-epl-world-series-southeast-asia-season-21-2026-12-18-5326",
+        "binding": "dated_meeting_page_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 2,
+        "opponentWins": 0,
+        "resultSource": {
+          "url": "https://dotascore.org/matches/cloud-rising-vs-su4-gaming-epl-world-series-southeast-asia-season-21-2026-12-18-5326",
+          "fetchedAt": "2026-12-25T22:32:29.037Z",
+          "payloadSha256": "43647e62e49734e57f8d07a626fcf6ef393661c172177da864492ec2866a02b1"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      },
+      {
+        "date": "2026-12-21",
+        "team": "Cloud Rising",
+        "opponent": "RyVex Esports",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1180960"
+        ],
+        "mapIds": [
+          "9158654127",
+          "9158703461",
+          "9158765108"
+        ],
+        "eventSource": "https://dotascore.org/matches/cloud-rising-vs-ryvex-esports-epl-world-series-southeast-asia-season-21-2026-12-21-5513",
+        "binding": "dated_meeting_page_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 1,
+        "opponentWins": 2,
+        "resultSource": {
+          "url": "https://dotascore.org/matches/cloud-rising-vs-ryvex-esports-epl-world-series-southeast-asia-season-21-2026-12-21-5513",
+          "fetchedAt": "2026-12-25T22:32:30.668Z",
+          "payloadSha256": "67b61396e529a33a70619a1797ce2885b1819b1a322bef53f78914f104ecb06f"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      },
+      {
+        "date": "2026-12-22",
+        "team": "Cloud Rising",
+        "opponent": "Resp Gaming",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1181187",
+          "1181192"
+        ],
+        "mapIds": [
+          "9160761362",
+          "9160811682",
+          "9160874240"
+        ],
+        "eventSource": "https://dotascore.org/matches/cloud-rising-vs-resp-gaming-epl-world-series-southeast-asia-season-21-2026-12-22-5972",
+        "binding": "dated_meeting_page_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 2,
+        "opponentWins": 1,
+        "resultSource": {
+          "url": "https://dotascore.org/matches/cloud-rising-vs-resp-gaming-epl-world-series-southeast-asia-season-21-2026-12-22-5972",
+          "fetchedAt": "2026-12-25T22:32:32.318Z",
+          "payloadSha256": "7c2eba7f660f5c263f8994c73b2b7fb4a8e67e10585af54a55a383715db6236e"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      },
+      {
+        "date": "2026-12-25",
+        "team": "Cloud Rising",
+        "opponent": "Yangon Galacticos",
+        "bestOf": 3,
+        "valveSeriesIds": [
+          "1181844"
+        ],
+        "mapIds": [
+          "9167006248",
+          "9167074012",
+          "9167140697"
+        ],
+        "eventSource": "https://ensigame.com/tournaments/dota-2/2026-epl-world-series-southeast-asia-season-21-epl-sea",
+        "binding": "dated_playoff_pairing_and_valve_grid",
+        "verifiedMapNumbers": false,
+        "verifiedPandaScoreMeetingId": null,
+        "cloudWins": 1,
+        "opponentWins": 2,
+        "resultSource": {
+          "url": "https://hawk.live/dota-2/matches/epl-world-series-southeast-asia-season-21/yangon-galacticos-vs-cloud-rising-2",
+          "fetchedAt": "2026-12-25T22:32:33.948Z",
+          "payloadSha256": "fafb4e310ea975419cf0c4289704f644f82b95b5c751fb7663618edd703bd86f"
+        },
+        "resultCorroboration": "whole-meeting-score",
+        "individualMapWinnersIndependentlyVerified": false
+      }
+    ],
+    "maps": [
+      {
+        "id": "9136657553",
+        "sourceSha256": "189ebcdbac43ab793ea9bf73ee9c342f3e56194e645e8d9f6a9f93051e119f08",
+        "startedAt": "2026-12-12T04:05:53.000Z",
+        "duration": 1915,
+        "radiantWin": false,
+        "radiantTeamId": "10291949",
+        "direTeamId": "10364158"
+      },
+      {
+        "id": "9136754453",
+        "sourceSha256": "a8ce5ba1465f1433fd315ffaf0d3c91b434d5646a98e638756ef9e7011c106d2",
+        "startedAt": "2026-12-12T05:17:18.000Z",
+        "duration": 2093,
+        "radiantWin": false,
+        "radiantTeamId": "10291949",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9147118730",
+        "sourceSha256": "16a225263fba9ce8f87bc808c90b0b966fe9d3356bb215a781e67693b546d7e0",
+        "startedAt": "2026-12-16T07:27:13.000Z",
+        "duration": 3184,
+        "radiantWin": false,
+        "radiantTeamId": "9546449",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9147215511",
+        "sourceSha256": "b25eed9c90f7e7190c95b6e31f0d4595af744774cbbc64ac736050ef7a28a17e",
+        "startedAt": "2026-12-16T08:47:03.000Z",
+        "duration": 2998,
+        "radiantWin": true,
+        "radiantTeamId": "9546449",
+        "direTeamId": "10364158"
+      },
+      {
+        "id": "9147312204",
+        "sourceSha256": "cf599532344be3273c936908513e209fe5a696caf7c7524072a44e42bb597aa1",
+        "startedAt": "2026-12-16T10:07:15.000Z",
+        "duration": 3369,
+        "radiantWin": false,
+        "radiantTeamId": "9546449",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9149286135",
+        "sourceSha256": "b85f9d3009e2eedcf88f186f8567827bb3e18e0601a17edcc087e93820ebbe5c",
+        "startedAt": "2026-12-17T07:09:38.000Z",
+        "duration": 1829,
+        "radiantWin": true,
+        "radiantTeamId": "10150434",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9149352599",
+        "sourceSha256": "c0fc7060dbb61768fce93142be3a0826f4d9d5b82d984ae840cf42fa73f7ce0c",
+        "startedAt": "2026-12-17T08:10:32.000Z",
+        "duration": 2785,
+        "radiantWin": false,
+        "radiantTeamId": "10150434",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9149447650",
+        "sourceSha256": "6a18c81d8da373c11ee5d689610fd43b80537c23bed6f97c92fb3f153016c271",
+        "startedAt": "2026-12-17T09:33:21.000Z",
+        "duration": 2236,
+        "radiantWin": true,
+        "radiantTeamId": "10150434",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9151270447",
+        "sourceSha256": "e67a3ebdd1520cb96caf11be01df844bd9ac6709a956d0b506ef31c3093ad23c",
+        "startedAt": "2026-12-18T04:09:17.000Z",
+        "duration": 1397,
+        "radiantWin": false,
+        "radiantTeamId": "10363978",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9151326918",
+        "sourceSha256": "aff6a6ce3e9b364d9a62dfadcd089bfc990a8970d49938ed984784c2a2894f4e",
+        "startedAt": "2026-12-18T04:57:39.000Z",
+        "duration": 2034,
+        "radiantWin": true,
+        "radiantTeamId": "9886289",
+        "direTeamId": "10363978"
+      },
+      {
+        "id": "9158654127",
+        "sourceSha256": "f50a58fc7df3028bd2372f8694d11165ee8d2a34d6bc0fdd133c65f433e9a0c0",
+        "startedAt": "2026-12-21T04:15:55.000Z",
+        "duration": 1826,
+        "radiantWin": false,
+        "radiantTeamId": "10340343",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9158703461",
+        "sourceSha256": "9d4e891d382a142334f8353cfd5e8ac9c91a8e9169c0b4bc17c0d1a6aadecd66",
+        "startedAt": "2026-12-21T05:08:46.000Z",
+        "duration": 2223,
+        "radiantWin": true,
+        "radiantTeamId": "10340343",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9158765108",
+        "sourceSha256": "a61737f535b3476b491b61a056b949b3c9e14e75f493e875136be9d322f229c4",
+        "startedAt": "2026-12-21T06:17:01.000Z",
+        "duration": 2512,
+        "radiantWin": true,
+        "radiantTeamId": "10340343",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9160761362",
+        "sourceSha256": "d4c188a9585df73d12b8fbfbd546bc0d630fe50a1358f15a6fea7dfd065e9b09",
+        "startedAt": "2026-12-22T04:18:28.000Z",
+        "duration": 1922,
+        "radiantWin": false,
+        "radiantTeamId": "10340711",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9160811682",
+        "sourceSha256": "0578d1ffda218f8f26ac5611834ac933cd6474c54fe3479884fa8b8303722f4c",
+        "startedAt": "2026-12-22T05:13:23.000Z",
+        "duration": 2633,
+        "radiantWin": true,
+        "radiantTeamId": "10252235",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9160874240",
+        "sourceSha256": "665dc7013d9f28bfa3919d4c06218a21f634e4908087f7f4962c62e7e019af0b",
+        "startedAt": "2026-12-22T06:24:32.000Z",
+        "duration": 1916,
+        "radiantWin": false,
+        "radiantTeamId": "10252235",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9167006248",
+        "sourceSha256": "fcdf21e950d8cee15d60fadf42d6bec47d109b506daef38c21e5a387e672aa01",
+        "startedAt": "2026-12-25T04:13:26.000Z",
+        "duration": 3250,
+        "radiantWin": false,
+        "radiantTeamId": "9546449",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9167074012",
+        "sourceSha256": "b4077ceeafd9e222dc61eda36321e073231e22ba5faacb9bc29819b46f9db9de",
+        "startedAt": "2026-12-25T05:31:09.000Z",
+        "duration": 2641,
+        "radiantWin": true,
+        "radiantTeamId": "9546449",
+        "direTeamId": "9886289"
+      },
+      {
+        "id": "9167140697",
+        "sourceSha256": "57c81ec9b6a5e2cfff7dfac1a5159d8070ffeb7f1f13341cb1431e918be95a96",
+        "startedAt": "2026-12-25T06:40:44.000Z",
+        "duration": 3086,
+        "radiantWin": true,
+        "radiantTeamId": "9546449",
+        "direTeamId": "9886289"
+      }
+    ]
+  }
+]

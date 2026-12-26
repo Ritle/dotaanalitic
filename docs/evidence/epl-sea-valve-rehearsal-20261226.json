@@ -1,0 +1,63 @@
+{
+  "format": "epl-sea-valve-rehearsal-v1",
+  "checkedAt": "2026-12-25T22:39:19.370Z",
+  "batchSha256": "3850571d6cd6e319b540561b4fbb7499ef0e151b3e587b4f794456a928e9264c",
+  "first": {
+    "format": "descriptive-valve-import-v1",
+    "checkedAt": "2026-12-25T22:39:19.370Z",
+    "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+    "leagueId": "20277",
+    "sourceMaps": 19,
+    "summaryMaps": 0,
+    "imported": 19,
+    "existing": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false,
+    "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+    "providerTier": "excluded"
+  },
+  "repeat": {
+    "format": "descriptive-valve-import-v1",
+    "checkedAt": "2026-12-25T22:39:19.370Z",
+    "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+    "leagueId": "20277",
+    "sourceMaps": 19,
+    "summaryMaps": 0,
+    "imported": 0,
+    "existing": 19,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false,
+    "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+    "providerTier": "excluded"
+  },
+  "counts": {
+    "maps": 19,
+    "players": 190,
+    "patches": 0,
+    "historical_clocks": 0,
+    "opendota_receipts": 0
+  },
+  "rejected": [
+    "missing_review",
+    "unknown_review",
+    "client_review",
+    "wrong_league",
+    "partial_meeting",
+    "duplicate_map",
+    "changed_protocol",
+    "changed_outcome",
+    "provider_conflict",
+    "invalid_url",
+    "future_receipt",
+    "stale_summary",
+    "tier_override"
+  ],
+  "undisclosedRejected": true,
+  "canonicalConflictRejected": true,
+  "rollbackVerified": true,
+  "fullReadbackVerified": true,
+  "workingDatabaseChanged": false,
+  "testDatabaseRemoved": true
+}

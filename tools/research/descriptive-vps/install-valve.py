@@ -7,7 +7,8 @@ import shutil
 import subprocess
 import tarfile
 ROOT = Path('/opt/dota-descriptive-history/tools/research/descriptive-vps')
-FILES = {'valve.mjs', 'valve-import.mjs', 'valve-schema.sql', 'feed.mjs', 'install-valve.py'}
+FILES = {'valve.mjs', 'valve-import.mjs', 'valve-schema.sql', 'feed.mjs', 'install-valve.py',
+         'reviewed-valve.mjs', 'reviewed-valve.json'}
 DB = 'dota_descriptive_history'
 def run(args, **kw):
     return subprocess.run(args, check=True, capture_output=True, text=True, **kw).stdout

@@ -28,6 +28,7 @@ test('Valve protocols require complete native slots, catalogue, hashes, clocks a
   m=>m.players[0].account_id=1002,m=>m.players[0].account_id=4294967296,m=>m.players[0].hero_id=2,
   m=>m.players[0].hero_id=99,m=>m.players[0].player_slot=128,m=>m.players[0].team_number=1,
   m=>m.tourney.league_id=3,m=>m.tourney.radiant_team_id=12,m=>m.start_time+=1,
+  m=>m.synthetic=true,m=>m._fixture='synthetic',
  ])assert.throws(()=>validateValveBatch(fixture(change),now));
  for(const change of [b=>b.archive.sha256='f'.repeat(64),b=>b.finalPage.payloadSha256='f'.repeat(64),
   b=>b.leagues.source.payloadSha256='f'.repeat(64),b=>b.finalPage.fetchedAt='2027-01-01T00:00:00.000Z',
@@ -37,6 +38,11 @@ test('Valve protocols require complete native slots, catalogue, hashes, clocks a
  const duplicate=fixture(),archive=JSON.parse(duplicate.archive.rawBody);archive.items.push(archive.items[0]);
  duplicate.archive.rawBody=JSON.stringify(archive);duplicate.archive.sha256=digest(duplicate.archive.rawBody);
  assert.throws(()=>validateValveBatch(duplicate,now),/duplicate_map/);
+ const unreviewed=fixture();unreviewed.valveReview='f'.repeat(64);
+ assert.throws(()=>validateValveBatch(unreviewed,now),/unknown_valve_review/);
+ const repeatedLeague=fixture(),leagues=JSON.parse(repeatedLeague.leagues.rawBody);leagues.push(leagues[0]);
+ repeatedLeague.leagues.rawBody=JSON.stringify(leagues);repeatedLeague.leagues.source.payloadSha256=digest(repeatedLeague.leagues.rawBody);
+ assert.throws(()=>validateValveBatch(repeatedLeague,now),/duplicate_league/);
 });
 test('dedicated Valve import is exposure-gated, atomic, idempotent and preserves other-provider evidence',async()=>{
  const base=process.env.TEST_DATABASE_URL;assert(base,'TEST_DATABASE_URL required');
