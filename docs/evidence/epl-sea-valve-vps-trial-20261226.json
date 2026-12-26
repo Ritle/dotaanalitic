@@ -1,0 +1,89 @@
+{
+  "format": "reviewed-valve-vps-release-v1",
+  "mode": "trial",
+  "inputSha256": "3850571d6cd6e319b540561b4fbb7499ef0e151b3e587b4f794456a928e9264c",
+  "manifestSha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+  "reviewSha256": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+  "exposureSha256": "0f3e6e12a5fbe23f45fcdf9ca69fb2c31e45df551e7ef51fc67ffa9f3b8c0cbd",
+  "plan": {
+    "format": "reviewed-valve-release-plan-v1",
+    "baseCommit": "ac847658",
+    "old": {
+      "valve.mjs": "6fe78950f4806dcca5cec86381f4cb00bbd7f4d99b830d9634fe8d3bfac6efe9",
+      "valve-import.mjs": "7d643f417249e31c1b2be0127d2df583f82fe736f418de2a457c42a3638db835",
+      "reviewed-valve.mjs": null,
+      "reviewed-valve.json": null,
+      "store.mjs": "ae132e7b94ccc090b0a4f697c902219cb7a8628b047e9f80b27df79752bf7c7c",
+      "feed.mjs": "7f37f34f906d4e7923a6e86e2cb3b09d13214bbe4d34ae56a596bfa08518bbeb"
+    },
+    "new": {
+      "valve.mjs": "1dda3f95ca98daf12107328234b18896f921bcbf5cabc8750eceb8a85ac83430",
+      "reviewed-valve.mjs": "0ab63b97c224150a7fa354c6e489f0ae2733406484c40df2a9c457177f2e7688",
+      "reviewed-valve.json": "6a94e0541f491f220bb9e9f6dac6cd2c77fb744fb3414279d2641498e2b07834"
+    }
+  },
+  "backup": {
+    "path": "/var/lib/dota-descriptive-bootstrap/epl-sea-20261226/trial.dump",
+    "sha256": "95936c01eda7269cb16891f159ba953e9fda644a5fc85610ca58e8b3c1b19a92",
+    "bytes": 2656064
+  },
+  "first": {
+    "format": "descriptive-valve-import-v1",
+    "checkedAt": "2026-12-26T07:18:27.114Z",
+    "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+    "leagueId": "20277",
+    "sourceMaps": 19,
+    "summaryMaps": 0,
+    "imported": 19,
+    "existing": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false,
+    "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+    "providerTier": "excluded"
+  },
+  "repeat": {
+    "format": "descriptive-valve-import-v1",
+    "checkedAt": "2026-12-26T07:18:28.989Z",
+    "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+    "leagueId": "20277",
+    "sourceMaps": 19,
+    "summaryMaps": 0,
+    "imported": 0,
+    "existing": 19,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false,
+    "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+    "providerTier": "excluded"
+  },
+  "mapsBefore": 2872,
+  "mapsAfter": 2891,
+  "playerSlots": 190,
+  "existingRowsPreserved": true,
+  "repeatRowsUnchanged": true,
+  "originalReceiptsReadBack": 19,
+  "previousFingerprints": {
+    "matches": "2872:0c14d280ba2eb09e5585be15a9b301ff0306e846232bebe38a7d6fe5d527a379",
+    "match_players": "28720:3e9f8ea4cfc0d18e5e5d30fb08bcdcbaa5260dac628d3d67e2d310bac5a034e4",
+    "descriptive_valve_receipts": "145:15daa68c98113fb1f1b0e6684c2fbf07f0742b038f7514f2df0233d60c83ef7d",
+    "descriptive_valve_batches": "1:a766019cbbe9cd1b0a98a777ddc31553e564dcdfeddeaf342a692ca3652f3b10",
+    "provider_ingest_receipts": "2872:d14f749013afbaa92e9f45d0626047d689f497217adaa914bc700c7b7a2ba2c6",
+    "descriptive_opendota_batches": "10:71e2b426a8783023d5b084a31379a1b24199222c791472414411544627b79487"
+  },
+  "providerTier": "excluded",
+  "restoredAndRemoved": true,
+  "ownerAndResearchPreserved": true,
+  "outsideArchiveFingerprints": {
+    "preparation_authority.account_five_selections": "1:0d9c7966bf61079079508342e4a99ebac99966296b6812668b69bc53146dbaa2",
+    "preparation_authority.general_lineups": "35:cfed7182acdb7bb72e87ff316df4ea1c3578ab1cb5f346204934b7b310b1f7d5",
+    "public.research_cohort_claims": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public.research_cohort_receipts": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public.training_dataset_versions": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public.training_dataset_maps": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public.conditional_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public.conditional_real_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public.dl30_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checkedAt": "2026-12-26T07:18:34.155713+00:00"
+}

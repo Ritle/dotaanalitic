@@ -1,0 +1,559 @@
+{
+  "format": "reviewed-valve-release-completion-v1",
+  "status": "passed",
+  "checkedAt": "2026-12-26T07:26:42.114Z",
+  "task": "S2-01/account-five-valve-release",
+  "scope": {
+    "leagueId": "20277",
+    "team": "Cloud Rising",
+    "tournamentId": "22648",
+    "providerTeamId": "137428",
+    "maps": 19,
+    "playerSlots": 190,
+    "archiveTotal": 2891
+  },
+  "code": {
+    "baseCommit": "ac847658",
+    "script": "tools/research/descriptive-vps/release-reviewed-valve.py",
+    "scriptSha256": "8d0b0cc96792b06194ba2c570bbf403ea866e45325633499cbf355ce2aa5396f"
+  },
+  "backups": [
+    {
+      "name": "trial.dump",
+      "sha256": "95936c01eda7269cb16891f159ba953e9fda644a5fc85610ca58e8b3c1b19a92",
+      "bytes": 2656064,
+      "verifiedOnPc1": true
+    },
+    {
+      "name": "before-apply.dump",
+      "sha256": "5735ece4ba0a2aba2e43dbae9ae8743af7d811d46e6224469655bef004c8ab65",
+      "bytes": 2656081,
+      "verifiedOnPc1": true
+    }
+  ],
+  "evidence": [
+    {
+      "name": "epl-sea-valve-vps-trial-20261226.json",
+      "sha256": "a5bcc50b0feab413126cc9bd63abd5267560da60c7346089465c3f05ebd078e4",
+      "report": {
+        "format": "reviewed-valve-vps-release-v1",
+        "mode": "trial",
+        "inputSha256": "3850571d6cd6e319b540561b4fbb7499ef0e151b3e587b4f794456a928e9264c",
+        "manifestSha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+        "reviewSha256": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+        "exposureSha256": "0f3e6e12a5fbe23f45fcdf9ca69fb2c31e45df551e7ef51fc67ffa9f3b8c0cbd",
+        "plan": {
+          "format": "reviewed-valve-release-plan-v1",
+          "baseCommit": "ac847658",
+          "old": {
+            "valve.mjs": "6fe78950f4806dcca5cec86381f4cb00bbd7f4d99b830d9634fe8d3bfac6efe9",
+            "valve-import.mjs": "7d643f417249e31c1b2be0127d2df583f82fe736f418de2a457c42a3638db835",
+            "reviewed-valve.mjs": null,
+            "reviewed-valve.json": null,
+            "store.mjs": "ae132e7b94ccc090b0a4f697c902219cb7a8628b047e9f80b27df79752bf7c7c",
+            "feed.mjs": "7f37f34f906d4e7923a6e86e2cb3b09d13214bbe4d34ae56a596bfa08518bbeb"
+          },
+          "new": {
+            "valve.mjs": "1dda3f95ca98daf12107328234b18896f921bcbf5cabc8750eceb8a85ac83430",
+            "reviewed-valve.mjs": "0ab63b97c224150a7fa354c6e489f0ae2733406484c40df2a9c457177f2e7688",
+            "reviewed-valve.json": "6a94e0541f491f220bb9e9f6dac6cd2c77fb744fb3414279d2641498e2b07834"
+          }
+        },
+        "backup": {
+          "path": "/var/lib/dota-descriptive-bootstrap/epl-sea-20261226/trial.dump",
+          "sha256": "95936c01eda7269cb16891f159ba953e9fda644a5fc85610ca58e8b3c1b19a92",
+          "bytes": 2656064
+        },
+        "first": {
+          "format": "descriptive-valve-import-v1",
+          "checkedAt": "2026-12-26T07:18:27.114Z",
+          "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+          "leagueId": "20277",
+          "sourceMaps": 19,
+          "summaryMaps": 0,
+          "imported": 19,
+          "existing": 0,
+          "providerRequests": 0,
+          "workingHistoryChanged": false,
+          "researchChanged": false,
+          "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+          "providerTier": "excluded"
+        },
+        "repeat": {
+          "format": "descriptive-valve-import-v1",
+          "checkedAt": "2026-12-26T07:18:28.989Z",
+          "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+          "leagueId": "20277",
+          "sourceMaps": 19,
+          "summaryMaps": 0,
+          "imported": 0,
+          "existing": 19,
+          "providerRequests": 0,
+          "workingHistoryChanged": false,
+          "researchChanged": false,
+          "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+          "providerTier": "excluded"
+        },
+        "mapsBefore": 2872,
+        "mapsAfter": 2891,
+        "playerSlots": 190,
+        "existingRowsPreserved": true,
+        "repeatRowsUnchanged": true,
+        "originalReceiptsReadBack": 19,
+        "previousFingerprints": {
+          "matches": "2872:0c14d280ba2eb09e5585be15a9b301ff0306e846232bebe38a7d6fe5d527a379",
+          "match_players": "28720:3e9f8ea4cfc0d18e5e5d30fb08bcdcbaa5260dac628d3d67e2d310bac5a034e4",
+          "descriptive_valve_receipts": "145:15daa68c98113fb1f1b0e6684c2fbf07f0742b038f7514f2df0233d60c83ef7d",
+          "descriptive_valve_batches": "1:a766019cbbe9cd1b0a98a777ddc31553e564dcdfeddeaf342a692ca3652f3b10",
+          "provider_ingest_receipts": "2872:d14f749013afbaa92e9f45d0626047d689f497217adaa914bc700c7b7a2ba2c6",
+          "descriptive_opendota_batches": "10:71e2b426a8783023d5b084a31379a1b24199222c791472414411544627b79487"
+        },
+        "providerTier": "excluded",
+        "restoredAndRemoved": true,
+        "ownerAndResearchPreserved": true,
+        "outsideArchiveFingerprints": {
+          "preparation_authority.account_five_selections": "1:0d9c7966bf61079079508342e4a99ebac99966296b6812668b69bc53146dbaa2",
+          "preparation_authority.general_lineups": "35:cfed7182acdb7bb72e87ff316df4ea1c3578ab1cb5f346204934b7b310b1f7d5",
+          "public.research_cohort_claims": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.research_cohort_receipts": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.training_dataset_versions": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.training_dataset_maps": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.conditional_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.conditional_real_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.dl30_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "checkedAt": "2026-12-26T07:18:34.155713+00:00"
+      }
+    },
+    {
+      "name": "epl-sea-valve-vps-apply-20261226.json",
+      "sha256": "0f62c4e65e6d654a6a86e715383fa4cf7884fb2a7c3581e2e8329ddaf398b97a",
+      "report": {
+        "format": "reviewed-valve-vps-release-v1",
+        "mode": "apply",
+        "inputSha256": "3850571d6cd6e319b540561b4fbb7499ef0e151b3e587b4f794456a928e9264c",
+        "manifestSha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+        "reviewSha256": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+        "exposureSha256": "0f3e6e12a5fbe23f45fcdf9ca69fb2c31e45df551e7ef51fc67ffa9f3b8c0cbd",
+        "plan": {
+          "format": "reviewed-valve-release-plan-v1",
+          "baseCommit": "ac847658",
+          "old": {
+            "valve.mjs": "6fe78950f4806dcca5cec86381f4cb00bbd7f4d99b830d9634fe8d3bfac6efe9",
+            "valve-import.mjs": "7d643f417249e31c1b2be0127d2df583f82fe736f418de2a457c42a3638db835",
+            "reviewed-valve.mjs": null,
+            "reviewed-valve.json": null,
+            "store.mjs": "ae132e7b94ccc090b0a4f697c902219cb7a8628b047e9f80b27df79752bf7c7c",
+            "feed.mjs": "7f37f34f906d4e7923a6e86e2cb3b09d13214bbe4d34ae56a596bfa08518bbeb"
+          },
+          "new": {
+            "valve.mjs": "1dda3f95ca98daf12107328234b18896f921bcbf5cabc8750eceb8a85ac83430",
+            "reviewed-valve.mjs": "0ab63b97c224150a7fa354c6e489f0ae2733406484c40df2a9c457177f2e7688",
+            "reviewed-valve.json": "6a94e0541f491f220bb9e9f6dac6cd2c77fb744fb3414279d2641498e2b07834"
+          }
+        },
+        "backup": {
+          "path": "/var/lib/dota-descriptive-bootstrap/epl-sea-20261226/before-apply.dump",
+          "sha256": "5735ece4ba0a2aba2e43dbae9ae8743af7d811d46e6224469655bef004c8ab65",
+          "bytes": 2656081
+        },
+        "first": {
+          "format": "descriptive-valve-import-v1",
+          "checkedAt": "2026-12-26T07:19:31.071Z",
+          "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+          "leagueId": "20277",
+          "sourceMaps": 19,
+          "summaryMaps": 0,
+          "imported": 19,
+          "existing": 0,
+          "providerRequests": 0,
+          "workingHistoryChanged": false,
+          "researchChanged": false,
+          "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+          "providerTier": "excluded"
+        },
+        "repeat": {
+          "format": "descriptive-valve-import-v1",
+          "checkedAt": "2026-12-26T07:19:33.434Z",
+          "sha256": "aee53ad5ad1e3b3d7b9ccbb35e1a1017a99978acca348a091b6011da6ad691bb",
+          "leagueId": "20277",
+          "sourceMaps": 19,
+          "summaryMaps": 0,
+          "imported": 0,
+          "existing": 19,
+          "providerRequests": 0,
+          "workingHistoryChanged": false,
+          "researchChanged": false,
+          "valveReview": "1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731",
+          "providerTier": "excluded"
+        },
+        "mapsBefore": 2872,
+        "mapsAfter": 2891,
+        "playerSlots": 190,
+        "existingRowsPreserved": true,
+        "repeatRowsUnchanged": true,
+        "originalReceiptsReadBack": 19,
+        "previousFingerprints": {
+          "matches": "2872:0c14d280ba2eb09e5585be15a9b301ff0306e846232bebe38a7d6fe5d527a379",
+          "match_players": "28720:3e9f8ea4cfc0d18e5e5d30fb08bcdcbaa5260dac628d3d67e2d310bac5a034e4",
+          "descriptive_valve_receipts": "145:15daa68c98113fb1f1b0e6684c2fbf07f0742b038f7514f2df0233d60c83ef7d",
+          "descriptive_valve_batches": "1:a766019cbbe9cd1b0a98a777ddc31553e564dcdfeddeaf342a692ca3652f3b10",
+          "provider_ingest_receipts": "2872:d14f749013afbaa92e9f45d0626047d689f497217adaa914bc700c7b7a2ba2c6",
+          "descriptive_opendota_batches": "10:71e2b426a8783023d5b084a31379a1b24199222c791472414411544627b79487"
+        },
+        "providerTier": "excluded",
+        "operatorsReadOnly": true,
+        "timers": {
+          "dota-descriptive-feed.timer": "active",
+          "dota-descriptive-patch.timer": "active"
+        },
+        "ownerAndResearchPreserved": true,
+        "outsideArchiveFingerprints": {
+          "preparation_authority.account_five_selections": "1:0d9c7966bf61079079508342e4a99ebac99966296b6812668b69bc53146dbaa2",
+          "preparation_authority.general_lineups": "35:cfed7182acdb7bb72e87ff316df4ea1c3578ab1cb5f346204934b7b310b1f7d5",
+          "public.research_cohort_claims": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.research_cohort_receipts": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.training_dataset_versions": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.training_dataset_maps": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.conditional_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.conditional_real_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public.dl30_registrations": "0:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "checkedAt": "2026-12-26T07:19:38.513539+00:00"
+      }
+    },
+    {
+      "name": "epl-sea-valve-history-live-20261226.json",
+      "sha256": "372fb52f389f231d14b7031b5e6609762dcc33c5fe6d2486eec91792e6516abd",
+      "report": {
+        "format": "account-five-history-status-live-v1",
+        "status": "passed",
+        "checkedAt": "2026-12-26T07:22:29.568Z",
+        "scope": {
+          "tournamentId": "22648",
+          "providerTeamId": "137428"
+        },
+        "report": {
+          "revision": 1,
+          "checkedAt": "2026-12-26T07:22:27.467Z",
+          "fromAt": "2026-11-26T07:22:27.467Z",
+          "participation": {
+            "status": "ready",
+            "maps": 19,
+            "observedAt": "2026-12-26T04:12:32.256Z",
+            "sources": [
+              "valve"
+            ],
+            "leagues": [
+              {
+                "id": "20277",
+                "tier": "excluded",
+                "checkedAt": "2026-12-26T04:12:26.051Z"
+              }
+            ]
+          },
+          "archive": {
+            "status": "ready",
+            "exactFiveMaps": 19,
+            "knownMapsImported": 19,
+            "players": [
+              {
+                "accountId": "373667079",
+                "maps": 19
+              },
+              {
+                "accountId": "355409883",
+                "maps": 19
+              },
+              {
+                "accountId": "307291170",
+                "maps": 19
+              },
+              {
+                "accountId": "435460860",
+                "maps": 19
+              },
+              {
+                "accountId": "191597529",
+                "maps": 19
+              }
+            ]
+          }
+        },
+        "checks": {
+          "sameOwnerSelectionBeforeAfter": true,
+          "noRosterOrRoleWrites": true,
+          "noProviderCallsFromHistoryEndpoint": true
+        },
+        "classificationViewScriptSha256": "5862f161bd8bd79e3f94ed09b8f8a97c669fa9a0912727a9f0e30de4813527eb"
+      }
+    },
+    {
+      "name": "epl-sea-valve-browser-20261226.json",
+      "sha256": "d9b919489e3d3fa2a1b212874b7d195f9dae09219c04aac3e3954429e2eacacf",
+      "report": {
+        "format": "reviewed-valve-history-browser-v1",
+        "status": "passed",
+        "checkedAt": "2026-12-26T07:24:12.381Z",
+        "browser": "Chromium headless, live local application and real VPS archive",
+        "tournamentId": "22648",
+        "providerTeamId": "137428",
+        "revision": 1,
+        "participation": 19,
+        "archive": 19,
+        "intersection": 19,
+        "playerCounts": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "checks": {
+          "renderedHistory": true,
+          "readAgain": true,
+          "sameSavedFive": true,
+          "noRosterOrRoleWrites": true,
+          "noPageErrors": true
+        },
+        "visibleText": "История пятёрки\nПоследние 30 дней · все патчи\nНайдены игры этим составом\n19\nПо участникам сыгранных карт\nСовместные карты в pro-архиве\n19\nЗагруженная профессиональная история\n\nИз найденных игр в pro-архив вошло 19 из 19.\n\nАвтоматический pro-поиск пропускает лигу 20277. У OpenDota они помечены «excluded». Эта пометка сама по себе не доказывает любительский уровень турнира.\n\nКарты участия помогают проверить состав. Они не подтверждают роли или готовность данных для прогноза. Сохранённую пятёрку повторно подтверждать не нужно.\n\nИстория игроков и источники\nКарты каждого аккаунта в общем pro-архиве за тот же период\nИгрок\tКарт\nYumeyume-\t19\n毁灭\t19\nQ7\t19\n根\t19\nQ\t19\n\nПериод: 26 нояб. 2026 г., 07:24 UTC — 26 дек. 2026 г., 07:24 UTC. Аккаунты учитываются независимо от организации; счётчики игроков не складываются.\n\nИсточники участия: valve · последнее наблюдение 26 дек. 2026 г., 04:12 UTC.\n\nOpenDota · лига 20277 · excluded · кэш проверен 26 дек. 2026 г., 04:12 UTC\n\nПроверено 26 дек. 2026 г., 07:24 UTC · редакция состава 1\n\nПеречитать историю"
+      }
+    },
+    {
+      "name": "epl-sea-valve-release-frozen-20261226.json",
+      "sha256": "c5269adad04738e9886207290437aa704dfb8a4caa2126c986a0f8a84255ebd0",
+      "report": {
+        "checkedAt": "2026-12-26T07:18:07.445Z",
+        "priorSha256": "2f49b71a75a0da32cd0acf33ebc77250e67e3d1a6830d5d4efd95b67bf6ebca7",
+        "scope": {
+          "proposed": {
+            "mapIds": [
+              "9136657553",
+              "9136754453",
+              "9147118730",
+              "9147215511",
+              "9147312204",
+              "9149286135",
+              "9149352599",
+              "9149447650",
+              "9151270447",
+              "9151326918",
+              "9158654127",
+              "9158703461",
+              "9158765108",
+              "9160761362",
+              "9160811682",
+              "9160874240",
+              "9167006248",
+              "9167074012",
+              "9167140697"
+            ],
+            "openDotaSeriesIds": [
+              "1178258",
+              "1178266",
+              "1179503",
+              "1179510",
+              "1179520",
+              "1179746",
+              "1179992",
+              "1180960",
+              "1181187",
+              "1181192",
+              "1181844"
+            ],
+            "pandaScoreMeetingIds": []
+          },
+          "siblings": []
+        },
+        "frozen": {
+          "checks": {
+            "bo3V2": {
+              "mapsChecked": 301,
+              "openDotaChecked": 150,
+              "pandaScoreChecked": 156,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "bo3V2History": {
+              "mapsChecked": 2452,
+              "openDotaChecked": 1102,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "bo3Screen2024": {
+              "mapsChecked": 0,
+              "openDotaChecked": 187,
+              "pandaScoreChecked": 193,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "bo3Candidates2026": {
+              "mapsChecked": 278,
+              "openDotaChecked": 121,
+              "pandaScoreChecked": 9,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "bo3FreshSeries": {
+              "mapsChecked": 0,
+              "openDotaChecked": 143,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "bo3FreshAllowed": {
+              "mapsChecked": 145,
+              "openDotaChecked": 0,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "draftR1": {
+              "mapsChecked": 2232,
+              "openDotaChecked": 1081,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "draftR2": {
+              "mapsChecked": 2260,
+              "openDotaChecked": 1096,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "h3BracketBatches": {
+              "mapsChecked": 41,
+              "openDotaChecked": 21,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "h3Profile": {
+              "mapsChecked": 1582,
+              "openDotaChecked": 763,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            },
+            "h3Expansion": {
+              "mapsChecked": 1657,
+              "openDotaChecked": 801,
+              "pandaScoreChecked": 0,
+              "direct": [],
+              "sibling": [],
+              "openDota": [],
+              "pandaScore": []
+            }
+          },
+          "overlaps": [],
+          "draftOriginalPartitions": [],
+          "bo3Held": [],
+          "editions": [
+            "16632",
+            "16669",
+            "16881",
+            "16935",
+            "17119",
+            "17272",
+            "17509",
+            "19099",
+            "19269",
+            "19435",
+            "19422",
+            "19543",
+            "19656",
+            "19696",
+            "19101",
+            "19785",
+            "20009",
+            "19719",
+            "20279",
+            "19102",
+            "20395",
+            "20486",
+            "20395",
+            "20359",
+            "20393",
+            "20279",
+            "19944",
+            "18941",
+            "19090",
+            "19089",
+            "19422",
+            "17765",
+            "18324",
+            "18988",
+            "19239",
+            "19245",
+            "19247",
+            "19246",
+            "19248",
+            "19130",
+            "19099",
+            "19269",
+            "19435",
+            "19543"
+          ],
+          "sources": {
+            "s3-09-bo3-v2-registration": "212cb38ad0daa4b09534c07de90855e8888f4ccf6dc45c0ba4e8b30aad707e27",
+            "s3-09-bo3-v2-inventory": "669d2f7b43bdfa24ef62ff6631ca34a964b38b624167a0b3e1f4bb6cbe26c7de",
+            "s3-09-bo3-2024-screen": "76dcd42fff716ddc0ea5a42bda7904dda3901615275f1f76349d392cc5131703",
+            "s3-09-bo3-2026-candidates": "c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904",
+            "s3-09-bo3-fresh-paired-gate": "46063ad8b8d2571c73ce224192dfc00ba640c630e98a4ff543577d0eaaab3404",
+            "s3-09-bo3-fresh-history-inventory": "c36e516b7b8974b761139eadc181e242d5bb20c4e091e3003ea78f3670b5ad43",
+            "s3-04-r2-protocol": "b0a7b34dd5d4caf88217e8d5a14310328f8368b52b94cd01727691ab50625efe",
+            "s3-04-conditional-protocol": "7f88a919de2bbd2cf3e61b95476c0bb7c435dd4d8f191aff2365838c2ef9eeab",
+            "s304-r2-metadata-r1": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+            "s3-04-h3-bracket-request-plan": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+            "s3-04-h3-profile-comparison-plan": "dba52bc4f361ea33e024972020d9e5f029bb0ecbc2c3db29a0690eeece775513",
+            "s3-04-h3-expansion": "0f1d407b6f0806e8713ece0490829e6fda76fcca1455b33629173b0204899451",
+            "s3-04-h3-kill-rate-plan": "282048c0e80d473b9ec62564a9cd2be0f4aadb3a231c04b64c1e60471635af3b",
+            "s3-04-h3-role-practice-plan": "fbc1899ce930abf5a7f063d9ff6d60e527b24ffb3e476a44e1e48fd9d9cb837d",
+            "s3-04-h3-core-economy-plan": "417ff234a321217087e87ac00b58125321f9fb7df6a33ee04838e7d057c58178",
+            "s3-04-h3-mid-economy-plan": "b287e5380fca46c6fba3468e3ccad4d98b62c84c5948f94db7623467f7a68eba",
+            "s3-04-h3-first-tower-plan": "31af55eb7aaa3c9a8e7af0980ed9f8b86bb408ecbc61b9254d8e8ac68ab48fbe"
+          }
+        }
+      }
+    }
+  ],
+  "checks": {
+    "reviewUnitTestsPassed": 3,
+    "pythonSyntaxPassed": true,
+    "restoredTrial": true,
+    "productionImport": true,
+    "repeatNoChanges": true,
+    "api": true,
+    "chromiumLive": true
+  },
+  "limits": [
+    "Descriptive history only; this does not activate or retrain models.",
+    "No automatic roles inferred from minimal map protocols.",
+    "Future maps outside this exact review are not admitted automatically.",
+    "Physical PC2 client acceptance remains open.",
+    "Previous full regression still has one unrelated ingestion/v1-release-cli timeout; full suite not rerun for this operational release."
+  ],
+  "nextTask": "S2-01/stage-account-proof-release: verify roles and applying the saved numeric five to a match; PC2 client acceptance separately."
+}

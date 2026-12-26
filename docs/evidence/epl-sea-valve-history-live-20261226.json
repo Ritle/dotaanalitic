@@ -1,0 +1,62 @@
+{
+  "format": "account-five-history-status-live-v1",
+  "status": "passed",
+  "checkedAt": "2026-12-26T07:22:29.568Z",
+  "scope": {
+    "tournamentId": "22648",
+    "providerTeamId": "137428"
+  },
+  "report": {
+    "revision": 1,
+    "checkedAt": "2026-12-26T07:22:27.467Z",
+    "fromAt": "2026-11-26T07:22:27.467Z",
+    "participation": {
+      "status": "ready",
+      "maps": 19,
+      "observedAt": "2026-12-26T04:12:32.256Z",
+      "sources": [
+        "valve"
+      ],
+      "leagues": [
+        {
+          "id": "20277",
+          "tier": "excluded",
+          "checkedAt": "2026-12-26T04:12:26.051Z"
+        }
+      ]
+    },
+    "archive": {
+      "status": "ready",
+      "exactFiveMaps": 19,
+      "knownMapsImported": 19,
+      "players": [
+        {
+          "accountId": "373667079",
+          "maps": 19
+        },
+        {
+          "accountId": "355409883",
+          "maps": 19
+        },
+        {
+          "accountId": "307291170",
+          "maps": 19
+        },
+        {
+          "accountId": "435460860",
+          "maps": 19
+        },
+        {
+          "accountId": "191597529",
+          "maps": 19
+        }
+      ]
+    }
+  },
+  "checks": {
+    "sameOwnerSelectionBeforeAfter": true,
+    "noRosterOrRoleWrites": true,
+    "noProviderCallsFromHistoryEndpoint": true
+  },
+  "classificationViewScriptSha256": "5862f161bd8bd79e3f94ed09b8f8a97c669fa9a0912727a9f0e30de4813527eb"
+}
