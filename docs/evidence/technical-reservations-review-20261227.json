@@ -1,0 +1,154 @@
+{
+  "format": "technical-reservations-metadata-review-v1",
+  "queryPath": "docs/evidence/technical-reservations-review-20261227.sql",
+  "querySha256": "e7187ea8592c08ad44b8f733a3d07586b6d586e5cd35d50a961baaf47cc0265b",
+  "reviewedCount": 4,
+  "sources": [
+    {
+      "sha256": "08bbc900f16bb2aee7da1d6a9ca74a5ee2281eedcd02cf3dd7fdaae3b63791bb",
+      "actual_sha256": "08bbc900f16bb2aee7da1d6a9ca74a5ee2281eedcd02cf3dd7fdaae3b63791bb",
+      "bytes": 477,
+      "stored_at": "2026-12-20T17:38:27.531Z",
+      "expected_format": "pc1-descriptive-locator-reservation-v1",
+      "format": "pc1-descriptive-locator-reservation-v1",
+      "base": "6db4c7579a856bb77ec0b4b8ec09c013c0b01793",
+      "task": "S1-08-DL30-LOCATORS-93",
+      "scope": [
+        "descriptive archive sources and replay queue",
+        "docs"
+      ],
+      "recorded_status": "in_progress",
+      "research_changes": null,
+      "research_changed": false,
+      "working_history_changed": false,
+      "recorded_already_exposed": true,
+      "target_count": 93,
+      "field_types": {
+        "pc2": "string",
+        "base": "string",
+        "scope": "array",
+        "format": "string",
+        "status": "string",
+        "taskId": "string",
+        "targetCount": "number",
+        "alreadyExposed": "boolean",
+        "researchChanged": "boolean",
+        "workingHistoryChanged": "boolean"
+      },
+      "checked_at": "2026-12-26T21:18:32.537Z",
+      "reviewedPurpose": "work_coordination",
+      "currentWorkStatus": "not_established",
+      "releaseAllowed": false
+    },
+    {
+      "sha256": "594465c6b09b3ae5ed2a01e5b7bba04d0146f076ef03e1542f03294df81c84c4",
+      "actual_sha256": "594465c6b09b3ae5ed2a01e5b7bba04d0146f076ef03e1542f03294df81c84c4",
+      "bytes": 446,
+      "stored_at": "2026-12-20T15:40:55.647Z",
+      "expected_format": "pc1-work-reservation-v1",
+      "format": "pc1-work-reservation-v1",
+      "base": "6da602a3",
+      "task": "S1-08/descriptive-valve-dl30",
+      "scope": [
+        "tools/research/descriptive-vps",
+        "apps/api/src/modules/upcoming/descriptive-practice.ts",
+        "apps/api/tests/descriptive-practice.integration.test.ts",
+        "docs"
+      ],
+      "recorded_status": null,
+      "research_changes": false,
+      "research_changed": null,
+      "working_history_changed": null,
+      "recorded_already_exposed": null,
+      "target_count": null,
+      "field_types": {
+        "pc2": "string",
+        "base": "string",
+        "task": "string",
+        "scope": "array",
+        "format": "string",
+        "database": "string",
+        "researchChanges": "boolean"
+      },
+      "checked_at": "2026-12-26T21:18:32.537Z",
+      "reviewedPurpose": "work_coordination",
+      "currentWorkStatus": "not_established",
+      "releaseAllowed": false
+    },
+    {
+      "sha256": "856153b415748b09d32c21bb15714b21badcbca187f31d62d5fdc0ada1c7530a",
+      "actual_sha256": "856153b415748b09d32c21bb15714b21badcbca187f31d62d5fdc0ada1c7530a",
+      "bytes": 347,
+      "stored_at": "2026-12-20T16:14:06.693Z",
+      "expected_format": "pc1-work-reservation-v1",
+      "format": "pc1-work-reservation-v1",
+      "base": "17eb1116",
+      "task": "S1-08/descriptive-opendota-dl30",
+      "scope": [
+        "tools/research/descriptive-vps",
+        "docs"
+      ],
+      "recorded_status": null,
+      "research_changes": false,
+      "research_changed": null,
+      "working_history_changed": null,
+      "recorded_already_exposed": null,
+      "target_count": null,
+      "field_types": {
+        "pc2": "string",
+        "base": "string",
+        "task": "string",
+        "scope": "array",
+        "format": "string",
+        "database": "string",
+        "researchChanges": "boolean"
+      },
+      "checked_at": "2026-12-26T21:18:32.537Z",
+      "reviewedPurpose": "work_coordination",
+      "currentWorkStatus": "not_established",
+      "releaseAllowed": false
+    },
+    {
+      "sha256": "9ea42d2efcf74437d01b74ae01544611830123aaf0eb5a0f429196a30d19008c",
+      "actual_sha256": "9ea42d2efcf74437d01b74ae01544611830123aaf0eb5a0f429196a30d19008c",
+      "bytes": 541,
+      "stored_at": "2026-12-20T16:59:41.567Z",
+      "expected_format": "pc1-descriptive-gap-reservation-v1",
+      "format": "pc1-descriptive-gap-reservation-v1",
+      "base": "9412601c18f7daf2a4e68bd393c31181b31ec6f4",
+      "task": "S1-08-DL30-REMAINING-24",
+      "scope": [
+        "tools/research/descriptive-vps",
+        "dota_descriptive_history",
+        "docs"
+      ],
+      "recorded_status": "in_progress",
+      "research_changes": null,
+      "research_changed": null,
+      "working_history_changed": null,
+      "recorded_already_exposed": null,
+      "target_count": null,
+      "field_types": {
+        "base": "string",
+        "scope": "array",
+        "format": "string",
+        "status": "string",
+        "taskId": "string",
+        "description": "string"
+      },
+      "checked_at": "2026-12-26T21:18:32.537Z",
+      "reviewedPurpose": "work_coordination",
+      "currentWorkStatus": "not_established",
+      "releaseAllowed": false
+    }
+  ],
+  "coverageComplete": false,
+  "admissionAllowed": false,
+  "registryWrites": 0,
+  "gameProviderRequests": 0,
+  "limitations": [
+    "purpose_is_not_current_task_status",
+    "recorded_exposure_is_not_a_release_receipt",
+    "source_discovery_not_exhaustive"
+  ]
+}

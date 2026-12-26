@@ -1,5 +1,30 @@
 # Журнал параллельной работы
 
+**2026-12-27 · ПК1 · S2-01/history-protection-technical-reservations · срез выполнен.**
+Локальный коммит **a3d733de**, pc1/h3-20261214; узкий резерв освобождён.
+Проверены четыре записи трёх форматов: координация работ над описательной
+историей DL30, не регистрация независимой выборки. SHA тел подтверждены на VPS
+в READ ONLY. Старые alreadyExposed/in_progress не устанавливают нынешний
+допуск или статус задачи. Классификатор получил work_coordination и отдельное
+действие review_coordination_history; никаких разрешений доступа это не даёт.
+
+Свежая классификация52/67,15 unresolved вместо19;4 work_coordination.
+PASS24 целевых теста (9 pure+1 PG+14 bootstrap/policy), синтаксис/diff/SHA.
+Первый локальный PG-запуск не прошёл sandbox-connect; повтор на отдельной
+временной БД с доступом прошёл, БД удалена. Полный suite не повторялся:
+API/схемы/зависимости/службы не менялись. Registry writes/provider calls0.
+
+В coordination доступны docs/HISTORY_PROTECTION_TECHNICAL_RESERVATIONS.md,
+docs/evidence/technical-reservations-review-20261227.json и одноимённый SQL.
+SHA квитанции26b3582924b7cc8eba971c5cb8c4f94a41071ccdd5519be79eb4a84d0dadb3ee.
+Полный локальный source-audit r2 SHAf9aec67205c473124f9fa3dde5fc5a1cc6d6227fe5718d5939a066af7cba639b
+не передаётся в Git. Продуктовый код a3d733de/69167a34/04fd723e остаётся локален;
+прежняя transfer/pc1-history-protection-20261226 этих изменений не содержит.
+Следующий доступный срез ПК1: metadata-разбор регистрационных ссылок форматов
+conditional-registration-preflight-bundle-v1 и draft-lab-h2-pc-history-registry-check-v1.
+Поручение локального аудита ПК2 и два точных недостающих SHA остаются открытыми.
+Полная policy/установка admission не выполнены. GPT-6 / High.
+
 **2026-12-27 · ПК1 · S2-01/history-protection-technical-reservations · в работе.**
 Владелец разрешил следующий срез; база69167a34. Резерв: source-classification.mjs
 и его тесты, новый документ/metadata-evidence technical-reservations, локальные
