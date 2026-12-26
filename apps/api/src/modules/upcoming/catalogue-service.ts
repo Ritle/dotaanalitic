@@ -1,5 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {accountFiveHistory,readFiveParticipation} from './account-five-history.js';
+import type {AccountRoleService} from './account-role-service.js';
 import {AccountFiveConflict} from './account-five-store.js';
 import {AccountFiveSchema,AccountFiveWriteSchema,ResolvedAccountFiveSchema,type AccountFiveWrite,type AccountFiveRolesWrite} from './account-five-contract.js';
 import {readAccountFive,replayAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from './account-five-store.js';
@@ -61,7 +62,8 @@ export class RosterCatalogueService{
   private readonly automaticRoles=new AutomaticLineupRoles(db),private readonly shared?:SharedCatalogueSearch,
   private readonly sharedOwnerRoles?:SharedOwnerRoles,private readonly direct?:GeneralLineups,
   private readonly steam?:SteamAliasClient,
-  private readonly rolesForReview?:Pick<import('../catalog/role-profile-service.js').RoleProfileService,'recentProfiles'>){this.repository=new RosterCatalogueRepository(db);}
+  private readonly rolesForReview?:Pick<import('../catalog/role-profile-service.js').RoleProfileService,'recentProfiles'>,
+  private readonly accountRoles?:AccountRoleService){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
  async resolveAccountFive(scope:TournamentTeam,revision:number){
@@ -91,6 +93,14 @@ export class RosterCatalogueService{
  }
  async confirmAccountFiveRoles(scope:TournamentTeam,input:AccountFiveRolesWrite){
   return {current:await withAccountFiveAuthority(this.db,db=>saveAccountFiveRoles(db,scope,input))};
+ }
+ async accountRoleSuggestions(scope:TournamentTeam,revision:number,archive?:Db){
+  const {current}=await this.accountFive(scope);
+  if(!current||current.revision!==revision)throw new AccountFiveConflict();
+  if(!this.accountRoles)throw Error('role_source_unavailable');
+  const report=await this.accountRoles.report(current,archive);
+  if((await this.accountFive(scope)).current?.revision!==revision)throw new AccountFiveConflict();
+  return report;
  }
  async accountFive(scope:TournamentTeam){
   // Reading an existing choice must not need a fresh provider response.

@@ -14,6 +14,8 @@ import * as accountStore from '../src/modules/upcoming/account-five-store';
 import type {FastifyInstance} from 'fastify';
 import type {RosterCataloguePrepared} from '@dota/contracts';
 import {GeneralLineups} from '../src/modules/lineup-sync/general';
+import {AccountRoleService} from '../src/modules/upcoming/account-role-service';
+import {accountRoleFrequency} from '../src/modules/upcoming/account-role-contract';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,rosterSha:string;
 const fixture=syntheticCatalogue(),scope={tournamentId:'71001',teamId:'74001'},base='/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/';
 const at=new Date().toISOString(),started=new Date(Date.now()-86400000).toISOString(),mapSha='b'.repeat(64);
@@ -35,6 +37,21 @@ beforeAll(async()=>{
  rosterSha=(await app.inject({url:'/api/v1/upcoming/70001/catalogue',headers:{cookie}})).json().rosterSha256;
 },90000);
 afterAll(async()=>{vi.restoreAllMocks();vi.unstubAllEnvs();await app?.close();await database?.close();},30000);
+
+test('role suggestions require owner and current revision; concurrent changes discard results without writes',async()=>{
+ const scoped={tournamentId:'99981',teamId:'74001'},saved=await saveAccountFive(database.db,scoped,input(),selection(scoped));
+ const url='/api/v1/upcoming/tournaments/99981/teams/74001/catalogue/account-role-suggestions';
+ const before=(await sql`SELECT * FROM preparation_authority.account_five_selections ORDER BY tournament_id,provider_team_id,revision`.execute(database.db)).rows;
+ expect((await app.inject({method:'POST',url,payload:{revision:1}})).statusCode).not.toBe(200);
+ expect((await app.inject({method:'POST',url,headers:headers(),payload:{revision:2}})).statusCode).toBe(409);
+ const source=vi.spyOn(AccountRoleService.prototype,'report').mockImplementation(async current=>accountRoleFrequency(current.players.map(p=>p.accountId),current.revision,[],new Date().toISOString(),0));
+ try{
+  expect((await app.inject({method:'POST',url,headers:headers(),payload:{revision:1}})).json()).toMatchObject({revision:1,status:'unavailable'});
+  const reading=vi.spyOn(accountStore,'readAccountFive').mockResolvedValueOnce(saved).mockResolvedValueOnce({...saved,revision:2});
+  try{expect((await app.inject({method:'POST',url,headers:headers(),payload:{revision:1}})).statusCode).toBe(409);}finally{reading.mockRestore();}
+ }finally{source.mockRestore();}
+ expect((await sql`SELECT * FROM preparation_authority.account_five_selections ORDER BY tournament_id,provider_team_id,revision`.execute(database.db)).rows).toEqual(before);
+});
 
 test('immutable account selections support CAS, concurrent writers, exact replay and stage isolation',async()=>{
  const scoped={tournamentId:'99991',teamId:'74001'},body=input(),snapshot=selection(scoped);

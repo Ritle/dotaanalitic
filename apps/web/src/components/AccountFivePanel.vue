@@ -6,15 +6,17 @@ import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 import {saveAccountRoles,sameAccountRoles} from '../account-five';
 import AccountFiveHistory from './AccountFiveHistory.vue';
+import AccountRoleSuggestions from './AccountRoleSuggestions.vue';
 const props=defineProps<{path:string;rosterSha:string;fives:RecentFive[];disabled?:boolean}>();
 const emit=defineEmits<{saving:[value:boolean]}>();
 const readyFives=computed(()=>props.fives.filter(f=>f.map.status==='ready'));
 const current=ref<AccountFive|null>(null),loading=ref(true),busy=ref(false),error=ref(''),loaded=ref(false);
 const roleNames=['Carry','Mid','Offlane','SemiSupport','Hard Support'];
 const editingRoles=ref(false),assignments=ref<Record<string,number>>({}),roleRetry={text:'',id:''};
+const roleEdited=ref(false);
 const validRoles=computed(()=>!!current.value&&current.value.players.every(p=>Number.isInteger(assignments.value[p.accountId])&&assignments.value[p.accountId]!>=1&&assignments.value[p.accountId]!<=5)&&new Set(current.value.players.map(p=>assignments.value[p.accountId])).size===5);
 const changedRoles=computed(()=>!!current.value&&!sameAccountRoles(current.value,assignments.value));
-function editRoles(){assignments.value=Object.fromEntries(current.value?.roles?.map(p=>[p.accountId,p.rolePos])??[]);editingRoles.value=true;error.value='';}
+function editRoles(){assignments.value=Object.fromEntries(current.value?.roles?.map(p=>[p.accountId,p.rolePos])??[]);roleEdited.value=false;editingRoles.value=true;error.value='';}
 async function confirmRoles(){
  if(props.disabled||busy.value||loading.value||!current.value||!validRoles.value||!changedRoles.value)return;
  busy.value=true;emit('saving',true);error.value='';
@@ -72,10 +74,11 @@ function name(five:RecentFive,id:string){
    </ul>
    <fieldset v-else :disabled="busy||loading||disabled" class="role-editor">
     <legend>Роли сохранённой пятёрки</legend>
+    <AccountRoleSuggestions v-if="!current.roles" :key="current.revision" :path="path" :current="current" :assignments="assignments" :edited="roleEdited" :disabled="busy||loading||disabled" @suggest="assignments=$event" />
     <div class="player-grid">
      <label v-for="p in current.players" :key="p.accountId">
       <strong>{{p.name}}</strong><small>ID {{p.accountId}}</small>
-      <select v-model.number="assignments[p.accountId]" :aria-label="'Роль '+p.name">
+      <select v-model.number="assignments[p.accountId]" :aria-label="'Роль '+p.name" @change="roleEdited=true">
        <option :value="undefined" disabled>Выберите роль</option>
        <option v-for="(name,index) in roleNames" :key="index" :value="index+1">{{name}}</option>
       </select>

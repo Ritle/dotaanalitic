@@ -17,7 +17,7 @@ import {archiveRosterSha,reviewedOrganizationStages,reviewedStageOrganization} f
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService,archive?:Db){
- for(const action of ['account-five','select-account-five','resolve-account-five','account-five-roles','account-five-history'] as const)app.post<{Params:{id:string;teamId:string}}>(
+ for(const action of ['account-five','select-account-five','resolve-account-five','account-five-roles','account-five-history','account-role-suggestions'] as const)app.post<{Params:{id:string;teamId:string}}>(
   '/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue/'+action,async(req,reply)=>{
    if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
    try{
@@ -25,6 +25,7 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     z.object({}).strict().parse(req.query);
     if(action==='account-five'){z.object({}).strict().parse(req.body);return await service.accountFive(scope);}
     if(action==='account-five-history')return await service.accountFiveHistory(scope,AccountFiveHistoryRequestSchema.parse(req.body).revision,archive);
+    if(action==='account-role-suggestions')return await service.accountRoleSuggestions(scope,AccountFiveResolveSchema.parse(req.body).revision,archive);
     if(action==='resolve-account-five')return await service.resolveAccountFive(scope,AccountFiveResolveSchema.parse(req.body).revision);
     if(action==='account-five-roles')return await service.confirmAccountFiveRoles(scope,AccountFiveRolesWriteSchema.parse(req.body));
     return await service.selectAccountFive(req.ownerSession.owner.id,scope,AccountFiveWriteSchema.parse(req.body));

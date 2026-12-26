@@ -4,9 +4,11 @@ import {AccountFiveStateSchema,type AccountFive,type ResolvedAccountFive} from '
 import {confirmAccountRoles,resolveSavedAccountFive,sameAccountRoles} from '../account-five';
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
+import AccountRoleSuggestions from './AccountRoleSuggestions.vue';
 const props=defineProps<{path:string;label:string;disabled?:boolean;autoApply?:boolean;appliedRevision?:number}>();
 const emit=defineEmits<{apply:[value:ResolvedAccountFive,roles:Record<string,number>,automatic:boolean];busy:[value:boolean];state:[value:'loading'|'present'|'none'|'unavailable']}>();
 const current=ref<AccountFive|null>(null),loading=ref(false),error=ref(''),roles=ref<Record<string,number>>({});
+const roleEdited=ref(false);
 const controller=new AbortController();onBeforeUnmount(()=>controller.abort());
 const retry={text:'',id:''};
 const roleNames=['Carry','Mid','Offlane','SemiSupport','Hard Support'];
@@ -16,7 +18,7 @@ const applied=computed(()=>!!current.value&&props.appliedRevision===current.valu
 let automaticRevision:number|undefined;
 const post=(body:unknown)=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
 async function load(){
- loading.value=true;automaticRevision=undefined;emit('state','loading');error.value='';
+ loading.value=true;automaticRevision=undefined;emit('state','loading');error.value='';roleEdited.value=false;
  try{const state=await readCatalog(props.path+'/account-five',AccountFiveStateSchema,controller.signal,post({}));
   if(!controller.signal.aborted){current.value=state.current;roles.value=Object.fromEntries(state.current?.roles?.map(p=>[p.accountId,p.rolePos])??[]);retry.text='';emit('state',state.current?'present':'none');}}
  catch(e){if(!controller.signal.aborted){emit('state','unavailable');error.value=e instanceof Error?e.message:'Не удалось прочитать ожидаемую пятёрку.';}}
@@ -56,8 +58,9 @@ async function apply(){
    <p v-else-if="!current.roles">Пятёрка сохранена. Назначьте роли один раз — они сохранятся для следующих открытий матчей этого этапа.</p>
    <fieldset :disabled="loading||disabled">
     <legend>Роли выбранных игроков</legend>
+    <AccountRoleSuggestions v-if="!current.roles&&!loading" :key="current.revision" :path="path" :current="current" :assignments="roles" :edited="roleEdited" :disabled="disabled" @suggest="roles=$event" />
     <label v-for="p in current.players" :key="p.accountId">{{p.name}} · ID {{p.accountId}}
-     <select v-model.number="roles[p.accountId]" :aria-label="'Роль '+p.name">
+     <select v-model.number="roles[p.accountId]" :aria-label="'Роль '+p.name" @change="roleEdited=true">
       <option :value="undefined" disabled>Выберите роль</option>
       <option v-for="(name,index) in roleNames" :key="index" :value="index+1">{{name}}</option>
      </select>

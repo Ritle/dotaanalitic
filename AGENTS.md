@@ -1,5 +1,14 @@
 # AGENTS.md — Dota 2 Pro Analytics
 
+Owner decision 2026-12-26 — statistical role suggestions. For current roster preparation,
+the unique most frequent observed role in recent verified professional maps may be
+suggested even when individual maps disagree. Prefer evidence from the exact selected
+five when sufficient; otherwise use recent account history. Show counts, period and
+provider-estimate basis. Ties and duplicate primary roles must not be resolved by a
+leftover position. Preserve manual assignments. This is a current preparation policy,
+not confirmed historical role availability or a model-quality claim. See
+`docs/ACCOUNT_FIVE_STATISTICAL_ROLES.md` for implemented bounds and remaining rollout.
+
 Owner decision 2026-12-25 — upcoming roster source precedence. When a provider registration name conflicts with recent played-map evidence, prefer the recent actual participants and their account-backed names for the expected lineup. A disputed PandaScore player label must not force a nickname search or block selection of a verified numeric map participant. Keep the provider record separate; do not infer an alias or merge identities by elimination. Owner edits remain authoritative. Recent maps support an expected future lineup, not guaranteed attendance or historical pre-start availability. See `docs/AUTOMATIC_UPCOMING_PREPARATION.md#приоритет-участников-сыгранных-карт` for the Cloud Rising example and implementation status.
 
 Owner decision 2026-12-04. Move operational data and scheduled collection to the service on the private VPS in verifiable stages. PC1 and PC2 are operator workstations. Authoritative roster changes belong to the authenticated owner and a shared revision. During migration preserve the previously chosen PC1 confirmations on conflicts. Verify restored inputs and concurrent updates before switching writers. See `docs/SHARED_RESEARCH_REGISTRY.md` for current ownership and remaining local dependencies.

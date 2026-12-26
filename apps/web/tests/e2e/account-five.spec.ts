@@ -14,8 +14,10 @@ import {RosterCatalogueService} from '../../../api/src/modules/upcoming/catalogu
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string;
 const original=RosterCatalogueService.prototype.prepareTournamentTeam;
 const fixture=syntheticCatalogue();
+const previousNodeEnv=process.env.NODE_ENV;
 test.setTimeout(150000);
 test.beforeAll(async()=>{
+ process.env.NODE_ENV='test'; // Authority writes in this fixture must stay in its isolated DB.
  database=await testDatabase();password=randomBytes(24).toString('base64url');
  await new AuthService(database.db).provision('synthetic-account-five-ui',password);
  // Synthetic map evidence only. Numeric lookup, save, resolve and role writes use the real API/database.
@@ -33,12 +35,21 @@ test.beforeAll(async()=>{
   pandascoreFetch:async url=>Response.json(url.pathname.endsWith('/rosters')?syntheticRosters():syntheticSchedule())});
  await api.listen({host:'127.0.0.1',port:3151});
 });
-test.afterAll(async()=>{RosterCatalogueService.prototype.prepareTournamentTeam=original;await api?.close();await database?.close();});
+test.afterAll(async()=>{RosterCatalogueService.prototype.prepareTournamentTeam=original;await api?.close();await database?.close();if(previousNodeEnv===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=previousNodeEnv;});
 test('save numeric fives without aliases, reopen, choose roles and use both teams in a match',async({page},testInfo)=>{
  test.setTimeout(150000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  let roleWrites=0;page.on('request',r=>{if(r.url().endsWith('/account-five-roles')&&r.method()==='POST')roleWrites++;});
  let historyFails=false,historyConflict=false;
+ let releaseRoleHints:()=>void=()=>{};
+ const roleHintGate=new Promise<void>(resolve=>{releaseRoleHints=resolve;});
+ await page.route('**/catalogue/account-role-suggestions',async route=>{
+  const alpha=route.request().url().includes('/74001/');
+  if(alpha)await roleHintGate;
+  const {revision}=route.request().postDataJSON(),at=new Date().toISOString(),offset=alpha?0:6;
+  await route.fulfill({json:{revision,policy:'account-role-frequency-v1',checkedAt:at,fromAt:new Date(Date.now()-60*86400000).toISOString(),windowDays:60,maxMaps:20,source:'stratz_map_position',basis:'provider_estimate',status:'ready',reason:null,availableMaps:3,sampledMaps:3,
+   players:fixture.players.slice(offset,offset+5).map((p,i)=>{const rolePos=alpha&&i<2?2-i:i+1;return {accountId:String(p.account_id),rolePos,scope:'exact_five',n:3,topCount:3,distribution:Array.from({length:5},(_,k)=>k===rolePos-1?3:0),evidence:[],reasons:[]};})}});
+ });
  await page.route('**/teams/74001/catalogue/account-five-history',route=>{
   if(historyFails)return route.fulfill({status:503,json:{error:{message:'Синтетический архив недоступен.'}}});
   if(historyConflict)return route.fulfill({status:409,json:{error:{code:'ACCOUNT_FIVE_CHANGED'}}});
@@ -75,6 +86,9 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
    await panel.getByRole('button',{name:'Назначить роли',exact:true}).click();
    const selects=panel.getByRole('combobox'),saveRoles=panel.getByRole('button',{name:'Сохранить роли пятёрки',exact:true});
    await expect(selects).toHaveCount(5);await expect(saveRoles).toBeDisabled();
+   await selects.nth(0).selectOption('1');releaseRoleHints();
+   await expect(panel.getByRole('complementary',{name:'Роли по частоте игр'})).toContainText('3 из 3 карт');
+   await expect(selects.nth(0)).toHaveValue('1');
    for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));
    await selects.nth(4).selectOption('1');await expect(saveRoles).toBeDisabled();
    await selects.nth(4).selectOption('5');await saveRoles.click();
@@ -105,7 +119,7 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
    for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));
    continue;
   }
-  else{await expect(use).toBeDisabled();for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));}
+  else{await expect(panel).toContainText('Основные роли подставлены по частоте игр');await expect(use).toBeEnabled();for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));}
   await use.click();await expect(panel).toContainText('Сохранённая пятёрка и роли применены.');await expect(panel).toContainText('редакция 2');
  }
  await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();

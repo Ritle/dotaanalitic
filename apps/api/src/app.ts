@@ -75,6 +75,7 @@ import {RoleProfileService} from './modules/catalog/role-profile-service.js';
 import {registerRoleProfiles} from './modules/catalog/role-profiles-http.js';
 import {RankedPracticeService,registerRankedPractice} from './modules/catalog/ranked-practice.js';
 import {registerRosterCatalogue} from './modules/upcoming/catalogue-http.js';
+import {AccountRoleService} from './modules/upcoming/account-role-service.js';
 import {SharedCatalogueSearch,readSharedCatalogue} from './modules/upcoming/shared-catalogue.js';
 import {RosterCatalogueService,liveCatalogueProvider,type CatalogueProvider} from './modules/upcoming/catalogue-service.js';
 import {SteamAliasClient} from '@dota/ingestion';
@@ -195,7 +196,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   const sharedOwnerRoles=!direct&&config.LINEUP_SYNC_ORIGIN&&config.LINEUP_SYNC_ORIGIN!=='pc1'&&registryAddress?
     new SharedOwnerRoles(()=>withRegistry(registryAddress,config.LINEUP_SYNC_SSH_DIR,readOwnerTemplates)):undefined;
   const steamAliases=!options.db&&!options.catalogueProvider&&config.NODE_ENV!=='test'?SteamAliasClient.forDatabase(db):undefined;
-  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles,direct,steamAliases,roleProfiles);
+  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles,direct,steamAliases,roleProfiles,new AccountRoleService(db,config,options.roleProfileFetch));
   const history=new HistoryRefreshService(db,config.DATABASE_URL);
   registerRosterCatalogue(app,rosterCatalogue,history,descriptiveDb);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));
