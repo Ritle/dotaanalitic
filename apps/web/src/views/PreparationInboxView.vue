@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AccountFiveReadiness from '../components/AccountFiveReadiness.vue';
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
 import {useQueryClient} from '@tanstack/vue-query';
 import type {RosterCatalogueBinding} from '@dota/contracts';
@@ -50,7 +51,7 @@ const reasons:Record<string,string>={
  manual_protected:'Есть отдельное решение владельца',source_stale:'Заявка устарела',
  identity_unverified:'Не подтверждена принадлежность аккаунта игроку',identity_conflict:'Данные аккаунта противоречат друг другу',
  source_older_than_decision:'Заявка получена раньше последнего подтверждения',source_receipt_missing:'Нет свежей заявки турнира'
- ,account_five_invalid:'Проверьте сохранённую пятёрку',source_receipt_mismatch:'Не удалось проверить источник заявки',
+ ,account_five_changed:'Состав изменился — обновите список',account_five_invalid:'Проверьте сохранённую пятёрку',source_receipt_mismatch:'Не удалось проверить источник заявки',
  team_not_in_roster:'Команды нет в текущей заявке',source_duplicate_team:'Команда повторяется в заявке',source_duplicate_player:'Игрок повторяется в заявке'
 };
 function reasonLabel(key:string){return reasons[key]??'Проверьте данные заявки';}
@@ -90,7 +91,7 @@ async function load(){
 onMounted(()=>{
  void load();
  timer=setInterval(()=>{
-  if(document.visibilityState==='visible'&&!active.value&&deliveries.value.some(row=>row.delivered&&row.stageCheck))void load();
+  if(document.visibilityState==='visible'&&!active.value&&(deliveries.value.some(row=>row.delivered&&row.stageCheck)||inbox.value?.automaticReady?.length))void load();
  },60000);
 });
 async function open(issue:Issue){
@@ -161,6 +162,15 @@ async function saved(scope:'stage'|'general'|'accounts',binding:RosterCatalogueB
     <p v-if="inbox.waitingStages" class="warning">Этапов без свежей проверки {{inbox.waitingStages}}. Сервер ждёт заявки или повторяет загрузку.</p>
     <p v-if="inbox.pendingChecks" class="hint">После изменения общей пятёрки ожидают проверки {{inbox.pendingChecks}} заявок.</p>
     <p v-if="!teams.length&&!error&&!loading">{{inbox.activeStages?'Нет открытых вопросов по проверенным заявкам.':'Пока нет активных этапов.'}}</p>
+    <details v-if="inbox.automaticReady?.length" class="automatic-ready">
+     <summary>Готовы автоматически · {{inbox.automaticReady.length}}</summary>
+     <p class="hint">Эти пятёрки можно использовать для сравнения. Подтверждение владельцем не подменяется автоматической оценкой.</p>
+     <article v-for="row in inbox.automaticReady" :key="row.tournamentId+':'+row.providerTeamId">
+      <h3>{{row.name??'Команда '+row.providerTeamId}} · {{row.label}}</h3>
+      <AccountFiveReadiness :preparation="row.preparation"/>
+      <RouterLink :to="'/tournament-rosters/'+row.tournamentId">Открыть турнир и матчи →</RouterLink>
+     </article>
+    </details>
     <div v-if="teams.length" class="filters">
      <label>Команда или турнир<input v-model="search" type="search" placeholder="Название или ID" :disabled="!!active"></label>
      <label>Причина<select v-model="reason" :disabled="!!active">

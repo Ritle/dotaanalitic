@@ -1,3 +1,4 @@
+import {readAccountFivePreparation} from './account-five-preparation.js';
 import {randomUUID,createHash} from 'node:crypto';
 import {accountFiveHistory,readFiveParticipation} from './account-five-history.js';
 import type {AccountRoleService} from './account-role-service.js';
@@ -176,7 +177,7 @@ export class RosterCatalogueService{
  async inbox(owner:string,includeChecks=false){
    if(!this.direct)throw new GeneralError(false);
    const [rows,options]=await Promise.all([this.direct.pendingTeams(),this.upcoming.tournaments()]);
-   const waiting=new Set<string>(),issues=[];
+   const waiting=new Set<string>(),issues=[],automaticReady=[];
    const checks=[];
    let pendingChecks=0;
    for(const row of rows){
@@ -184,13 +185,17 @@ export class RosterCatalogueService{
      if(row.changed){pendingChecks++;continue;}
      if(includeChecks&&row.stageCheck&&row.status)checks.push({tournamentId:row.tournamentId,providerTeamId:row.providerTeamId,
        stageCheck:row.stageCheck,status:row.status,reasons:row.reasons??[],checkedAt:row.checked.toISOString()});
-     if(row.status==='ready')continue;
      const option=options.find(t=>t.id===row.tournamentId);
+     if(row.status==='ready'){
+      if(row.accountPreparation?.basis==='statistical')automaticReady.push({tournamentId:row.tournamentId,label:option?.label??'Этап '+row.tournamentId,
+       providerTeamId:row.providerTeamId,name:option?.opponents.find(t=>t.providerTeamId===row.providerTeamId)?.name??null,preparation:row.accountPreparation});
+      continue;
+     }
      issues.push({tournamentId:row.tournamentId,label:option?.label??'Этап '+row.tournamentId,
        providerTeamId:row.providerTeamId,name:option?.opponents.find(t=>t.providerTeamId===row.providerTeamId)?.name??null,
        checkedAt:row.checked.toISOString(),reasons:row.reasons??[]});
    }
-   const missing=issues.filter(i=>!i.name);
+   const missing=[...issues,...automaticReady].filter(i=>!i.name);
    if(missing.length){
     // Display labels only. No provider lookup or identity resolution from a name.
     const labels=await sql<{stage:string;team:string;name:string|null}>`
@@ -206,7 +211,7 @@ export class RosterCatalogueService{
     for(const i of missing)i.name=labels.rows.find(r=>r.stage===i.tournamentId&&r.team===i.providerTeamId)?.name??null;
    }
    return InboxSchema.parse({checkedAt:new Date().toISOString(),activeStages:new Set(rows.map(r=>r.tournamentId)).size,
-     waitingStages:waiting.size,pendingChecks,issues,...(includeChecks?{checks}:{})});
+     waitingStages:waiting.size,pendingChecks,issues,automaticReady,...(includeChecks?{checks}:{})});
  }
  private async tournamentSource(scope:TournamentTeam){
    const cached=await this.upcoming.tournament(scope.tournamentId);
@@ -426,7 +431,13 @@ export class RosterCatalogueService{
   const proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
   const stageOrganization=savedStage??(proof?{...proof,decision:null}:undefined);
   const shared=await this.sharedState(scope.teamId,state.binding,editSaved);
-  const base={providerTeamId:scope.teamId,rosterSha256,revision,registrySha256:null,players:[],binding:state.binding,stageOrganization,...shared};
+  const accountPreparation=await withAccountFiveAuthority(this.db,db=>readAccountFivePreparation(db,scope));
+  const base={providerTeamId:scope.teamId,rosterSha256,revision,registrySha256:null,players:[],binding:state.binding,stageOrganization,...shared,
+   ...(accountPreparation?{accountPreparation}:{})};
+  if(!editSaved&&accountPreparation){
+   return TournamentTeamRolesPreparationSchema.parse({...base,binding:null,sharedAccounts:undefined,
+    status:accountPreparation.status==='ready'?'ready':'review',accountPreparation});
+  }
   if(rosters.status!=='ready'){
    const status=state.binding?.usable?'ready':team.players.length<5?'incomplete':'review';
    return TournamentTeamRolesPreparationSchema.parse({...base,status,...await this.savedRoles(owner,state.binding,scope.tournamentId,false)});

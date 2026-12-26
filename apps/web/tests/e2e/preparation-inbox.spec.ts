@@ -90,6 +90,7 @@ async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},st
   if(path.endsWith('/auth/me'))return route.fulfill({json:{owner:{id:randomUUID(),login:'synthetic-review'},expiresAt:'2099-01-01T00:00:00.000Z',csrfToken:'synthetic'}});
   if(path.endsWith('/auth/access'))return route.fulfill({json:{role:owner?'owner':'user',canManageLineups:owner}});
   calls.push(path);
+  if(path.endsWith('/catalogue/account-five'))return route.fulfill({json:{current:null}});
   if(path.endsWith('/preparation-inbox'))return route.fulfill({json:{checkedAt:now,activeStages:2,waitingStages:0,pendingChecks:writes===2?2:0,
     issues:writes===2?[]:['71','72'].map(tournamentId=>({tournamentId,label:'Event '+tournamentId,
      providerTeamId:'75',name:'Synthetic Five',checkedAt:now,reasons:['five_requires_selection']}))}});
@@ -251,6 +252,7 @@ test('Steam refresh respects a pause, keeps roles on outages and stops on a chan
  await page.route('**/catalogue/steam-progress',route=>route.fulfill({status:++checks===1?503:409,json:{}}));
  await page.goto('/preparation');
  await page.getByRole('button',{name:'Проверить'}).first().click();
+ await page.getByText('Заявка, роли и поиск аккаунтов',{exact:true}).click();
  await page.getByRole('checkbox',{name:'Player 0'}).check();
  const position=page.getByRole('combobox',{name:'Роль Player 0'});
  await position.selectOption('4');

@@ -1,8 +1,13 @@
 import {z} from 'zod';
+import {AccountFivePreparationSchema} from './account-five-contract.js';
 import {CatalogIdSchema,RosterCatalogueApplySchema} from '@dota/contracts';
 import {TournamentTeamRolesPreparationSchema} from '../catalog/lineup-templates-contract.js';
 
 export const InboxSchema=z.object({
+  automaticReady:z.array(z.object({
+   tournamentId:CatalogIdSchema,label:z.string(),providerTeamId:CatalogIdSchema,name:z.string().nullable(),
+   preparation:AccountFivePreparationSchema.refine(p=>p.status==='ready'&&p.basis==='statistical')
+  }).strict()).optional(),
   checks:z.array(z.object({
     tournamentId:CatalogIdSchema,providerTeamId:CatalogIdSchema,stageCheck:z.string().regex(/^[0-9a-f]{64}$/),
     checkedAt:z.iso.datetime(),status:z.enum(['review','ready','unavailable']),reasons:z.array(z.string())

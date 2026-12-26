@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AccountFiveReadiness from '../components/AccountFiveReadiness.vue';
 import LineupSyncStatus from '../components/LineupSyncStatus.vue';
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
@@ -80,6 +81,8 @@ function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
  }
  const bindings=sides.flatMap(({preparation})=>preparation?.binding?.usable?[preparation.binding]:[]);
  const players=bindings.flatMap(binding=>binding.players);
+ const numeric=sides.flatMap(s=>s.preparation?.accountPreparation?.players??s.preparation?.binding?.players??[]);
+ if(numeric.length===10&&new Set(numeric.map(p=>p.accountId)).size!==10)return {tone:'warning',messages:['Проверьте составы обеих команд · аккаунты пересекаются']};
  if(bindings.length===2&&(bindings[0]!.teamId===bindings[1]!.teamId||
    new Set(players.map(p=>p.playerId)).size!==10||new Set(players.map(p=>p.accountId)).size!==10||
    new Set(players.map(p=>p.providerPlayerId)).size!==10)){
@@ -88,6 +91,7 @@ function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
  const unresolved=sides.flatMap(({opponent,preparation})=>{
   const name=upcomingTeamLabel(opponent);
   if(errors.value[opponent.providerTeamId])return ['Проверка недоступна · '+name];
+  if(preparation?.accountPreparation)return preparation.accountPreparation.status==='ready'?[]:['Проверьте выбранную пятёрку · '+name];
   if(preparation?.status!=='ready'||!preparation.binding?.usable)return ['Проверьте состав · '+name];
   switch(preparation.roleReadiness){
    case 'confirmed':case 'automatic':return [];
@@ -96,7 +100,7 @@ function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
    default:return ['Проверка ролей недоступна · '+name];
   }
  });
- const automatic=sides.filter(s=>s.preparation?.roleReadiness==='automatic').map(s=>'Роли сохранены автоматически · '+upcomingTeamLabel(s.opponent));
+ const automatic=sides.filter(s=>s.preparation?.roleReadiness==='automatic'||s.preparation?.accountPreparation?.basis==='statistical').map(s=>'Роли готовы автоматически · '+upcomingTeamLabel(s.opponent));
  return unresolved.length?{tone:'warning',messages:[...unresolved,...automatic]}:{tone:'success',messages:automatic.length?automatic:['Роли обеих команд подтверждены']};
 }
 const lifetime=new AbortController();
@@ -144,7 +148,7 @@ async function prepare(id:string,signal:AbortSignal){
   const history=value.history;
   if(history)cache.setQueryData<HistoryRefreshResponse>(['history-refresh',history.teamId],previous=>
    (previous?.run?.updatedAt??'')>(history.run?.updatedAt??'')?previous:history);
-  prepared.value[id]=value;
+  prepared.value[id]=value.accountPreparation?{...value,status:value.accountPreparation.status==='ready'?'ready':'review'}:value;
  }catch(e){if(!signal.aborted)errors.value[id]=message(e);}
 }
 async function load(force=false){
@@ -194,7 +198,7 @@ async function loadSavedEditor(id:string){
  try{
   const value=await readPreparation(id,signal,true);
   if(signal.aborted||request!==editRequest||expanded.value!==id)return;
-  prepared.value[id]=value;
+  prepared.value[id]=value.accountPreparation?{...value,status:value.accountPreparation.status==='ready'?'ready':'review'}:value;
  }catch(e){if(!signal.aborted&&request===editRequest&&expanded.value===id)editError.value=message(e);}
  finally{if(request===editRequest)editLoading.value='';}
 }
@@ -203,7 +207,7 @@ function toggleReview(id:string){
  if(expanded.value===id){expanded.value='';return;}
  savedTeam.value='';
  expanded.value=id;
- if(prepared.value[id]?.status==='ready')void loadSavedEditor(id);
+ if(prepared.value[id]?.status==='ready'||prepared.value[id]?.accountPreparation)void loadSavedEditor(id);
 }
 function invalidateMatchCatalogues(){
  return Promise.all([cache.invalidateQueries({queryKey:['roster-catalogue']}),cache.invalidateQueries({queryKey:['roster-prepared']})]);
@@ -280,10 +284,10 @@ function historyFinished(id:string){
    <p v-if="pageError" role="alert">{{pageError}}</p>
    <p v-else-if="source&&!fresh" class="hint">Показаны сохранённые заявки и роли. Для изменения пятёрок и ролей обновите заявки.</p>
    <p v-else-if="source&&!teams.length">Источник пока не опубликовал участников.</p>
-   <p v-if="teams.length&&owner" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют подтверждения {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
+   <p v-if="teams.length&&owner" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют внимания {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
    <p v-else-if="loading" role="status">Загружаем заявки…</p>
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
-   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
+   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!prepared[team.providerTeamId]?.accountPreparation&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
     <div v-if="overlaps.get(team.providerTeamId)?.length" class="warning">
      <strong>В PandaScore одни игроки указаны у нескольких команд</strong>
@@ -302,6 +306,11 @@ function historyFinished(id:string){
      <button type="button" @click="reloadHints(team.providerTeamId)">Перечитать подсказки</button>
     </p>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
+    <template v-else-if="prepared[team.providerTeamId]?.accountPreparation">
+     <AccountFiveReadiness :preparation="prepared[team.providerTeamId]!.accountPreparation!"/>
+     <button v-if="fresh" type="button" :aria-expanded="expanded===team.providerTeamId" @click="toggleReview(team.providerTeamId)">{{expanded===team.providerTeamId?'Свернуть редактор':'Изменить пятёрку'}}</button>
+     <p class="hint">Роли можно изменить в форме матча.</p>
+    </template>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
      <strong>{{prepared[team.providerTeamId]?.roleReadiness==='confirmed'&&savedRoleRows[team.providerTeamId]?'✓ Роли пятёрки подтверждены':prepared[team.providerTeamId]?.roleReadiness==='automatic'&&savedRoleRows[team.providerTeamId]?'✓ Роли сохранены автоматически':'✓ Аккаунты пятёрки готовы'}}</strong>
      <p v-if="prepared[team.providerTeamId]?.generalRolesConfirmedAt" class="hint">Общий шаблон владельца · {{dateLabel(prepared[team.providerTeamId]!.generalRolesConfirmedAt!)}}</p>

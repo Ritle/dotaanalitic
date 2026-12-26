@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {AccountFivePreparationSchema} from '../upcoming/account-five-contract.js';
 import {CatalogIdSchema,HistoryRefreshResponseSchema,OwnerLoginSchema,RecentFiveSchema,Steam32Schema,TournamentTeamPreparationSchema} from '@dota/contracts';
 export const OwnerPermissionErrorSchema=z.object({error:z.object({code:z.literal('OWNER_REQUIRED')})});
 export const AccountAccessSchema=z.object({role:z.enum(['owner','user']),canManageLineups:z.boolean()}).strict();
@@ -28,6 +29,7 @@ export const SteamRefreshSchema=z.object({progress:SteamProgressSchema,
  progress.accounts.some(a=>a.accountId===l.accountId&&a.state==='matched'&&a.at===l.observedAt)));
 export type SteamRefresh=z.infer<typeof SteamRefreshSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
+ accountPreparation:AccountFivePreparationSchema.optional(),
  steamProgress:SteamProgressSchema.optional(),
  recentFives:z.array(RecentFiveSchema).max(3).optional(),recentFivesUnavailable:z.literal(true).optional(),
  recentFivesByAccounts:z.literal(true).optional(),

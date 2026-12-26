@@ -18,6 +18,7 @@ import {AccountRoleService} from '../src/modules/upcoming/account-role-service';
 import {accountRoleFrequency} from '../src/modules/upcoming/account-role-contract';
 import {syntheticRoleReport} from '../../../tests/helpers/account-role-report';
 import * as sharedRoles from '../src/modules/upcoming/account-role-shared';
+import {readAccountFivePreparation} from '../src/modules/upcoming/account-five-preparation';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,rosterSha:string;
 const fixture=syntheticCatalogue(),scope={tournamentId:'71001',teamId:'74001'},base='/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/';
 const at=new Date().toISOString(),started=new Date(Date.now()-86400000).toISOString(),mapSha='b'.repeat(64);
@@ -205,10 +206,52 @@ test('inbox uses current account revision and fresh limited snapshots without re
   VALUES(${scoped.tournamentId},${receipt.id},${scoped.teamId},'review',ARRAY['account_link_missing'])`.execute(db);
  const read=async()=>new GeneralLineups(fn=>fn(db)).pendingTeams();
  expect((await read())[0]).toMatchObject({status:'review',reasons:['roles_missing'],changed:false,stageCheck:null});
+ const cached=syntheticRoleReport(players.map(p=>p.accountId),first.revision,new Date().toISOString()),text=JSON.stringify(cached),accounts=JSON.stringify(players.map(p=>p.accountId).sort());
+ await sql`INSERT INTO preparation_authority.account_role_jobs(accounts,report_text,report_sha256,checked_at,expires_at)
+  VALUES(${accounts}::jsonb,${text},encode(sha256(convert_to(${text},'UTF8')),'hex'),${cached.checkedAt},${cached.checkedAt}::timestamptz+interval '1 hour')
+  ON CONFLICT(accounts) DO UPDATE SET report_text=excluded.report_text,report_sha256=excluded.report_sha256,checked_at=excluded.checked_at,expires_at=excluded.expires_at`.execute(db);
+ expect((await read())[0]).toMatchObject({status:'ready',reasons:[],accountPreparation:{basis:'statistical',revision:1,report:cached}});
+ expect(await readAccountFive(db,scoped)).toEqual(first);
+ const beforeProvider=fixture.calls.length;
+ // inbox does not resolve profiles or write the owner's choice.
+ const upcoming={tournaments:async()=>[{id:scoped.tournamentId,label:'Synthetic event',opponents:[{providerTeamId:scoped.teamId,name:'Synthetic'}]}]};
+ const inboxService=new RosterCatalogueService(db,upcoming as never,fixture.provider,undefined,undefined,undefined,new GeneralLineups(fn=>fn(db)));
+ const inbox=await inboxService.inbox((await sql<{id:string}>`SELECT id FROM app_users LIMIT 1`.execute(db)).rows[0]!.id);
+ expect(inbox.issues).toHaveLength(0);expect(inbox.automaticReady).toHaveLength(1);
+ expect(inbox.automaticReady![0]!.preparation.basis).toBe('statistical');expect(fixture.calls).toHaveLength(beforeProvider);
+ const changing=vi.spyOn(accountStore,'readAccountFive').mockResolvedValueOnce(first).mockResolvedValueOnce({...first,revision:2});
+ try{expect(await readAccountFivePreparation(db,scoped)).toMatchObject({status:'review',basis:null,reasons:['account_five_changed']});}
+ finally{changing.mockRestore();}
+ const stale=syntheticRoleReport(players.map(p=>p.accountId),first.revision,new Date(Date.now()-7200000).toISOString()),staleText=JSON.stringify(stale);
+ await sql`UPDATE preparation_authority.account_role_jobs SET report_text=${staleText},report_sha256=encode(sha256(convert_to(${staleText},'UTF8')),'hex'),
+  checked_at=${stale.checkedAt},expires_at=${stale.checkedAt}::timestamptz+interval '1 hour' WHERE accounts=${accounts}::jsonb`.execute(db);
+ expect((await read())[0]).toMatchObject({status:'review',reasons:['roles_missing']});
  await saveAccountFiveRoles(db,scoped,{requestId:randomUUID(),expectedRevision:first.revision,confirmedByOwner:true,roles:players.map((p,i)=>({accountId:p.accountId,rolePos:i+1}))});
- expect((await read())[0]).toMatchObject({status:'ready',reasons:[],changed:false,stageCheck:null});
+ expect((await read())[0]).toMatchObject({status:'ready',reasons:[],changed:false,stageCheck:null,accountPreparation:{basis:'owner'}});
  const other={tournamentId:scoped.tournamentId,teamId:'98993'};
  await saveAccountFive(db,other,input(),selection(other));
  expect((await read())[0]).toMatchObject({status:'review',reasons:['entrant_overlap']});
  expect((await sql`SELECT status,reasons FROM preparation_authority.worker_results WHERE stage=${scoped.tournamentId}`.execute(db)).rows[0]).toEqual({status:'review',reasons:['account_link_missing']});
+});
+
+test('tournament preparation displays the same numeric readiness without local provider-name bindings',async()=>{
+ const db=database.db,current=await readAccountFive(db,scope);expect(current?.roles).toHaveLength(5);
+ const roster=await app.inject({url:'/api/v1/upcoming/tournaments/71001',headers:{cookie}});
+ const snapshot=roster.json().snapshot,body=JSON.stringify(snapshot);
+ await sql`INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until,attempted_at)
+  VALUES(${scope.tournamentId},1,now()+interval '1 hour',now()-interval '1 minute')`.execute(db);
+ await sql`INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at)
+  VALUES(${scope.tournamentId},1,'pandascore',${body},encode(sha256(convert_to(${body},'UTF8')),'hex'),${snapshot.source.fetchedAt})`.execute(db);
+ const before=fixture.calls.length;
+ const result=await post('prepare',{});expect(result.statusCode,result.body).toBe(200);
+ expect(result.json()).toMatchObject({status:'ready',binding:null,players:[],accountPreparation:{status:'ready',basis:'owner',revision:current!.revision,roles:current!.roles}});
+ expect(fixture.calls).toHaveLength(before);expect(await readAccountFive(db,scope)).toEqual(current);
+ const read=vi.spyOn(accountStore,'readAccountFive').mockResolvedValue({...current!,roles:undefined});
+ const report=syntheticRoleReport(current!.players.map(p=>p.accountId),current!.revision,new Date().toISOString());
+ const roles=vi.spyOn(sharedRoles,'readSharedAccountRoles').mockResolvedValue(report);
+ try{
+  const response=await post('prepare',{});expect(response.statusCode,response.body).toBe(200);
+  expect(response.json()).toMatchObject({status:'ready',binding:null,accountPreparation:{basis:'statistical',report}});
+ }finally{read.mockRestore();roles.mockRestore();}
+ expect(await readAccountFive(db,scope)).toEqual(current);
 });

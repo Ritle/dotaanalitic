@@ -19,6 +19,19 @@ export const AccountFiveSchema=z.object({revision:z.number().int().positive(),to
  .refine(rows=>new Set(rows.map(p=>p.accountId)).size===5),
  roles:roles.optional(),basis:z.literal('owner_selected_map_participants')}).strict();
 export type AccountFive=z.infer<typeof AccountFiveSchema>;
+export const AccountFivePreparationSchema=z.object({
+ status:z.enum(['ready','review','unavailable']),reasons:z.array(z.string()),revision:z.number().int().positive(),checkedAt:z.iso.datetime(),
+ players:z.array(z.object({accountId:Steam32Schema,name:z.string().min(1).max(256)}).strict()).length(5)
+  .refine(rows=>new Set(rows.map(p=>p.accountId)).size===5),
+ basis:z.enum(['owner','statistical']).nullable(),roles:roles.optional(),report:AccountRoleReportSchema.optional()
+}).strict().refine(value=>{
+ if(value.status!=='ready')return value.basis===null&&!value.roles&&!value.report;
+ if(value.reasons.length||!value.basis||!value.roles||value.roles.some(r=>!value.players.some(p=>p.accountId===r.accountId)))return false;
+ if(value.basis==='owner')return !value.report;
+ const automatic=automaticAccountRoles(value.players.map(p=>p.accountId),value.revision,value.report??null);
+ return !!automatic&&automatic.every(r=>value.roles!.some(p=>p.accountId===r.accountId&&p.rolePos===r.rolePos));
+});
+export type AccountFivePreparation=z.infer<typeof AccountFivePreparationSchema>;
 export const AccountFiveStateSchema=z.object({current:AccountFiveSchema.nullable()}).strict();
 export const AccountFiveResolveSchema=z.object({revision:z.number().int().positive()}).strict();
 export const AccountFivePrepareSchema=AccountFiveResolveSchema.extend({automaticRoles:z.literal(true).optional()});
