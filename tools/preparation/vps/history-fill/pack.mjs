@@ -20,7 +20,7 @@ await build({entryPoints:[root+'/run.mjs'],bundle:true,format:'esm',platform:'no
       return {contents:text.replace(loader,'import {z} from '+JSON.stringify(zod)+';'),loader:'js',resolveDir:resolve('tools/research/descriptive-vps')};
     });
   }}]});
-const files=['schema.sql','install.sql','install-archive.sql','dota-history-fill.service','dota-history-fill.timer'];
+const files=['schema.sql','install.sql','install-archive.sql','intake-schema.sql','install-intake.sql','dota-history-fill.service','dota-history-fill.timer'];
 for(const name of files)await copyFile(root+'/'+name,out+'/'+name);
 const migration='112_preparation_gap_requests.sql';
 await copyFile('packages/db/migrations/'+migration,out+'/'+migration);

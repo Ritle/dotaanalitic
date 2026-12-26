@@ -4,6 +4,7 @@ import {Steam32Schema} from '../../../../packages/contracts/dist/index.js';
 import {parseSource} from '../../../../packages/ingestion/dist/index.js';
 import {candidate,insertNewMap} from '../../../research/descriptive-vps/feed.mjs';
 import {assertDestination,digest} from '../../../research/descriptive-vps/store.mjs';
+import {collectAndRelease} from './intake.mjs';
 
 const day=86400000;
 export async function activeFives(db){
@@ -64,7 +65,8 @@ async function plan(tx,accounts,cutoff){
   }
   const priority=m=>Math.min(...m.players.map(p=>accounts.indexOf(p.account)));
   pending.sort((a,b)=>priority(a)-priority(b)||b.start-a.start||a.id.localeCompare(b.id));
-  return {pending,summary:{accounts:index.length,accountsWithMaps:index.filter(a=>a.candidates.length).length,
+  const candidates=[...maps.values()].sort((a,b)=>priority(a)-priority(b)||b.start-a.start||a.id.localeCompare(b.id));
+  return {pending,candidates,summary:{accounts:index.length,accountsWithMaps:index.filter(a=>a.candidates.length).length,
     cappedAccounts:index.filter(a=>a.candidates.length===60).length,found:maps.size,
     awaitingExposure:maps.size-eligible.length,existing:eligible.filter(x=>x.present).length,
     conflicts:[...maps.values()].filter(m=>m.conflict).length,due:pending.length}};
@@ -132,7 +134,8 @@ async function retrieve(tx,client,pending,summary){
   }
 }
 
-export async function fill(db,fives,client){
+export async function fill(db,fives,client,{collectUnreleased=false}={}){
+  assert.equal(typeof collectUnreleased,'boolean','invalid_intake_option');
   await assertDestination(db);
   return db.transaction().execute(async tx=>{
     await sql`SET LOCAL lock_timeout='4s'`.execute(tx);
@@ -140,11 +143,12 @@ export async function fill(db,fives,client){
       date_trunc('milliseconds',clock_timestamp()) AS cutoff`.execute(tx)).rows;
     if(!state.held)return {status:'busy'};
     const accounts=[...new Set(fives.flatMap(x=>x.accounts))];
-    if(!accounts.length)return {status:'idle'};
+    if(!accounts.length&&!collectUnreleased)return {status:'idle'};
     const scanned=await updateIndex(tx,client,accounts,state.cutoff);
-    const {pending,summary}=await plan(tx,accounts,state.cutoff);
+    const {pending,candidates,summary}=await plan(tx,accounts,state.cutoff);
     Object.assign(summary,{status:'completed',fives:fives.length,scanned,imported:0,invalid:0,deferred:0});
-    if(pending.length)await retrieve(tx,client,pending,summary);
+    if(collectUnreleased)await collectAndRelease(tx,candidates,client,summary,verify);
+    else if(pending.length)await retrieve(tx,client,pending,summary);
     summary.requests=client.requestsUsed;
     await sql`INSERT INTO history_gap_cycles(summary) VALUES(${JSON.stringify(summary)}::jsonb)`.execute(tx);
     return summary;

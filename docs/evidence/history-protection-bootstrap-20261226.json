@@ -1,0 +1,60 @@
+{
+  "format": "history-protection-bootstrap-summary-v1",
+  "preparedAt": "2026-12-26T19:29:02.118Z",
+  "reportSha256": "9da734ca0e94f9479e0d19d63bae35790658a5dcdd7b20a6f9f6934ddfb502f3",
+  "auditSha256": "6f06608ed8024c8dcfe3313c85d05b5aaa94451d1eca72566b18667b2918a2a8",
+  "generatorSha256": "6844c7f4c62dcda0dbb9dd38abce58d4de0d27a6a730e041ba6edfee77cf0c97",
+  "counts": {
+    "leagues": 40,
+    "series": 281,
+    "maps": 676,
+    "meetings": 143,
+    "pendingWindows": 1,
+    "sourceRefs": 12
+  },
+  "exposureRevisions": 53,
+  "claimsInstalled": false,
+  "receiptsInstalled": false,
+  "legacySources": [
+    {
+      "format": "four-edition-midpoint-bo3-registration-v1",
+      "sha256": "040a8de57c9fb4b5a7c0de5c208af4c18b358bf822cf33f4221ded6f171e4bbe",
+      "storedAt": "2026-11-23T02:06:08.935Z"
+    },
+    {
+      "format": "wallachia-historical-bo3-registration-v1",
+      "sha256": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+      "storedAt": "2026-11-23T02:06:44.381Z"
+    },
+    {
+      "format": "dl30-playoff-bo3-registration-v1",
+      "sha256": "11f9c1efd6ce0b633d32fae1d855ef2a71b039c6a46ec7a1ae1da82a43e9097c",
+      "storedAt": "2026-12-08T13:21:55.210Z"
+    },
+    {
+      "format": "h2-shared-series-reservation-v1",
+      "sha256": "bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc",
+      "storedAt": "2026-12-11T03:09:06.060Z"
+    }
+  ],
+  "headerCandidates": 64,
+  "headerScanIsExhaustive": false,
+  "pendingWindows": [
+    {
+      "from": "2027-01-08T00:00:00.000Z",
+      "until": "2027-02-02T00:00:00.000Z",
+      "leagueIds": []
+    }
+  ],
+  "status": "blocked",
+  "blockers": [
+    "legacy_source_inventory_requires_review",
+    "legacy_writer_cutover_required",
+    "protection_registry_unavailable"
+  ],
+  "coverageComplete": false,
+  "admissionAllowed": false,
+  "registrationPerformed": false,
+  "protectedOutcomesRead": false,
+  "productionWrites": 0
+}

@@ -1,0 +1,26 @@
+{
+  "format": "history-protection-publication-receipt-v1",
+  "verifiedAt": "2026-12-26T19:54:35.913Z",
+  "destination": "private-vps-research-registry",
+  "reports": [
+    {
+      "name": "pc1-history-protection-bootstrap-20261226-r1.json",
+      "sha256": "9da734ca0e94f9479e0d19d63bae35790658a5dcdd7b20a6f9f6934ddfb502f3",
+      "bytes": 32058,
+      "pointerSha256": "834f5d8afadbd69ecea59f0482d13852910376d96a98aa5a48d866fb105d272b",
+      "publishedAt": "2026-12-26T19:53:52.678Z"
+    },
+    {
+      "name": "pc1-history-protection-registry-audit-20261226-r1.json",
+      "sha256": "6f06608ed8024c8dcfe3313c85d05b5aaa94451d1eca72566b18667b2918a2a8",
+      "bytes": 41841,
+      "pointerSha256": "aa43bb688f803be38960e07cd3091e202c37b558f0bce43db1e3afe1c1d8f8c6",
+      "publishedAt": "2026-12-26T19:53:52.833Z"
+    }
+  ],
+  "verification": "separate_read_only_transaction_after_commit",
+  "exposureRevisions": 53,
+  "policyHeadInstalled": false,
+  "claimsInstalled": false,
+  "admissionEnabled": false
+}
