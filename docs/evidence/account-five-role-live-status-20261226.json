@@ -1,0 +1,38 @@
+{
+  "format": "saved-account-roles-live-status-v1",
+  "checkedAt": "2026-12-26T10:38:39.056Z",
+  "tournamentId": "22648",
+  "providerTeamId": "137428",
+  "revision": 1,
+  "players": [
+    {
+      "accountId": "373667079",
+      "name": "Yumeyume-",
+      "role": null
+    },
+    {
+      "accountId": "355409883",
+      "name": "毁灭",
+      "role": null
+    },
+    {
+      "accountId": "307291170",
+      "name": "Q7",
+      "role": null
+    },
+    {
+      "accountId": "435460860",
+      "name": "根",
+      "role": null
+    },
+    {
+      "accountId": "191597529",
+      "name": "Q",
+      "role": null
+    }
+  ],
+  "matchesInFirstSchedulePage": [],
+  "scheduleStatus": "stale",
+  "readOnly": true,
+  "scope": "First cached schedule page only; no role writes or full schedule scan."
+}

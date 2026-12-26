@@ -1,5 +1,17 @@
 # Передача account-five на ПК2 — 25 декабря 2026
 
+26 декабря · stage-account-proof-release / automatic-role-application выполнен.
+Квитанция в общем реестре: `account-five-role-application-20261226.json`, SHA-256
+`a133f0865ca854cfea44c33db4b67d02e97a89e34e244ba14d82f32b4d647504`; обратное чтение прошло.
+Сохранённые пятёрки с ролями применяются при открытии матча без нового подтверждения.
+Проверены совпадение аккаунтов/ролей/revision, конфликт409, перечитывание и сохранность
+ручного выбора при задержанном ответе. 153 web-теста, typecheck/build и Chromium
+на изолированной БД прошли. [Описание](ACCOUNT_FIVE_ROLE_APPLICATION.md).
+Cloud Rising остаётся rev1 без ролей; их не угадывали. Реальная приёмка этой команды
+и клиента ПК2 остаются открытыми. VPS/API/SQL не менялись.
+Далее S2-01/stage-account-proof-release — надёжные источники ролей для числовой пятёрки
+и существующие API подсказок. Модель: GPT-6 / Astra, High.
+
 Дополнение26 декабря · account-five-valve-release установлен на VPS.
 [Инструкция и квитанции](REVIEWED_VALVE_RELEASE.md): Cloud Rising19/19, rev1 неизменна;
 общий архив2891. Пакет epl-sea-valve-release-20261226.json содержит VPS trial/apply,

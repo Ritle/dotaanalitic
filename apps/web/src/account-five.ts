@@ -14,6 +14,15 @@ export async function saveAccountRoles(path:string,value:Pick<AccountFive,'revis
 export function sameAccountRoles(value:Pick<AccountFive,'roles'>&{players:{accountId:string}[]},roles:Record<string,number>){
  return value.players.length===5&&value.roles?.length===5&&value.roles.every(p=>value.players.some(v=>v.accountId===p.accountId)&&roles[p.accountId]===p.rolePos);
 }
+export async function resolveSavedAccountFive(path:string,value:Pick<AccountFive,'revision'|'roles'>&{players:{accountId:string}[]},
+ signal:AbortSignal):Promise<ResolvedAccountFive|null>{
+ if(!value.roles)return null;
+ const assignments=Object.fromEntries(value.roles.map(p=>[p.accountId,p.rolePos]));
+ const resolved=await readCatalog(path+'/resolve-account-five',ResolvedAccountFiveSchema,signal,post({revision:value.revision}));
+ if(resolved.revision!==value.revision||resolved.players.some(p=>!value.players.some(v=>v.accountId===p.accountId))||!sameAccountRoles(resolved,assignments))
+  throw Error('Сохранённая пятёрка или роли изменились. Перечитайте состав.');
+ return resolved;
+}
 export async function confirmAccountRoles(path:string,value:Pick<AccountFive,'revision'|'roles'>&{players:{accountId:string}[]},roles:Record<string,number>,
  retry:AccountFiveRetry,signal:AbortSignal):Promise<ResolvedAccountFive>{
  let revision=value.revision;

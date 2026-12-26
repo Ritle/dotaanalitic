@@ -1,0 +1,111 @@
+{
+  "format": "saved-account-role-application-v1",
+  "status": "passed",
+  "checkedAt": "2026-12-26T10:43:54.010Z",
+  "task": "S2-01/stage-account-proof-release/automatic-role-application",
+  "baseCommit": "73f6dada",
+  "files": [
+    {
+      "path": "apps/web/src/account-five.ts",
+      "sha256": "c342f3834d24d73d43c59a483c4ce553654b526dab6ef3ed224b4530a9972046"
+    },
+    {
+      "path": "apps/web/src/components/SavedAccountFive.vue",
+      "sha256": "89c1c461ea652201b332530babc0ae076a70f75f82eb3e5ee6922bf818b131d8"
+    },
+    {
+      "path": "apps/web/src/components/UpcomingScenario.vue",
+      "sha256": "72a0b795d7b58b2380d1c251fa691843df244b7d301961e51ae8c68b1c197c96"
+    },
+    {
+      "path": "apps/web/tests/account-five.test.ts",
+      "sha256": "548271a274087184acf2b92d1a2e6bf52115ece57c9f2245813a8cb968db8449"
+    },
+    {
+      "path": "apps/web/tests/e2e/account-five.spec.ts",
+      "sha256": "abc5a67c078a1da6b00487a73c8b03e36603a0d2f64df9f9e3988fedc295b7f1"
+    }
+  ],
+  "reproduction": {
+    "expectedSavedRoles": true,
+    "actualPlayersSelected": 0,
+    "logSha256": "44a9bce803a95b3994e3d36286fd9591c13c4f326a6d06c64eb5923c1569d00a"
+  },
+  "checks": {
+    "webUnit": {
+      "files": 32,
+      "tests": 153,
+      "status": "passed",
+      "logSha256": "b3c7a1d65daa63198d08f2028bffc522fae60c5f0fd6fb3cb681c394d5c44f6f"
+    },
+    "typecheck": "passed",
+    "build": {
+      "status": "passed",
+      "logSha256": "a5c6dbcfc886c705cf970ffa70a12d96d0dd9e191d1201dd7c30e3d2e5b76560"
+    },
+    "chromium": {
+      "status": "passed",
+      "tests": 1,
+      "fixture": "Synthetic fives with real API and isolated PostgreSQL; controlled history/conflict/delay responses.",
+      "logSha256": "75c8eb77375175210aac204511211cb581da59698c5bc5333f7f8fee091b7c5f",
+      "scenarios": [
+        "saved roles automatically fill team A",
+        "team B without roles requires first assignment",
+        "both teams automatically fill after reload",
+        "no repeat owner role writes",
+        "409 leaves the team empty and does not retry in a loop",
+        "reread recovers after 409",
+        "late response preserves a manually selected player",
+        "explicit reuse still works after manual choice",
+        "owner decision rows unchanged during all reuse cases"
+      ]
+    }
+  },
+  "liveRead": {
+    "format": "saved-account-roles-live-status-v1",
+    "checkedAt": "2026-12-26T10:38:39.056Z",
+    "tournamentId": "22648",
+    "providerTeamId": "137428",
+    "revision": 1,
+    "players": [
+      {
+        "accountId": "373667079",
+        "name": "Yumeyume-",
+        "role": null
+      },
+      {
+        "accountId": "355409883",
+        "name": "毁灭",
+        "role": null
+      },
+      {
+        "accountId": "307291170",
+        "name": "Q7",
+        "role": null
+      },
+      {
+        "accountId": "435460860",
+        "name": "根",
+        "role": null
+      },
+      {
+        "accountId": "191597529",
+        "name": "Q",
+        "role": null
+      }
+    ],
+    "matchesInFirstSchedulePage": [],
+    "scheduleStatus": "stale",
+    "readOnly": true,
+    "scope": "First cached schedule page only; no role writes or full schedule scan."
+  },
+  "productionOwnerWrites": false,
+  "vpsChanges": false,
+  "limitations": [
+    "Cloud Rising has five saved numeric accounts and no saved roles; no roles were invented.",
+    "Only the first cached schedule page was inspected and it was stale; absence there does not establish absence of future fixtures.",
+    "Physical PC2 acceptance remains open.",
+    "Full monorepo regression not repeated; previous unrelated ingestion/v1-release-cli timeout remains open."
+  ],
+  "nextTask": "S2-01/stage-account-proof-release: inspect reliable role evidence and existing role-suggestion APIs for the saved numeric five; physical PC2 acceptance separately."
+}

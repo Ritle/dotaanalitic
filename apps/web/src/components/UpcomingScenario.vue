@@ -153,15 +153,20 @@ const participants=computed(()=>upcomingParticipants(props.match));
 function accountFivePath(slot:'A'|'B'){
  return 'upcoming/tournaments/'+props.match.tournament.providerTournamentId+'/teams/'+upcomingProviderForSlot(props.match,slot)+'/catalogue';
 }
-function useAccountFive(slot:'A'|'B',value:ResolvedAccountFive,roles:Record<string,number>){
- if(busy.value||!canManageLineups.value)return;
+function canUseSavedAutomatically(slot:'A'|'B'){
+ return canManageLineups.value&&!busy.value&&!confirmed.value&&!manualOpen.value&&
+  !(slot==='A'?form.teamAId:form.teamBId)&&(slot==='A'?form.lineupA:form.lineupB).every(p=>!p.playerId);
+}
+function useAccountFive(slot:'A'|'B',value:ResolvedAccountFive,roles:Record<string,number>,automatic=false){
+ if(busy.value||!canManageLineups.value||automatic&&!canUseSavedAutomatically(slot))return;
  const lineup=value.players.map(p=>({playerId:p.playerId,rolePos:roles[p.accountId]??0,isStandin:false}));
  if(lineup.some(p=>!Number.isInteger(p.rolePos)||p.rolePos<1||p.rolePos>5)||new Set(lineup.map(p=>p.rolePos)).size!==5)return;
  delete savedBindings[slot];
  accountFives[slot]=value;accountRetries[slot]={text:'',id:''};
  preparedLabels['team:'+value.teamId]=value.teamName;
  for(const p of value.players)preparedLabels['player:'+p.playerId]=p.name;
- manualOpen.value=true;manualRoles[slot]=true;hydratedSlots.add(slot);
+ if(!automatic)manualOpen.value=true;
+ manualRoles[slot]=true;hydratedSlots.add(slot);
  if(slot==='A'){form.teamAId=value.teamId;form.lineupA=lineup;}else{form.teamBId=value.teamId;form.lineupB=lineup;}
  savedAt[slot]=value.recordedAt;confirmed.value=false;
 }
@@ -191,7 +196,7 @@ function useSaved(bindings:(RosterCatalogueBinding|null)[]){
 const complete=computed(()=>!!form.teamAId&&!!form.teamBId&&form.teamAId!==form.teamBId&&
  [...form.lineupA,...form.lineupB].every(p=>p.playerId)&&new Set([...form.lineupA,...form.lineupB].map(p=>p.playerId)).size===10);
 watch(()=>[form.teamAId,form.teamBId,form.lineupA,form.lineupB],()=>{confirmed.value=false;},{deep:true,flush:'sync'});
-// Exact saved owner assignments are already reviewed; opening a match performs no write.
+// Reusing exact saved assignments does not create another owner confirmation.
 watch(()=>[complete.value,templates.A?.confirmed,templates.B?.confirmed,accountConfirmed('A'),accountConfirmed('B'),busy.value],()=>{
  if(!busy.value)confirmed.value=complete.value&&(['A','B'] as const).every(slot=>accountFive(slot)?accountConfirmed(slot):templates[slot]?.confirmed===true);
 },{flush:'post'});
@@ -306,7 +311,8 @@ async function create(){
   <template v-if="canManageLineups&&participants.complete">
    <SavedAccountFive v-for="slot in (['A','B'] as const)" :key="accountFivePath(slot)" :path="accountFivePath(slot)"
     :label="'Команда '+slot" :disabled="busy" @busy="busy=$event" @state="value=>{accountState[slot]=value;useSaved(lastSaved);}"
-    @apply="(value,roles)=>useAccountFive(slot,value,roles)" />
+    :auto-apply="canUseSavedAutomatically(slot)" :applied-revision="accountConfirmed(slot)?accountFive(slot)?.revision:undefined"
+    @apply="(value,roles,automatic)=>useAccountFive(slot,value,roles,automatic)" />
   </template>
   <fieldset class="catalogue-lock" :disabled="busy||!canManageLineups"><ExpectedRosterCatalogue v-if="participants.complete" ref="catalogue" :match-id="match.providerMatchId" :roster-version="rosterVersion" :automatic-allowed="automaticAllowed" @apply="useBinding" @saved="useSaved" @preparation="preparation=$event" /></fieldset>
   <details v-if="canManageLineups" ref="manualEditor" class="manual-scenario" :open="manualOpen" @toggle="manualOpen=($event.target as HTMLDetailsElement).open"><summary>Выбрать игроков для анализа одной карты</summary>

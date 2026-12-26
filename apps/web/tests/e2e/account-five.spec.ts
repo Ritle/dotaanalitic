@@ -37,6 +37,7 @@ test.afterAll(async()=>{RosterCatalogueService.prototype.prepareTournamentTeam=o
 test('save numeric fives without aliases, reopen, choose roles and use both teams in a match',async({page},testInfo)=>{
  test.setTimeout(150000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ let roleWrites=0;page.on('request',r=>{if(r.url().endsWith('/account-five-roles')&&r.method()==='POST')roleWrites++;});
  let historyFails=false,historyConflict=false;
  await page.route('**/teams/74001/catalogue/account-five-history',route=>{
   if(historyFails)return route.fulfill({status:503,json:{error:{message:'Синтетический архив недоступен.'}}});
@@ -93,13 +94,19 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
  await page.route('**/api/v1/upcoming/70001/catalogue',route=>route.fulfill({json:legacyState}));
  await page.goto('/upcoming');await page.getByRole('button',{name:'Выбрать',exact:true}).click();
  const panels=page.getByRole('region',{name:'Сохранённая пятёрка по картам',exact:true});await expect(panels).toHaveCount(2);
+ // Owner roles saved in preparation must fill the match without another confirmation.
+ await expect(page.getByRole('article',{name:'Выбранный состав A'})).toContainText('Synthetic');
  await expect(page.getByRole('article',{name:'Выбранный состав A'})).not.toContainText('Synthetic obsolete');
  for(const [index,panel] of (await panels.all()).entries()){
   const use=panel.getByRole('button',{name:'Подтвердить роли и использовать пятёрку',exact:true});
   const selects=panel.getByRole('combobox');await expect(selects).toHaveCount(5);
-  if(index===0){await expect(use).toBeEnabled();for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));}
+  if(index===0){
+   await expect(panel).toContainText('Сохранённая пятёрка и роли применены.');
+   for(let i=0;i<5;i++)await expect(selects.nth(i)).toHaveValue(String(i+1));
+   continue;
+  }
   else{await expect(use).toBeDisabled();for(let i=0;i<5;i++)await selects.nth(i).selectOption(String(i+1));}
-  await use.click();await expect(use).toBeEnabled();await expect(panel).toContainText('редакция 2');
+  await use.click();await expect(panel).toContainText('Сохранённая пятёрка и роли применены.');await expect(panel).toContainText('редакция 2');
  }
  await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();
  for(const slot of ['A','B'])await expect(page.getByRole('article',{name:'Выбранный состав '+slot})).toContainText('Synthetic');
@@ -107,8 +114,44 @@ test('save numeric fives without aliases, reopen, choose roles and use both team
  await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');
  const confirm=page.getByRole('button',{name:'Подтвердить пятёрки и роли',exact:true});await expect(confirm).toBeEnabled();await confirm.click();
  await expect(confirm).toHaveAttribute('aria-pressed','true');
+ const savedDecisions=(await sql`SELECT * FROM preparation_authority.account_five_selections ORDER BY tournament_id,provider_team_id,revision`.execute(database.db)).rows;
+ const writesBeforeReload=roleWrites;
  await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
  await expect(panels.first().getByRole('combobox').first()).toHaveValue('5');
+ await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();
+ expect(roleWrites).toBe(writesBeforeReload);
+ // A stale saved decision must not fill a team or silently fall back to provider roles.
+ const resolvePath='**/teams/74001/catalogue/resolve-account-five';let conflicts=0;
+ await page.route(resolvePath,route=>{conflicts++;return route.fulfill({status:409,json:{error:{code:'ACCOUNT_FIVE_CHANGED',message:'Пятёрка изменилась. Перечитайте состав.'}}});});
+ await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ await expect(panels.first().getByRole('alert')).toContainText('Перечитайте состав');
+ await expect(page.getByRole('article',{name:'Выбранный состав A'})).toContainText('Выбрано 0 / 5');
+ await expect(panels.nth(1)).toContainText('Сохранённая пятёрка и роли применены.');
+ expect(conflicts).toBe(1);expect(roleWrites).toBe(writesBeforeReload);
+ await page.unroute(resolvePath);
+ await panels.first().getByRole('button',{name:'Перечитать ожидаемую пятёрку',exact:true}).click();
+ await expect(page.getByText('Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.',{exact:true})).toBeVisible();
+ // A delayed automatic response cannot replace a manual pick made in the meantime.
+ let release!:()=>void,started!:()=>void;
+ const delayed=new Promise<void>(r=>{release=r;}),captured=new Promise<void>(r=>{started=r;});
+ await page.route(resolvePath,async route=>{const response=await route.fetch();started();await delayed;await route.fulfill({response});});
+ await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ await captured;
+ await page.getByText('Выбрать игроков для анализа одной карты',{exact:true}).click();
+ const picker=page.getByRole('region',{name:'A: игрок 1',exact:true});
+ await picker.getByRole('searchbox').fill('Synthetic Player 2');await picker.getByRole('searchbox').press('Enter');
+ await picker.locator('button[data-catalog-id]').first().click();
+ const picked=await picker.getByRole('status').getAttribute('data-selected-id');expect(picked).toBeTruthy();
+ release();
+ await expect(panels.first().getByText('Подготавливаем сохранённую пятёрку…',{exact:true})).not.toBeVisible();
+ await expect(picker.getByRole('status')).toHaveAttribute('data-selected-id',picked!);
+ await expect(page.getByRole('article',{name:'Выбранный состав A'})).toContainText('Выбрано 1 / 5');
+ expect(roleWrites).toBe(writesBeforeReload);
+ await page.unroute(resolvePath);
+ await panels.first().getByRole('button',{name:'Использовать сохранённую пятёрку',exact:true}).click();
+ await expect(panels.first()).toContainText('Сохранённая пятёрка и роли применены.');
+ expect(roleWrites).toBe(writesBeforeReload);
+ expect((await sql`SELECT * FROM preparation_authority.account_five_selections ORDER BY tournament_id,provider_team_id,revision`.execute(database.db)).rows).toEqual(savedDecisions);
  for(const table of ['provider_player_links','expected_roster_catalogue_bindings','owner_lineup_templates'])
   expect((await sql.raw('SELECT * FROM '+table).execute(database.db)).rows).toHaveLength(0);
  expect(errors).toEqual([]);

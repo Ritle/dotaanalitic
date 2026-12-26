@@ -2,7 +2,7 @@ import {afterEach,expect,test,vi} from 'vitest';
 vi.mock('../src/catalog',()=>({readCatalog:vi.fn()}));
 vi.mock('../src/auth',()=>({ownerAuth:{value:{csrfToken:'synthetic-csrf'}}}));
 import {readCatalog} from '../src/catalog';
-import {confirmAccountRoles,sameAccountRoles,saveAccountRoles} from '../src/account-five';
+import {confirmAccountRoles,sameAccountRoles,saveAccountRoles,resolveSavedAccountFive} from '../src/account-five';
 const read=vi.mocked(readCatalog),players=Array.from({length:5},(_,i)=>({accountId:String(1001+i)}));
 const roles=players.map((p,i)=>({...p,rolePos:i+1})),assignments=Object.fromEntries(roles.map(p=>[p.accountId,p.rolePos]));
 afterEach(()=>vi.resetAllMocks());
@@ -46,4 +46,29 @@ test('a lost resolve response retries the same role write key and preserves the 
 test('unknown or duplicate positions cannot be sent as confirmation',async()=>{
  await expect(confirmAccountRoles('upcoming/test',{revision:1,players},{}, {text:'',id:''},new AbortController().signal)).rejects.toThrow();
  expect(read).not.toHaveBeenCalled();
+});
+
+test('automatic application requires saved roles and never submits a role confirmation',async()=>{
+ const signal=new AbortController().signal;
+ expect(await resolveSavedAccountFive('upcoming/test',{revision:2,players},signal)).toBeNull();
+ expect(read).not.toHaveBeenCalled();
+ const resolved={revision:2,players,roles};read.mockResolvedValue(resolved);
+ expect(await resolveSavedAccountFive('upcoming/test',{revision:2,players,roles},signal)).toEqual(resolved);
+ expect(read).toHaveBeenCalledTimes(1);
+ expect(read.mock.calls[0]![0]).toBe('upcoming/test/resolve-account-five');
+ expect(JSON.parse(read.mock.calls[0]![3]!.body as string)).toEqual({revision:2});
+});
+
+test('automatic application refuses a different revision, account set or role assignment',async()=>{
+ const value={revision:2,players,roles},signal=new AbortController().signal;
+ for(const result of [
+  {...value,revision:3},
+  {...value,players:[...players.slice(1),{accountId:'1999'}]},
+  {...value,roles:roles.map(p=>({...p,rolePos:6-p.rolePos}))},
+  {...value,roles:undefined},
+ ]){
+  read.mockResolvedValueOnce(result);
+  await expect(resolveSavedAccountFive('upcoming/test',value,signal)).rejects.toThrow('Сохранённая пятёрка или роли изменились');
+ }
+ expect(read.mock.calls.every(c=>c[0].endsWith('/resolve-account-five'))).toBe(true);
 });
