@@ -1,5 +1,15 @@
 # Журнал параллельной работы
 
+**2026-12-26 · ПК1 · account-five-automatic-role-application · в работе.**
+База6726ea36, ветка pc1/h3-20261214. Владелец одобрил автоматическое применение
+готовых ролей при подготовке матча с приоритетом ручного решения.
+Резерв: account-five-contract, account-role-shared/новый automatic helper,
+catalogue-service/http, web account-five helper, SavedAccountFive,
+AccountRoleSuggestions, UpcomingScenario, их API/unit/Chromium тесты и документы.
+Чтение общего кэша118; без новых миграций, записи owner-ролей или изменения моделей.
+Автоматическая готовность отличается от confirmedByOwner; ручная правка защищена.
+ПК2 может выполнять ранее переданную приёмку62521275, эти пути пока не редактировать.
+
 **2026-12-26 · ПК1 → ПК2 · account-five-role-worker · готово к интеграции.**
 Резерв ПК1 освобождён. Опубликован **62521275** поверх **a08b9b0b** в
 `transfer/pc1-statistical-roles-code-20261226`. Переданы только исходники,
