@@ -1,5 +1,37 @@
 # Журнал параллельной работы
 
+**2026-12-27 · ПК1 · S2-01/history-protection-registration-references · срез выполнен.**
+Локальный коммит **16eb15c2**, pc1/h3-20261214; узкий резерв освобождён.
+Два формата проверены: conditional-registration-preflight-bundle-v1 —
+source_diagnostic с незавершённым blocked-проектом; draft-lab-h2-pc-history-registry-check-v1 —
+metadata_audit с неполной исторической инвентаризацией, без сравнения target membership.
+Классификатор больше не оставляет их назначение неизвестным, но не даёт допуска.
+
+Найдены все15 прямых ссылок:8 артефактов VPS (SHA совпали),4 exposure-ревизии
+по наличию,3 точных файла в Git/старой копии ПК1. Две старые локальные квитанции
+не объявлены центральными: ../dotaanalitic/.tools/s304-series-reconciliation-r1.json
+(ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3) и
+../dotaanalitic/.tools/s304-conditional-evaluator-synthetic-r1/manifest.json
+(2338cd98c9cdd892567e55f2a3bad04dcebdb79deb1704544a1a2e91622c6492).
+Третья ссылка — policy77fa3525 — есть точными байтами в Git.
+ПК2 искать эти три файла не требуется; прежнее поручение о двух других SHA
+из аудита19декабря остаётся открытым. Содержимое исходов/моделей не читалось.
+
+Первоначальный SQL с разбором ссылочных тел отклонён автоматической проверкой
+до выполнения. Успешно выполнен суженный вариант: для ссылок только наличие,
+размер и SHA; для двух metadata-отчётов — явная проекция. Registry writes/API calls0.
+PASS25 целевых тестов (10 pure+1 PG+14 bootstrap/policy), синтаксис/diff/SHA.
+Свежая классификация54/67,13 unresolved; полный локальный r3
+SHA0bf18bab3f5441b92eb90f195e92bb8a6959c7e2a5abddc5f5cea824fe44e344 не публиковался.
+
+В coordination доступны docs/HISTORY_PROTECTION_REGISTRATION_REFERENCES.md,
+docs/evidence/registration-references-review-20261227.json и одноимённый SQL.
+SHA квитанцииc825d09037847004db4fb4cf6548271d8dc2f2601a124299b98879280b88b9f9.
+Код16eb15c2 остаётся локален, transfer/pc1-history-protection-20261226 его не содержит.
+Следующий срез ПК1: единым metadata-проходом разобрать13 оставшихся кандидатов
+и свести реальные препятствия для центрального допуска; неизвестное не подменять
+разрешением. Полнота резервов/установка admission открыты. GPT-6 / High.
+
 **2026-12-27 · ПК1 · S2-01/history-protection-registration-references · в работе.**
 Поручение владельца «делай», базаa3d733de. Резерв: source-classification.mjs
 и его тесты, новые review-документ/SQL/metadata-evidence и локальные документы

@@ -1,0 +1,307 @@
+{
+  "format": "registration-references-metadata-review-v1",
+  "sources": [
+    {
+      "bytes": 2827,
+      "format": "draft-lab-h2-pc-history-registry-check-v1",
+      "sha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "storedAt": "2026-11-23T04:56:37.716313+03:00",
+      "deployable": null,
+      "recordedAt": "2026-11-22T23:53:55.603Z",
+      "draftFormat": null,
+      "draftStatus": null,
+      "actualSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "harnessScope": null,
+      "registeredAt": null,
+      "historicalTotals": {
+        "mapIds": 17220,
+        "openDotaSeriesIds": 7747,
+        "pandaScoreMeetingIds": 306
+      },
+      "activationAllowed": null,
+      "collectionAllowed": null,
+      "harnessCodeEntryCount": 0,
+      "historicalProjections": {
+        "h2": {
+          "counts": {
+            "mapIds": 2260,
+            "openDotaSeriesIds": 1096,
+            "pandaScoreMeetingIds": 0
+          },
+          "missingCounts": {
+            "mapIds": 0,
+            "openDotaSeriesIds": 0,
+            "pandaScoreMeetingIds": 0
+          }
+        },
+        "pc1": {
+          "counts": {
+            "mapIds": 5687,
+            "openDotaSeriesIds": 1793,
+            "pandaScoreMeetingIds": 18
+          },
+          "missingCounts": {
+            "mapIds": 0,
+            "openDotaSeriesIds": 0,
+            "pandaScoreMeetingIds": 0
+          }
+        },
+        "pc2": {
+          "counts": {
+            "mapIds": 5712,
+            "openDotaSeriesIds": 1805,
+            "pandaScoreMeetingIds": 18
+          },
+          "missingCounts": {
+            "mapIds": 0,
+            "openDotaSeriesIds": 0,
+            "pandaScoreMeetingIds": 0
+          }
+        },
+        "focused": {
+          "counts": {
+            "mapIds": 103,
+            "openDotaSeriesIds": 158,
+            "pandaScoreMeetingIds": 8
+          },
+          "missingCounts": {
+            "mapIds": 0,
+            "openDotaSeriesIds": 0,
+            "pandaScoreMeetingIds": 0
+          }
+        }
+      },
+      "realEvaluationAllowed": null,
+      "registrationPerformed": null,
+      "sourceReadinessSha256": null,
+      "completeGlobalInventory": false,
+      "globalInventoryComplete": null,
+      "executableManifestSha256": null,
+      "targetMembershipCompared": false,
+      "environmentDigestRecorded": false,
+      "historicalUnresolvedMapCount": 26,
+      "historicalMetadataOnlyRemaining": {
+        "mapIds": 442,
+        "openDotaSeriesIds": 174,
+        "pandaScoreMeetingIds": 14
+      }
+    },
+    {
+      "bytes": 10278,
+      "format": "conditional-registration-preflight-bundle-v1",
+      "sha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "storedAt": "2026-11-23T14:10:01.95738+03:00",
+      "deployable": false,
+      "recordedAt": "2026-11-15T01:49:41.432Z",
+      "draftFormat": "conditional-registration-incomplete-draft-v1",
+      "draftStatus": "blocked",
+      "actualSha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "harnessScope": "declared_existing_research_harness_not_real_consumer",
+      "registeredAt": null,
+      "historicalTotals": null,
+      "activationAllowed": false,
+      "collectionAllowed": false,
+      "harnessCodeEntryCount": 42,
+      "historicalProjections": null,
+      "realEvaluationAllowed": false,
+      "registrationPerformed": false,
+      "sourceReadinessSha256": null,
+      "completeGlobalInventory": null,
+      "globalInventoryComplete": false,
+      "executableManifestSha256": null,
+      "targetMembershipCompared": null,
+      "environmentDigestRecorded": true,
+      "historicalUnresolvedMapCount": null,
+      "historicalMetadataOnlyRemaining": null
+    }
+  ],
+  "checkedAt": "2026-12-27T00:29:05.804998+03:00",
+  "references": [
+    {
+      "name": "registryRevisions.1",
+      "bytes": null,
+      "sha256": "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": true
+    },
+    {
+      "name": "registryRevisions.2",
+      "bytes": null,
+      "sha256": "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": true
+    },
+    {
+      "name": "registryRevisions.3",
+      "bytes": null,
+      "sha256": "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": true
+    },
+    {
+      "name": "registryRevisions.4",
+      "bytes": null,
+      "sha256": "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": true
+    },
+    {
+      "name": "sources.detail",
+      "bytes": 355793,
+      "sha256": "e36f0f06e27ef2338b9cb30cf12d6de5d090afd531b6ebebfd59922354f0178b",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": "e36f0f06e27ef2338b9cb30cf12d6de5d090afd531b6ebebfd59922354f0178b",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "sources.developmentPlan",
+      "bytes": 143776,
+      "sha256": "befbca5cc9d1310b8837f1e7a4f047e336ba8a1e386372dff95ce96af4d428df",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": "befbca5cc9d1310b8837f1e7a4f047e336ba8a1e386372dff95ce96af4d428df",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "sources.final",
+      "bytes": 15259,
+      "sha256": "24c8cc205d84883cd364ceedf7c5b74dfb7d6a600f085fd8f20b331ad8c5c08c",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": "24c8cc205d84883cd364ceedf7c5b74dfb7d6a600f085fd8f20b331ad8c5c08c",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "sources.focused",
+      "bytes": 7476,
+      "sha256": "42a653dab6acea49e7afa54e8bb90df9758d85225398c9f3853492b22f8db15c",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": "42a653dab6acea49e7afa54e8bb90df9758d85225398c9f3853492b22f8db15c",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "sources.pc1",
+      "bytes": 169906,
+      "sha256": "8b747015d726a0bdf99bbdfdb47bb62c4247237c24da0463f74967fe6d15646a",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": "8b747015d726a0bdf99bbdfdb47bb62c4247237c24da0463f74967fe6d15646a",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "sources.pc2",
+      "bytes": 170764,
+      "sha256": "46fd6f2192f4de185ddbcdd651e94ae993678e8a4bbed99ccea1c306e0cb9cfc",
+      "ownerSha256": "0278b03a31fe1b61ac4c64ad370f9a72a719b4d9417fd10867d61666927e7e05",
+      "actualSha256": "46fd6f2192f4de185ddbcdd651e94ae993678e8a4bbed99ccea1c306e0cb9cfc",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "candidateArtifact",
+      "bytes": 107386,
+      "sha256": "9eb1e2c0c7736aab9afefdf15972d539f22173ba9569d01620712371a635167b",
+      "ownerSha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "actualSha256": "9eb1e2c0c7736aab9afefdf15972d539f22173ba9569d01620712371a635167b",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "exposureParent",
+      "bytes": null,
+      "sha256": "ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3",
+      "ownerSha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "policy",
+      "bytes": null,
+      "sha256": "77fa352544f4938e8b1cd69a2772894cff6b34df4b954e97677d36ea10ce388f",
+      "ownerSha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "report",
+      "bytes": 4782,
+      "sha256": "48ce91c478b20f01d96f97f84e244f7edc7a84c1106616f6ea4a55383b7a86cc",
+      "ownerSha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "actualSha256": "48ce91c478b20f01d96f97f84e244f7edc7a84c1106616f6ea4a55383b7a86cc",
+      "artifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "syntheticExecution",
+      "bytes": null,
+      "sha256": "2338cd98c9cdd892567e55f2a3bad04dcebdb79deb1704544a1a2e91622c6492",
+      "ownerSha256": "f996a6948b26c475873202376196c095b870d191943c82f685d75e154bb20e32",
+      "actualSha256": null,
+      "artifactPresent": false,
+      "exposureSnapshotPresent": false
+    }
+  ],
+  "registryWrites": 0,
+  "admissionAllowed": false,
+  "coverageComplete": false,
+  "gameProviderRequests": 0,
+  "queryPath": "docs/evidence/registration-references-review-20261227.sql",
+  "querySha256": "54dda98cba09e17427a41d5dced7eb29417f53f03df570e238cf69c755bf75f5",
+  "localReferences": [
+    {
+      "name": "exposureParent",
+      "path": "../dotaanalitic/.tools/s304-series-reconciliation-r1.json",
+      "sha256": "ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3",
+      "bytes": 18453772,
+      "storage": "pc1_legacy_local_file",
+      "payloadParsed": false
+    },
+    {
+      "name": "policy",
+      "path": "tools/research/player-hero-conditional-future-policy.json",
+      "sha256": "77fa352544f4938e8b1cd69a2772894cff6b34df4b954e97677d36ea10ce388f",
+      "bytes": 13483,
+      "storage": "tracked_git_file",
+      "payloadParsed": false
+    },
+    {
+      "name": "syntheticExecution",
+      "path": "../dotaanalitic/.tools/s304-conditional-evaluator-synthetic-r1/manifest.json",
+      "sha256": "2338cd98c9cdd892567e55f2a3bad04dcebdb79deb1704544a1a2e91622c6492",
+      "bytes": 4720,
+      "storage": "pc1_legacy_local_file",
+      "payloadParsed": false
+    }
+  ],
+  "availabilitySummary": {
+    "references": 15,
+    "sharedArtifacts": 8,
+    "sharedExposureSnapshots": 4,
+    "localExactFiles": 3,
+    "unlocated": 0,
+    "allReferencesCentrallyAvailable": false
+  },
+  "limitations": [
+    "reference_presence_is_not_registration",
+    "historical_counts_not_current_inventory",
+    "42_harness_code_digests_and_inline_environment_not_replayed",
+    "linked_payloads_not_decoded",
+    "exposure_snapshot_presence_checked_without_payload_replay"
+  ],
+  "producerEvidence": {
+    "path": "../dotaanalitic/.tools/s304-registration-preflight-prepare.mjs",
+    "sha256": "548d7f0e7b3b0d8c7559b59b581741584fd4b67afe6b91bc63818ddf74af47e0"
+  }
+}
