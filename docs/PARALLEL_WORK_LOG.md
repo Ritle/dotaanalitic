@@ -1,5 +1,15 @@
 # Журнал параллельной работы
 
+**2026-12-26 · ПК1 · history-protection-report-publication · в работе.**
+Владелец ответом «передай» разрешил передачу именно двух ранее подготовленных
+metadata-отчётов в приватный VPS-реестр. База86aade73. Резерв: две именованные
+публикации pc1-history-protection-bootstrap-20261226-r1.json и
+pc1-history-protection-registry-audit-20261226-r1.json, локальные документы статуса.
+SHA payload:9da734ca0e94f9479e0d19d63bae35790658a5dcdd7b20a6f9f6934ddfb502f3 и
+6f06608ed8024c8dcfe3313c85d05b5aaa94451d1eca72566b18667b2918a2a8.
+Только artifacts/именованные указатели; policy head, exposure, claims, модели
+и службы не меняются. После записи — независимое чтение и сверка SHA.
+
 **2026-12-26 · ПК1 → ПК2 · S2-01/history-protection-inventory · локально выполнено.**
 Коммит86aade73 в pc1/h3-20261214; код не отправлен в продуктовую remote-ветку.
 Готовы bootstrap-аудит/генератор, тесты, сводка и план установки в
