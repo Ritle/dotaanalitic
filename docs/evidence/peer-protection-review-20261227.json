@@ -1,0 +1,139 @@
+{
+  "h2": {
+    "meetingCount": 7,
+    "boundMeetingCount": 7
+  },
+  "format": "pc1-peer-protection-review-v1",
+  "checkedAt": "2026-12-27T00:05:11.156714+03:00",
+  "auditScope": "pinned_research_tables_and_available_id_registrations_only",
+  "auditSha256": "b172b821cbc366ff028b383fbb1edd29e17fdb882e61758b7285fc9aff640102",
+  "auditStoredAt": "2026-12-19T23:21:33.590195+03:00",
+  "registryWrites": 0,
+  "windowCoverage": {
+    "maps": 13,
+    "series": 6,
+    "missingMaps": 0,
+    "missingSeries": 0
+  },
+  "admissionAllowed": false,
+  "auditLocalCounts": {
+    "otherH2": 0,
+    "fullDl30": 0,
+    "dl31Receipts": 0,
+    "swissReceipts": 0,
+    "h3RelatedMeetingBindings": 0
+  },
+  "coverageComplete": false,
+  "sourceReferences": [
+    {
+      "name": "bo3-capacity-receipt",
+      "sha256": "ef98053b5d30147a5f61594d2eb95e9198e707feb38081a5a9b781168cf3768e",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "bo3-v2-inventory",
+      "sha256": "669d2f7b43bdfa24ef62ff6631ca34a964b38b624167a0b3e1f4bb6cbe26c7de",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "bo3-v2-registration",
+      "sha256": "212cb38ad0daa4b09534c07de90855e8888f4ccf6dc45c0ba4e8b30aad707e27",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "dl30-h2-playoff-receipts",
+      "sha256": "9b250e59d96fdfd9c058317be75af30d1e6ceb12a892adcb9ef23cca5f278428",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "dl30-h2-reservation",
+      "sha256": "bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "dl31-r4",
+      "sha256": "c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "effective42",
+      "sha256": "5449f0c6073bd96239913a5783fee3bb9533d1d10837a8754feacf11ef5a587b",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "epl-play-in-bo3-cohort-20261209",
+      "sha256": "808637f5d9e87fcf255151cfd7256aa4077c2298b97901ce3a297d5f393c20ba",
+      "directArtifactPresent": false,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "h2-recent-screen",
+      "sha256": "4aa9c2525730640f209b0b5bd8b94fddf395fffc4b2cb42c43463bd0fcc9a7e1",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "identifierSnapshot",
+      "sha256": "eae15fdb62bc2ebd0e3a1c54a1a6db56e634c6ee20f92d491c1d51294bcc87ee",
+      "directArtifactPresent": false,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "validation50",
+      "sha256": "07c58fd207bd3540a98f8c03250485573d4a022ae8d942ab1c4cd2f0c05560c0",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    },
+    {
+      "name": "wallachia57",
+      "sha256": "89184e26f3917cfbd0ffbd0281f529bc9ce33c470d709a4f86d5837f69a70163",
+      "directArtifactPresent": true,
+      "exposureSnapshotPresent": false
+    }
+  ],
+  "oldAuditBo3Counts": {
+    "mapIds": 278,
+    "openDotaSeriesIds": 114,
+    "pandaScoreMeetingIds": 119
+  },
+  "auditLocalCheckedAt": "2026-12-19T20:18:06.298Z",
+  "fullPrimaryInventory": {
+    "maps": 301,
+    "rows": 156,
+    "series": 150,
+    "meetings": 156,
+    "unboundNativeRows": 6,
+    "coveredByDraftGuards": 156
+  },
+  "gameProviderRequests": 0,
+  "auditGlobalCompleteness": false,
+  "currentExposureRevisions": 53,
+  "currentExposureRevisionListSha256": "be69927aa902de7fce3c957d1a31889bd86a31901f7a194f945464dde1b46319",
+  "querySha256": "2a7daea200eb98edcfca6bafbc077d569192a2c70827d0ba3cfe6531851703c9",
+  "referenceLookup": {
+    "format": "shared-research-file-catalog-v1/research-inventory-transfer-v1/shared-research-multipart-v1",
+    "matches": 0,
+    "scope": "two_non_direct_refs_only_not_an_exhaustive_archive_search"
+  },
+  "projectionEvidence": [
+    {
+      "path": ".tools/peer-protection-metadata-20261226-r1.json",
+      "sha256": "738f97f805a9fc90f683458c99f0c8430a95c36561253ae4932949b055959341"
+    },
+    {
+      "path": ".tools/peer-protection-crosscheck-20261226-r1.json",
+      "sha256": "24abaeb4c1fe4f4bd113f65d3a5f5c750a19f622de5c71a9c2741f5a22bba665"
+    },
+    {
+      "path": ".tools/peer-protection-membership-20261226-r1.json",
+      "sha256": "ac0927f58b83f805abd15e16f3285125244af419df7af86730c3bc2993271e09"
+    }
+  ]
+}
