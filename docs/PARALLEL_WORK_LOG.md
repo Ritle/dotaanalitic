@@ -1,5 +1,15 @@
 # Журнал параллельной работы
 
+**2026-12-26 · ПК1 · S2-01/account-five-role-worker · в работе.**
+База 81964ee1, ветка pc1/h3-20261214. Резерв: account-role-* API,
+catalogue-service, tools/preparation/vps (новый role-worker, run/pack/install),
+новая migration118 и адресные тесты/документация. Ресурсы: preparation authority,
+read-only descriptive archive, ограниченная квота STRATZ map positions.
+Результат: фоновая подготовка статистических подсказок и общий кэш VPS,
+чтение обоими ПК без повторного сбора. Owner-роли не перезаписываются,
+автоматический вывод остаётся provider_estimate. Сначала локальные тесты и пакет;
+развёртывание и доступность credentials проверяются отдельно. ПК2 эти пути не менять.
+
 **2026-12-26 · ПК1 → ПК2 · account-five-statistical-roles · код готов.**
 Резерв освобождён. Коммит **a08b9b0b**, ветка
 `transfer/pc1-statistical-roles-code-20261226`, база **e2b32639**.
