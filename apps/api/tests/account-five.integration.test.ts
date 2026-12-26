@@ -47,6 +47,7 @@ test('role suggestions require owner and current revision; concurrent changes di
  const source=vi.spyOn(AccountRoleService.prototype,'report').mockImplementation(async current=>accountRoleFrequency(current.players.map(p=>p.accountId),current.revision,[],new Date().toISOString(),0));
  try{
   expect((await app.inject({method:'POST',url,headers:headers(),payload:{revision:1}})).json()).toMatchObject({revision:1,status:'unavailable'});
+  expect(source).not.toHaveBeenCalled(); // Shared worker installed: pending data must not start another PC-local collection.
   const reading=vi.spyOn(accountStore,'readAccountFive').mockResolvedValueOnce(saved).mockResolvedValueOnce({...saved,revision:2});
   try{expect((await app.inject({method:'POST',url,headers:headers(),payload:{revision:1}})).statusCode).toBe(409);}finally{reading.mockRestore();}
  }finally{source.mockRestore();}

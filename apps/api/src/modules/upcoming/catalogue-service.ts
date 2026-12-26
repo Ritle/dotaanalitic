@@ -1,6 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {accountFiveHistory,readFiveParticipation} from './account-five-history.js';
 import type {AccountRoleService} from './account-role-service.js';
+import {readSharedAccountRoles} from './account-role-shared.js';
 import {AccountFiveConflict} from './account-five-store.js';
 import {AccountFiveSchema,AccountFiveWriteSchema,ResolvedAccountFiveSchema,type AccountFiveWrite,type AccountFiveRolesWrite} from './account-five-contract.js';
 import {readAccountFive,replayAccountFive,saveAccountFive,saveAccountFiveRoles,withAccountFiveAuthority} from './account-five-store.js';
@@ -97,8 +98,9 @@ export class RosterCatalogueService{
  async accountRoleSuggestions(scope:TournamentTeam,revision:number,archive?:Db){
   const {current}=await this.accountFive(scope);
   if(!current||current.revision!==revision)throw new AccountFiveConflict();
-  if(!this.accountRoles)throw Error('role_source_unavailable');
-  const report=await this.accountRoles.report(current,archive);
+  const shared=await withAccountFiveAuthority(this.db,db=>readSharedAccountRoles(db,current));
+  if(!shared&&!this.accountRoles)throw Error('role_source_unavailable');
+  const report=shared??await this.accountRoles!.report(current,archive);
   if((await this.accountFive(scope)).current?.revision!==revision)throw new AccountFiveConflict();
   return report;
  }

@@ -16,7 +16,7 @@ export function sampleRoleMaps(maps:RoleMap[],accounts:string[]){
  for(let i=0;i<20&&chosen.size<20;i++)for(const queue of queues){const m=queue[i];if(m&&chosen.size<20)chosen.set(m.id,m);}
  return [...chosen.values()];
 }
-export async function readAccountRoleMaps(archive:Db,accounts:string[],at:string):Promise<RoleMap[]>{
+export async function readAccountRoleMaps(archive:Db,accounts:string[],at:string,projected=false):Promise<RoleMap[]>{
  return archive.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
   await sql`SET TRANSACTION READ ONLY`.execute(tx);await sql`SET LOCAL statement_timeout='5s'`.execute(tx);
   if((await sql`SELECT 1 FROM descriptive_archive_control WHERE singleton AND purpose='descriptive-only' AND revision=1`.execute(tx)).rows.length!==1)throw Error('wrong_archive');
@@ -36,8 +36,10 @@ export async function readAccountRoleMaps(archive:Db,accounts:string[],at:string
   // The shared descriptive archive deliberately has no application leagues table.
   // Read only source edition metadata, never fetch raw outcomes into the role report.
   const mapIds=rows.map(r=>r.id);
-  const hasValve=(await sql<{present:boolean}>`SELECT to_regclass('public.descriptive_valve_receipts') IS NOT NULL present`.execute(tx)).rows[0]!.present;
-  const receipts=(await sql<{id:string;league:string|null}>`SELECT canonical_match_id::text id,source_payload->>'leagueid' league
+  const hasValve=!projected&&(await sql<{present:boolean}>`SELECT to_regclass('public.descriptive_valve_receipts') IS NOT NULL present`.execute(tx)).rows[0]!.present;
+  const receipts=projected?(await sql<{id:string;league:string|null}>`SELECT id::text,league FROM public.preparation_role_editions
+   WHERE id=ANY(${mapIds}::bigint[]) AND fetched_at<=${at}::timestamptz`.execute(tx)).rows:
+   (await sql<{id:string;league:string|null}>`SELECT canonical_match_id::text id,source_payload->>'leagueid' league
    FROM provider_ingest_receipts WHERE canonical_match_id=ANY(${mapIds}::bigint[]) AND status='accepted' AND fetched_at<=${at}::timestamptz`.execute(tx)).rows;
   if(hasValve)receipts.push(...(await sql<{id:string;league:string|null}>`SELECT match_id::text id,(raw_body::jsonb)#>>'{tourney,league_id}' league
    FROM descriptive_valve_receipts WHERE match_id=ANY(${mapIds}::bigint[]) AND status='accepted' AND fetched_at<=${at}::timestamptz

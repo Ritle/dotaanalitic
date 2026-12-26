@@ -10,8 +10,9 @@ import {AccountFiveConflict,saveAccountFive,saveAccountFiveRoles,readAccountFive
  from '../../../apps/api/dist/modules/upcoming/account-five-store.js';
 
 // Restores schema only into a NEW loopback cluster. Never accepts a database URL.
-const workerMode=process.argv[5]==='--worker';
-assert(process.argv.length===5||process.argv.length===6&&workerMode,'Usage: rehearse-account-five.mjs PG16_BIN SCHEMA_SNAPSHOT REPORT.json [--worker]');
+const rolesMode=process.argv[5]==='--roles';
+const workerMode=process.argv[5]==='--worker'||rolesMode;
+assert(process.argv.length===5||process.argv.length===6&&workerMode,'Usage: rehearse-account-five.mjs PG16_BIN SCHEMA_SNAPSHOT REPORT.json [--worker|--roles]');
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const [bin,snapshot]=await Promise.all(process.argv.slice(2,4).map(p=>realpath(p)));
 const reportFile=resolve(process.argv[4]);
@@ -166,6 +167,47 @@ try{
   assert.equal((await c.query('SELECT * FROM preparation_authority.account_five_selections')).rows.length,4);
   checks.push('worker117_read_only_owner_data_restricted_cycle_revision_invalidation');
   worker={migrationSha256,installerSha256:createHash('sha256').update(await readFile(join(work,installer))).digest('hex')};
+  if(rolesMode){
+   step='shared role cache installer';
+   for(const name of ['118_account_role_jobs.sql','install-account-roles.sql'])
+    await copyFile(join(root,name.startsWith('118_')?'packages/db/migrations':'tools/preparation/vps',name),join(work,name));
+   const installRoles=database=>psql(database,join(work,'install-account-roles.sql'));
+   assert.throws(()=>installRoles('postgres'));
+   const beforeRoles=(await control.query('SELECT * FROM preparation_authority.account_five_selections ORDER BY revision')).rows;
+   installRoles(target);installRoles(target);
+   const {accountRoleFrequency}=await import('../../../apps/api/dist/modules/upcoming/account-role-contract.js');
+   const {readSharedAccountRoles}=await import('../../../apps/api/dist/modules/upcoming/account-role-shared.js');
+   const ids=snapshotFive.players.map(p=>p.accountId).sort();
+   const report=accountRoleFrequency(ids,1,[],new Date().toISOString(),0,'source_disabled'),text=JSON.stringify(report);
+   await c.query("INSERT INTO preparation_authority.account_role_jobs(accounts,report_text,report_sha256,checked_at,expires_at) VALUES($1,$2,$3,$4,$4::timestamptz+interval '1 minute')",
+    [JSON.stringify(ids),text,createHash('sha256').update(text).digest('hex'),report.checkedAt]);
+   for(const db of [pc1,pc2]){
+    assert.equal((await readSharedAccountRoles(db,confirmed)).reason,'source_disabled');
+    await assert.rejects(sql`UPDATE preparation_authority.account_role_jobs SET report_text=NULL`.execute(db),{code:'42501'});
+   }
+   const sync=await connection(target);await sync.query('SET SESSION AUTHORIZATION dota_operations_sync');
+   await assert.rejects(sync.query('SELECT * FROM preparation_authority.account_role_jobs'),{code:'42501'});
+   await assert.rejects(c.query('UPDATE preparation_authority.account_five_selections SET revision=99'),{code:'42501'});
+   await c.query('INSERT INTO public.role_profile_stratz_quota(singleton) VALUES(true) ON CONFLICT DO NOTHING');
+   assert.deepEqual((await control.query('SELECT * FROM preparation_authority.account_five_selections ORDER BY revision')).rows,beforeRoles);
+   checks.push('role118_idempotent_install_worker_writer_both_operators_read_only_sync_denied_owner_unchanged');
+   step='projected archive grants';
+   await admin.query('CREATE DATABASE dota_descriptive_history OWNER dota_descriptive_owner');
+   const archiveControl=await connection('dota_descriptive_history');
+   await archiveControl.query(`SET ROLE dota_descriptive_owner;
+    CREATE TABLE descriptive_archive_control(singleton boolean,purpose text,revision int);
+    INSERT INTO descriptive_archive_control VALUES(true,'descriptive-only',1);
+    CREATE TABLE provider_ingest_receipts(canonical_match_id bigint,source_payload jsonb,fetched_at timestamptz,status text);
+    CREATE TABLE descriptive_valve_receipts(match_id bigint,raw_body text,payload_sha256 text,fetched_at timestamptz,status text);
+    INSERT INTO provider_ingest_receipts VALUES(1,'{"leagueid":99991}',now(),'accepted');`);
+   psql('dota_descriptive_history',join(root,'tools/preparation/vps/account-role-archive.sql'));
+   psql('dota_descriptive_history',join(root,'tools/preparation/vps/account-role-archive.sql'));
+   const archiveReader=await connection('dota_descriptive_history');await archiveReader.query('SET SESSION AUTHORIZATION "dota-preparation"');
+   assert.equal((await archiveReader.query('SELECT * FROM public.preparation_role_editions')).rows[0].league,'99991');
+   await assert.rejects(archiveReader.query('SELECT * FROM public.provider_ingest_receipts'),{code:'42501'});
+   checks.push('archive_projected_league_view_idempotent_raw_receipts_denied');
+   worker.rolesMigrationSha256=createHash('sha256').update(await readFile(join(work,'118_account_role_jobs.sql'))).digest('hex');
+  }
  }
  const applicationFiles=Object.fromEntries(await Promise.all(['apps/api/src/modules/upcoming/account-five-store.ts','apps/api/dist/modules/upcoming/account-five-store.js','apps/api/src/modules/lineup-sync/transport.ts','apps/api/dist/modules/lineup-sync/transport.js'].map(async path=>[path,createHash('sha256').update(await readFile(join(root,path))).digest('hex')])));
  const report={format:'account-five-deployment-rehearsal-v2',checkedAt:new Date().toISOString(),status:'passed',schemaSha256:metadata.schemaSha256,

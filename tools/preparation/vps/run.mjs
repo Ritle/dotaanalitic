@@ -1,11 +1,13 @@
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {parseEnv} from 'node:util';
 import {createDatabase,PandaScoreQuotaRepository} from '../../../packages/db/dist/index.js';
 import {PandaScoreClient} from '../../../packages/ingestion/dist/pandascore/client.js';
 import {DurablePandaScoreBudget} from '../../../packages/ingestion/dist/pandascore/budget.js';
 import {cycle} from './cycle.mjs';
 import {refreshHistory} from './history.mjs';
 import {discover} from './discovery.mjs';
+import {refreshAccountRoles,sharedRoleSource} from './account-roles.mjs';
 
 const production='dota_operations_stage';
 const target=process.argv[2]??production;
@@ -31,6 +33,18 @@ try{
   };
   const result=await cycle(db,stage=>request(2,client=>client.getPreparationRosters(stage)));
   console.log(JSON.stringify(result));
+  if(['completed','idle','awaiting_rosters'].includes(result.status)){
+   try{
+    // Optional credential: absence must not break roster/schedule collection.
+    let token;
+    try{token=parseEnv(await readFile(join(process.env.CREDENTIALS_DIRECTORY,'stratz.env'),'utf8')).STRATZ_API_TOKEN?.trim().replace(/^Bearer\s+/i,'');}
+    catch(e){if(e.code!=='ENOENT')throw Error('role_credential_unavailable');}
+    const roles=await refreshAccountRoles(db,archive,token?sharedRoleSource(quota,token):null);
+    if(roles.status!=='idle')console.log(JSON.stringify({accountRoles:roles}));
+   }catch(e){
+    console.error('preparation_account_roles_failed',/^[A-Z0-9]{5}$/.test(e.code??'')?e.code:'invalid_data_or_connection');process.exitCode=1;
+   }
+  }
   const canDiscover=['completed','idle','awaiting_rosters'].includes(result.status);
   if(!canDiscover&&result.status!=='busy')process.exitCode=1;
   if(canDiscover||result.status==='failed'&&
