@@ -1,0 +1,139 @@
+{
+  "format": "history-intake-rollout-v1",
+  "checkedAt": "2026-12-26T17:20:13Z",
+  "codeCommit": "c1f481e4",
+  "packageSha256": "e452b4eca1b576c7297312620e4f18cbdb173d1829d3d2b5862c42e2a73983d1",
+  "bundleSha256": "bd4a34b286721e2b77d1e501b071a18ed1922d5ec62969ab94dcc39910b02280",
+  "backup": {
+    "sha256": "6e9ad03b2ba0c66cfe4ff3b5d02e0fc7a615b7e8b070f6306dd7df711f77211e",
+    "restoredMaps": 2891,
+    "restoredPlayers": 28910,
+    "mode": "0600",
+    "staysOnVps": true
+  },
+  "stagedCycle": {
+    "accounts": 0,
+    "accountsWithMaps": 0,
+    "cappedAccounts": 0,
+    "found": 0,
+    "awaitingExposure": 0,
+    "existing": 0,
+    "conflicts": 0,
+    "due": 0,
+    "status": "completed",
+    "fives": 0,
+    "scanned": 0,
+    "imported": 0,
+    "invalid": 0,
+    "deferred": 0,
+    "intakeEnabled": true,
+    "collected": 0,
+    "released": 0,
+    "releaseInvalid": 0,
+    "collectionDue": 0,
+    "storedUnreleased": 0,
+    "requests": 0
+  },
+  "activationAt": "2026-12-26T17:13:40Z",
+  "cycles": [
+    {
+      "checkedAt": "2026-12-26T20:13:49.783444+03:00",
+      "summary": {
+        "due": 0,
+        "fives": 7,
+        "found": 191,
+        "status": "completed",
+        "invalid": 0,
+        "scanned": 0,
+        "accounts": 35,
+        "deferred": 0,
+        "existing": 0,
+        "imported": 0,
+        "released": 0,
+        "requests": 5,
+        "collected": 3,
+        "conflicts": 0,
+        "collectionDue": 191,
+        "intakeEnabled": true,
+        "cappedAccounts": 0,
+        "releaseInvalid": 0,
+        "accountsWithMaps": 30,
+        "awaitingExposure": 191,
+        "storedUnreleased": 3
+      }
+    },
+    {
+      "checkedAt": "2026-12-26T20:19:55.75409+03:00",
+      "summary": {
+        "due": 0,
+        "fives": 7,
+        "found": 191,
+        "status": "completed",
+        "invalid": 0,
+        "scanned": 0,
+        "accounts": 35,
+        "deferred": 0,
+        "existing": 0,
+        "imported": 0,
+        "released": 0,
+        "requests": 5,
+        "collected": 3,
+        "conflicts": 0,
+        "collectionDue": 188,
+        "intakeEnabled": true,
+        "cappedAccounts": 0,
+        "releaseInvalid": 0,
+        "accountsWithMaps": 30,
+        "awaitingExposure": 191,
+        "storedUnreleased": 6
+      }
+    }
+  ],
+  "privateSummary": {
+    "privateMaps": 6,
+    "preservedClocks": true
+  },
+  "publicSummary": {
+    "publicMaps": 2891,
+    "publicPlayers": 28910,
+    "allowedMaps": 18730,
+    "exposureSnapshots": 53
+  },
+  "roles": [
+    {
+      "role": "dota_registry_pc1",
+      "schemaRead": false,
+      "tableRead": false,
+      "tableMutate": false
+    },
+    {
+      "role": "dota_registry_pc2",
+      "schemaRead": false,
+      "tableRead": false,
+      "tableMutate": false
+    },
+    {
+      "role": "dota-descriptive",
+      "schemaRead": false,
+      "tableRead": false,
+      "tableMutate": false
+    },
+    {
+      "role": "dota-history-fill",
+      "schemaRead": true,
+      "tableRead": true,
+      "tableMutate": false
+    }
+  ],
+  "automaticCycleObserved": true,
+  "timer": {
+    "enabled": true,
+    "active": true,
+    "lastTrigger": "Sat 2026-12-26 20:19:45 MSK"
+  },
+  "unexpectedReaders": 0,
+  "outcomesInspected": false,
+  "admissionCountsUnchanged": true,
+  "registrationWritesPerformed": false,
+  "modelsActivated": false
+}
