@@ -1,0 +1,72 @@
+{
+  "format": "history-protection-source-classification-receipt-v1",
+  "checkedAt": "2026-12-26T20:25:25.503Z",
+  "report": {
+    "localPath": ".tools/history-protection-source-classification-20261226-r3.json",
+    "sha256": "e8c839f2804149b7340d29bf35a58502dc679d0347731bc4a369084adcf224b8",
+    "bytes": 42960,
+    "published": false
+  },
+  "artifactCount": 10788,
+  "total": 67,
+  "purposeIdentified": 47,
+  "unresolved": 20,
+  "counts": {
+    "evaluation_input": 7,
+    "unresolved": 20,
+    "registration": 4,
+    "history_diagnostic": 2,
+    "local_replay": 2,
+    "proposal": 11,
+    "research_policy": 7,
+    "registration_input_review": 1,
+    "source_diagnostic": 2,
+    "synthetic_plan": 1,
+    "metadata_audit": 1,
+    "protection_draft": 1,
+    "registration_input": 1,
+    "evaluation_output": 3,
+    "exposure_audit": 2,
+    "reservation": 1,
+    "protection_policy": 1
+  },
+  "unresolvedFormats": {
+    "draft-lab-h2-pc-history-registry-check-v1": 1,
+    "pc1-descriptive-locator-reservation-v1": 1,
+    "h2-two-pc-registry-review-final-v1": 1,
+    "blast-ix-stratz-registration-probe-v1": 1,
+    "pc1-work-reservation-v1": 2,
+    "h3-pc2-ewc-early-reserve-readiness-v1": 1,
+    "blast-ix-valve-registration-probe-v1": 1,
+    "post-draft-registration-proposal-inventory-v1": 2,
+    "pc1-descriptive-gap-reservation-v1": 1,
+    "root_format_missing": 1,
+    "conditional-registration-preflight-probe-v1": 2,
+    "h3-pc2-protection-audit-v1": 1,
+    "dl30-swiss-pc2-registration-preflight-v1": 1,
+    "dl30-pc2-swiss-registration-input-rehearsal-v1": 1,
+    "wallachia-archive-return-and-cohort-v1": 1,
+    "pc2-unrevealed-cohort-104-rehearsal-v1": 1,
+    "conditional-registration-preflight-bundle-v1": 1
+  },
+  "rootHintMismatches": 1,
+  "discovery": {
+    "prefixBytes": 4096,
+    "namedPointerFormats": true,
+    "rootFormatVerified": true,
+    "maxJsonBytes": 16777216,
+    "exhaustive": false,
+    "limitations": [
+      "unmatched_or_late_unnamed_formats",
+      "unpublished_pc2_sources",
+      "purpose_is_not_active_reservation"
+    ]
+  },
+  "querySha256": "b3e219aaa5ee9f0843f2236128e9f105d8643f5c1141b9e20a8c5fc610970c5b",
+  "generatorSha256": "df16f7c27b92d456825dbffc14154cac61cb5ba9f11a6ef6c6f4e572d6ad1a90",
+  "classifierSha256": "27bebe576f08b62dea8b0345398da99c5a1fb6c863a6de0e0ed8bbdbc70aec71",
+  "coverageComplete": false,
+  "admissionAllowed": false,
+  "registryWrites": 0,
+  "providerRequests": 0
+}
