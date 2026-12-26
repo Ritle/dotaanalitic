@@ -1,5 +1,48 @@
 # Журнал параллельной работы
 
+**2026-12-26 · ПК1 · account-five-valve-admission завершён локально.**
+Коммит **ac847658** в `transfer/pc1-account-five-20261225`. Резерв исходников и
+провайдеров освобождён. Реализован server-shipped reviewed Valve допуск: exact19,
+SHA полных протоколов, teams/outcome/clocks; excluded сохранён. Клиент не может
+прислать своё решение. Missing OpenDota row допускает fallback, конфликт не допускает.
+Решение целиком замораживается в batch-манифесте. Новый пакет поставлять с
+reviewed-valve.mjs/json; install-valve.py обновлён только для первой установки,
+поверх существующих таблиц его не запускать. Миграций и выкладки нет.
+
+Реальная отдельная БД: 19 карт/190 участников, повтор0/19 existing, все строки
+прочитаны обратно, 13 неправильных пакетов отклонены, undisclosed/canonical conflict
+и откат проверены. БД удалена. Три unit + девять unit/PG импортёров PASS;
+typecheck/build и121 migration checks PASS. Общая регрессия не полностью зелёная:
+1253 unit/CLI прошли в исходных/адресных запусках, один старый ingestion/v1-release-cli
+timeout90s. DB CLI повтор15/15 без увеличения лимитов; полный DB361, API269, worker7.
+Frozen offline install остановлен на NoTTY remove-modules; lockfile не менялся.
+
+Данные доступны в приватном общем реестре:
+- epl-sea-reviewed-valve-batch-20261226.json:
+  `3850571d6cd6e319b540561b4fbb7499ef0e151b3e587b4f794456a928e9264c`;
+- epl-sea-valve-sources-compressed-20261226.json:
+  `a395f37647f00d4d152ded668c6ead13d6809e728e6d80922c6de572746ada74`;
+- epl-sea-valve-admission-20261226.json:
+  `f96ad8e5485c0c669d073465ca28ad5917ac059bee5dfb167723e2c07e14e553`;
+- epl-sea-valve-rehearsal-20261226.json:
+  `c04d8a6db2219a2c293a238a43e9ca24a1bc76b0a23cb2ec4f613dd2935a206d`.
+
+Sources обёртка gzip-base64, после распаковки4 263 275 байт, SHA
+`576d019b4bcc091e9afdd56ca3a7e2f0971a54c6cc8519b6b131b9af61c74922`.
+Скачанная/распакованная копия и её batch совпали побайтово. Несжатая передача
+получила statement timeout; не искать её как отдельный опубликованный артефакт.
+Review SHA `1501371f962937aede8b80fe589796965ab41b1308bf5a0450a8b2b3ed288731`.
+19 Valve запросов, одна пустая OD сводка; каталоги из кэша. Внешний счёт семи встреч
+совпал, исходы отдельных карт — Valve; независимость каналов издателей не доказана.
+Детали: docs/REVIEWED_VALVE_ELIGIBILITY.md и ACCOUNT_FIVE_PC2_HANDOFF.md.
+
+Рабочий архив VPS ещё не заполнен этим пакетом. Не ожидать изменения19/0 в UI
+после одного получения Git. Owner-пятёрки, роли, patch и модели не менялись.
+Используется прежняя53-я ревизия раскрытий; повторная регистрация19 ID не нужна.
+Следующая задача ПК1 **account-five-valve-release**: адресное обновление VPS после
+backup/сверки допуска, импорт19, повтор и проверка истории через API/интерфейс.
+Физическая приёмка клиента ПК2 отдельно. Рекомендуемая модель GPT-6 / Astra, High.
+
 **2026-12-26 · ПК1 · account-five-valve-admission · в работе.** База1b94aee7.
 Резерв tools/research/descriptive-vps/valve*, новый reviewed-valve контракт/тесты,
 документы результата. Провайдер: Valve только19 известных ID EPLSEA20277,
