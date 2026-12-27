@@ -1,0 +1,52 @@
+{
+    "format":  "history-access-claim-bindings-local-review-v1",
+    "reviewedAt":  "2026-12-27T09:01:57.1826829Z",
+    "baseCommit":  "0501f8e6",
+    "hashBasis":  "PC1 working-tree file bytes",
+    "files":  [
+                  {
+                      "path":  "tools/preparation/history-access/claim-bindings.mjs",
+                      "sha256":  "3332193c47ac7c40eb01748846cf152837e5d976c3bc6d4f90fb88edf499e47d"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/claim-bindings.fixtures.mjs",
+                      "sha256":  "9f41f7718cd89cf72e69da2ee2292300ec9d77a2d3ad664a4acabb13dcf94d59"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/claim-bindings.test.mjs",
+                      "sha256":  "89aa09d6a4ec6c09843e7b4237f8d4ef40e70e7f32e3d99c21ce59d0da8caade"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/policy.mjs",
+                      "sha256":  "d17efdb2e1bd0c9b0076ed310574f59c30ae9c08902095d3ef2ccf096dd4a853"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/admit.mjs",
+                      "sha256":  "093db5c5dc92f385f9e89f84661b5ee1ed2346801b0c405717f85ded5f8ba01d"
+                  },
+                  {
+                      "path":  "tools/preparation/vps/history-fill/audit.mjs",
+                      "sha256":  "ac4dabf572e47f9a9b6f269913688fdbf943ac7dc8ce251df46e797165c45f5e"
+                  }
+              ],
+    "checks":  {
+                   "targetedPassed":  50,
+                   "newTests":  19,
+                   "targetedFailed":  0,
+                   "targetedSkipped":  0,
+                   "postgresUsed":  false,
+                   "liveProviderValidation":  false,
+                   "fullWorkspaceChecks":  "Previous 0501f8e6 only; not repeated for new unconnected pure modules"
+               },
+    "boundaries":  {
+                       "previewOnly":  true,
+                       "publicationAllowed":  false,
+                       "authorityIntegration":  false,
+                       "existingAdmissionChanged":  false,
+                       "productionWrites":  0,
+                       "providerCalls":  0,
+                       "protectedOutcomeReads":  0,
+                       "vpsWrites":  0
+                   },
+    "nextTask":  "S2-01/history-access-binding-integration"
+}

@@ -1,5 +1,27 @@
 # Журнал параллельной работы
-**2026-12-27 · ПК1 · S2-01/history-access-claim-bindings · в работе.**
+**2026-12-27 · ПК1 · S2-01/history-access-claim-bindings · локальный срез выполнен.**
+Коммит **db6d3e76**, ветка pc1/h3-20261214; резерв освобождён.
+Код остаётся на ПК1; в общую ветку переданы контракт
+HISTORY_ACCESS_CLAIM_BINDINGS.md и metadata-квитанция
+ evidence/history-access-claim-bindings-20261227.json.
+
+Pure preview проверяет policy/claims scope, SHA review/источников, явные game→map
+связи и полную завершённую встречу BO1/BO3/BO5. Защита любой части встречи
+распространяется на все её native series IDs, включая части вне кандидатной партии.
+Неизвестные/противоречивые связи не разрешаются. Caller pins пока не подтверждены
+авторитетной транзакцией; projection провайдера — внутренний контракт, не live coverage.
+
+PASS 50 целевых тестов (19 новых + 31 прежний), syntax/diff. Полный suite здесь
+не повторялся; предыдущие 1274 unit/typecheck/build/frozen install относятся к 0501f8e6.
+publicationAllowed=false всегда; действующий admission, SQL, frozen writers,
+VPS и модели неизменны. Реальных регистраций и игровых API-вызовов 0.
+
+Следующая задача **S2-01/history-access-binding-integration**: авторитетные heads
+review/источников под общей блокировкой policy/claims/exposure, отдельный admission,
+immutable receipt, оба порядка конкуренции с регистратором на изолированной БД.
+Затем отдельные live producer validation и rollout. Полнота legacy и аудит ПК2
+остаются открытыми. GPT-6 / High.
+**2026-12-27 · ПК1 · S2-01/history-access-claim-bindings · исходный резерв закрыт, результат выше.**
 База0501f8e6, поручение «продолжай». Резерв: новые claim-bindings модули/тесты
 в tools/preparation/history-access и документация контракта/статуса.
 Локальная pure-проверка reviewed metadata: игры PandaScore, native membership,
