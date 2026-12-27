@@ -1,5 +1,13 @@
 # Журнал параллельной работы
 
+**2026-12-27 · ПК1 · S2-01/history-binding-native-evidence · в работе.**
+База f3933370. Резерв: новые native-evidence/incident metadata-инструменты и тесты
+в tools/preparation/history-access, документация и отчёт. Проверить происхождение
+явных native bindings и metadata SHA/ID incident-файлов против shared exposure.
+Не запускать старые result-based preview/импорт, не выводить/использовать исходы.
+Только read-only проекции реестра; любые публикации требуют отдельной проверенной
+квитанции, admission и модели не менять. GPT-6 / High.
+
 **2026-12-27 · ПК1 · S2-01/history-binding-provider-validation · проверка завершена с ограничением.**
 Локальный коммит **f3933370**, pc1/h3-20261214; резерв освобождён.
 Код остаётся на ПК1; здесь опубликованы контракт и две metadata-квитанции.
