@@ -1,4 +1,12 @@
 # Журнал параллельной работы
+
+**2026-12-27 · ПК1 · S2-01/history-access-binding-integration · в работе.**
+База db6d3e76. Резерв: новые binding-admission модули, opt-in schema и тесты
+в tools/preparation/history-access; документация и локальный тестовый runner.
+Авторитетные review/source heads, сравнение preview под общей блокировкой,
+immutable receipt и проверка конкуренции с регистратором. Старые writers,
+admit v1 и миграции не менять. Только синтетическая изолированная БД;
+VPS, реальные защищённые payload и deployment не затрагивать. GPT-6 / High.
 **2026-12-27 · ПК1 · S2-01/history-access-claim-bindings · локальный срез выполнен.**
 Коммит **db6d3e76**, ветка pc1/h3-20261214; резерв освобождён.
 Код остаётся на ПК1; в общую ветку переданы контракт
