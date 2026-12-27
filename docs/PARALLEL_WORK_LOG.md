@@ -1,5 +1,36 @@
 # Журнал параллельной работы
-**2026-12-27 · ПК1 · S2-01/history-registration-central-entrypoint · в работе.**
+**2026-12-27 · ПК1 · S2-01/history-registration-central-entrypoint · срез выполнен.**
+Локальный коммит **0501f8e6**, pc1/h3-20261214; резерв освобождён.
+Код остаётся на ПК1, продуктовая ветка не публиковалась. В журнал переданы
+HISTORY_REGISTRATION_CENTRAL_ENTRYPOINT.md, уточнение writer-contract и
+metadata-квитанция evidence/central-registration-entrypoint-20261227.json.
+
+Новая отдельная версия writer/CLI проверяет pin UUID/cluster/database/LOGIN,
+роль/членство/владение объектами, SQL-права и ограничения на том же соединении
+до транзакционной регистрации. Новый witness связывает target+request.
+Старый writer/миграции/receipts не менялись; legacy receipt не переименовывается.
+Сохранены scope/PC reports/exposure/frozen refs, обе последовательности блокировок,
+scoringAllowed=false, activationAllowed=false, prospective=false.
+
+PASS29 целевых (7 новых), затем повтор новых7 после ownership guard — PASS.
+Изолированные PG16, реальные ограниченные LOGIN, только синтетика; базы/роли
+удалены, серверы остановлены. PASS122 migration checksums, frozen install,
+typecheck, build. Все1274 unit прошли: первые4 пакета291 в стандартном запуске,
+затем983 БД/ingestion/API/worker последовательно с maxWorkers=1.
+Стандартный pnpm test сначала получил11 таймаутов старых CLI; код/timeout
+этих тестов не менялся. Browser/полная API-PG интеграция не запускались.
+
+VPS/deployment/реальных регистраций/API-вызовов0. Новый CLI не запрещает старые
+пути с теми же credentials; эксклюзивность обеспечивается будущим rollout.
+Классификатор legacy-источников пока не знает новый witness и должен оставаться
+fail-closed до отдельной интеграции. Полнота legacy и локальный аудит ПК2 открыты.
+
+Следующий срез: **S2-01/history-access-claim-bindings** — проверяемые metadata-связи
+meeting/series/map для адресного удержания защищённых серий. Пока любой meeting
+claim блокирует весь запрос истории. Неизвестные/противоречивые связи не разрешать
+по умолчанию. GPT-6 / High.
+
+**2026-12-27 · ПК1 · S2-01/history-registration-central-entrypoint · исходный резерв закрыт, результат выше.**
 База55589b98, поручение владельца «продолжай». Резерв: новая папка
  tools/preparation/history-registration, её тесты/локальная схема и документы
 центрального входа. На одном соединении проверить идентичность реестра,

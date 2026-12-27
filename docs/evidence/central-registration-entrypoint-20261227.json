@@ -1,0 +1,78 @@
+{
+    "format":  "central-registration-entrypoint-local-review-v1",
+    "reviewedAt":  "2026-12-27T08:44:11.7145615Z",
+    "baseCommit":  "55589b98",
+    "hashBasis":  "PC1 working-tree file bytes",
+    "files":  [
+                  {
+                      "sha256":  "fec84456643cf700b94f920197650ebb9733813901a705bc3a7ee57fd06d7db9",
+                      "path":  "tools/preparation/history-registration/cli.mjs"
+                  },
+                  {
+                      "sha256":  "7f340bc0a05fe26fac4fccbb02562d0007af006125f98be5f8e2ba3a6246616d",
+                      "path":  "tools/preparation/history-registration/register.mjs"
+                  },
+                  {
+                      "sha256":  "e12838adafb2d8ac68ad104827e9f60361f5bb26ebe37755e602c43bab87a913",
+                      "path":  "tools/preparation/history-registration/target.mjs"
+                  },
+                  {
+                      "sha256":  "2ae602b659ba157160c9b451caea651b076913243d8e6ddedf313e2ba0c899b1",
+                      "path":  "tools/preparation/history-registration/schema.sql"
+                  },
+                  {
+                      "sha256":  "9126e21814661617d4e4f8cfb0d75c08e93fc8174e51d39e57c35c7cdf8ead26",
+                      "path":  "tools/preparation/history-registration/fixtures.mjs"
+                  },
+                  {
+                      "sha256":  "68a0d5200ff3be18f78c42feb1541cd2722ed86edd5f5b1c0c68e2a008a1b91f",
+                      "path":  "tools/preparation/history-registration/register.integration.test.mjs"
+                  },
+                  {
+                      "sha256":  "aa982ddad05642def36c9f39fa4131a99cd2cf17ed19f797f6684c874a3eee5a",
+                      "path":  "tools/research/register-unrevealed-cohort.mjs"
+                  },
+                  {
+                      "sha256":  "153e2d2d2faa4da81744bc2e321c6cfba4b6c05375d7681f4ec60a325fb40e5a",
+                      "path":  "packages/db/migrations/104_unrevealed_cohort_receipts.sql"
+                  }
+              ],
+    "checks":  {
+                   "migrationChecksumsValidated":  122,
+                   "targetedSkipped":  0,
+                   "targetedPassed":  29,
+                   "targetedFailed":  0,
+                   "postgresMajor":  16,
+                   "newTestCases":  7,
+                   "testDatabasesAndRolesRemoved":  true,
+                   "isolatedLoopbackOnly":  true,
+                   "temporaryServerStopped":  true,
+                   "realRestrictedLogin":  true,
+                   "finalNewTestCasesRepeated":  7,
+                   "retry":  "db/ingestion/api/worker, workspace-concurrency=1 and maxWorkers=1, unchanged timeouts",
+                   "initialParallelUnitFailures":  11,
+                   "workspaceTestCounts":  {
+                                               "db":  361,
+                                               "ingestion":  331,
+                                               "analytics":  64,
+                                               "worker":  7,
+                                               "contracts":  34,
+                                               "api":  284,
+                                               "prediction":  37,
+                                               "web":  156
+                                           },
+                   "build":  "passed",
+                   "frozenInstall":  "passed",
+                   "workspaceUnitPassed":  1274,
+                   "typecheck":  "passed",
+                   "initialFailureKind":  "existing CLI timeouts",
+                   "finalNewTestCasesPassed":  7
+               },
+    "productionWrites":  0,
+    "providerCalls":  0,
+    "frozenWriterChanged":  false,
+    "registryDeploymentPerformed":  false,
+    "exclusiveCentralWriterEnforced":  false,
+    "legacyProtectionComplete":  false,
+    "nextTask":  "S2-01/history-access-claim-bindings"
+}
