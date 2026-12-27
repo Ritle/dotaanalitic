@@ -1,0 +1,66 @@
+{
+    "format":  "history-binding-admission-local-review-v1",
+    "reviewedAt":  "2026-12-27T09:19:53.9720120Z",
+    "baseCommit":  "db6d3e76",
+    "hashBasis":  "PC1 working-tree file bytes",
+    "files":  [
+                  {
+                      "path":  "tools/preparation/history-access/binding-admit.mjs",
+                      "sha256":  "0368a9215518527358b9ab40fc41fa242b3e1909ca46c84e18d549460d6c478f"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/binding-target.mjs",
+                      "sha256":  "1ecbbfbc66dffe44523ac223824f4b716659b79f3054b7fda6080afdfbcf64fd"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/binding-schema.sql",
+                      "sha256":  "8e86ce7246cae26873effbd4d3167cded1c3b934ac8bec2672bbce6aa4d81320"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/binding-admit.integration.test.mjs",
+                      "sha256":  "38b31d0de5a33c9930977dcba3ea07b088170a8741fb20af4596a7bc512f463a"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/admit.mjs",
+                      "sha256":  "093db5c5dc92f385f9e89f84661b5ee1ed2346801b0c405717f85ded5f8ba01d"
+                  },
+                  {
+                      "path":  "tools/preparation/history-access/claim-bindings.mjs",
+                      "sha256":  "3332193c47ac7c40eb01748846cf152837e5d976c3bc6d4f90fb88edf499e47d"
+                  },
+                  {
+                      "path":  "tools/preparation/history-registration/register.mjs",
+                      "sha256":  "7f340bc0a05fe26fac4fccbb02562d0007af006125f98be5f8e2ba3a6246616d"
+                  },
+                  {
+                      "path":  "tools/research/register-unrevealed-cohort.mjs",
+                      "sha256":  "aa982ddad05642def36c9f39fa4131a99cd2cf17ed19f797f6684c874a3eee5a"
+                  }
+              ],
+    "checks":  {
+                   "firstTargetedPassed":  56,
+                   "finalNewIntegrationPassed":  9,
+                   "distinctTestsPassed":  57,
+                   "finalFailed":  0,
+                   "skipped":  0,
+                   "redRegression":  "Missing head generation trigger was accepted before schema guard fix",
+                   "postgresMajor":  16,
+                   "realRestrictedLogin":  true,
+                   "testDatabasesAndRolesRemoved":  true,
+                   "testServersStopped":  true,
+                   "migrationChecksumsValidated":  122,
+                   "wholeWorkspace":  "Previous 0501f8e6 checks only; not repeated"
+               },
+    "boundaries":  {
+                       "optInOnly":  true,
+                       "liveProviderValidation":  false,
+                       "productionWrites":  0,
+                       "vpsConnections":  0,
+                       "providerCalls":  0,
+                       "protectedOutcomeReads":  0,
+                       "productionRegistration":  0,
+                       "oldWritersChanged":  false,
+                       "modelEligibilityGranted":  false
+                   },
+    "nextTask":  "S2-01/history-binding-provider-validation"
+}

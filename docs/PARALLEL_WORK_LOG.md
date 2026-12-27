@@ -1,6 +1,34 @@
 # Журнал параллельной работы
 
-**2026-12-27 · ПК1 · S2-01/history-access-binding-integration · в работе.**
+**2026-12-27 · ПК1 · S2-01/history-access-binding-integration · локальный срез выполнен.**
+Коммит **c14e42ba**, pc1/h3-20261214; резерв освобождён. Код остаётся на ПК1,
+продуктовая ветка не публиковалась. В журнал переданы контракт
+HISTORY_ACCESS_BINDING_INTEGRATION.md, ссылка из claim-bindings и metadata-квитанция
+ evidence/binding-admission-integration-20261227.json.
+
+Отдельный opt-in admission проверяет настоящий ограниченный LOGIN и target
+UUID/cluster/database. Review/source heads читаются из реестра под общим lock
+с claims/policy/exposure; поколения head обнаруживают A→B→A и delete+insert.
+Изменение context требует retry. Exposure и immutable receipt с источниками,
+кодом и effective protection записываются атомарно. modelEligibilityGranted=false.
+
+PASS 56 первым набором (8 новых + 48 прежних), затем дополнительный red-тест
+выявил отсутствие проверки отключённого stamp-trigger. Guard исправлен;
+все 9 новых интеграционных PASS. Всего 57 разных целевых тестов, 0 skipped.
+Оба порядка конкуренции с настоящим центральным регистратором, source-update
+race, rollback и права проверены на изолированных PG16 с настоящими LOGIN.
+Базы/роли удалены, серверы остановлены. PASS 122 migration checksums, syntax/diff.
+Общие 1274 unit/typecheck/build/frozen install — прежний результат 0501f8e6.
+
+Рабочие VPS/службы не менялись, реальные исходы/игровые API не читались.
+Старые writers/admit v1/миграции неизменны. Новый CLI/worker/API не подключён.
+Следующий срез: **S2-01/history-binding-provider-validation** — подтвердить полную
+metadata-проекцию завершённой встречи и явные game→Dota map ссылки, не открывая
+защищённые исходы. При недостающих свидетельствах оставить удержание.
+Затем rollout с backup/restore/правами. Полнота legacy и локальный аудит ПК2
+остаются открытыми. GPT-6 / High.
+
+**2026-12-27 · ПК1 · S2-01/history-access-binding-integration · исходный резерв закрыт, результат выше.**
 База db6d3e76. Резерв: новые binding-admission модули, opt-in schema и тесты
 в tools/preparation/history-access; документация и локальный тестовый runner.
 Авторитетные review/source heads, сравнение preview под общей блокировкой,
