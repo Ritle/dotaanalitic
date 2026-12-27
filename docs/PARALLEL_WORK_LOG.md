@@ -1,5 +1,39 @@
 # Журнал параллельной работы
 
+**2026-12-27 · ПК1 · S2-01/history-protection-residual-review · срез выполнен.**
+Локальный коммит **86cd3836**, pc1/h3-20261214; узкий резерв освобождён.
+Все13 остаточных кандидатов проверены. У12 установлено назначение (10 форматов),
+SHAa1e89535…de9b0 без корневого format оставлен unresolved: вложенный cohort
+и наличие bundle/features/labels не заменяют корневой контракт; payload не читался.
+Итог поиска66/67 назначений установлены. Это завершение заявленного прохода,
+не полнота всех возможных резервов и не основание coverageComplete=true.
+
+Проверка READ ONLY: EWC1118153/1118447 есть в нынешнем exposure; старый отчёт
+обозначает их excluded_as_previously_exposed. Wallachia955857/969246 есть в
+exposure и protectedSeries неактивного bootstrap; registered=false не снял резерв.
+53 exposure-ревизии; claims/receipts/policy_head/admissions на VPS отсутствуют.
+Новых записей, игровых API-запросов, изменений служб/защиты/моделей0.
+
+PASS27 целевых (12 classifier+1 PG+14 bootstrap/policy), синтаксис/diff/SHA.
+localhost:5432 получил ECONNREFUSED; рабочую службу не трогали. Использован
+новый изолированный PostgreSQL16 на127.0.0.1; тестовая БД удалена, сервер остановлен.
+Полный suite не повторялся, API/схемы/зависимости неизменны. Источник r4 локален:
+SHAef49ee9806c8fd743e67fb3d8ba8c6416f4c7e53ca200e33d9e69ba4f81c0773.
+
+В coordination доступны docs/HISTORY_PROTECTION_RESIDUAL_REVIEW.md,
+docs/evidence/residual-protection-review-20261227.json и одноимённый SQL.
+SHA квитанции491bf59381fc4f218b8a39c18a0d15eaaa94f4e6b917ba46f3dc94fc7ec4c3eb.
+Продуктовый код86cd3836 остаётся локален, transfer/pc1-history-protection-20261226
+его и предыдущие последующие срезы классификации не содержит.
+
+Оставшиеся этапы: полнота legacy-резервов/локальный аудит ПК2; единственный
+центральный путь новых регистраций; установка с backup/restore/правами и
+проверенной policy; приёмка выпуска обычной серии с удержанием защищённых.
+Это не13 новых ручных поручений владельцу. Следующий доступный срез ПК1:
+history-registration-writer-contract — обзор writers/центральный контракт
+и локальные проверки конфликтов с admission; deployment не входит.
+Поручение ПК2 о локальном аудите и двух недостающих SHA сохраняется. GPT-6 / High.
+
 **2026-12-27 · ПК1 · S2-01/history-protection-residual-review · в работе.**
 Поручение владельца «продолжай», база16eb15c2. Резерв: source-classification.mjs
 и тесты, новые residual-review SQL/metadata-evidence/документ, локальные
