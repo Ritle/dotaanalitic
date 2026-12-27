@@ -1,6 +1,33 @@
 # Журнал параллельной работы
 
-**2026-12-27 · ПК1 · S2-01/history-binding-provider-validation · в работе.**
+**2026-12-27 · ПК1 · S2-01/history-binding-provider-validation · проверка завершена с ограничением.**
+Локальный коммит **f3933370**, pc1/h3-20261214; резерв освобождён.
+Код остаётся на ПК1; здесь опубликованы контракт и две metadata-квитанции.
+Две текущие официальные PandaScore OpenAPI-схемы получены HTTP200: game.id —
+Dota2GameID PandaScore, game.match_id и game.match.id — MatchID встречи PandaScore.
+Native Dota map ID не заявлен в проверенных identity-полях. Game status not_played
+требует явного adapter contract; молчаливого преобразования canceled нет.
+Historical plan не гарантирует native-связь; нового авторизованного API-запроса нет.
+Прежний пилот 14 ноября: 3 встречи/8 summaries/0 native bindings/403 detail,
+его raw не перечитывался. Live coverage сегодня не заявляется.
+
+PASS 33 целевых (6 новых offline audit + 19 bindings + 8 policy), syntax/diff.
+Auditor выводит schema metadata без examples; всегда publicationAllowed=false.
+Рабочие VPS/admission/модели/защиты не менялись. Общий suite не повторялся.
+
+ВАЖНО: первоначальный широкий rg по JSON вывел игровую строку из старых отчётов;
+вывод усечён. Пять совпавших JSON консервативно перечислены с SHA в
+ evidence/provider-validation-read-incident-20261227.json. Не утверждаем полное
+чтение всех файлов, но нельзя считать их нетронутыми до metadata exposure-сверки.
+Обучения/оценки на них нет; центральный exposure пока не обновлялся.
+
+Следующая задача **S2-01/history-binding-native-evidence**: metadata-only сверка
+существующих явных native bindings/provenance/полноты встреч и SHA/ID incident-
+файлов с exposure без повторного чтения исходов. Candidate ID, nickname/time
+не являются доказательством. Результат — пригодные свидетельства и точные пробелы
+до адаптера/rollout; полнота legacy и локальный аудит ПК2 открыты. GPT-6 / High.
+
+**2026-12-27 · ПК1 · S2-01/history-binding-provider-validation · исходный резерв закрыт, результат выше.**
 База c14e42ba. Проверка официального контракта PandaScore и существующих
 metadata-адаптеров; ограниченная проверка доступности только уже известного
 endpoint без вывода результатов. Резерв: новые provider-validation модули/тесты

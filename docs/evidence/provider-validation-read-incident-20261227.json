@@ -1,0 +1,37 @@
+{
+  "format": "research-source-read-incident-v1",
+  "recordedAt": "2026-12-27T09:29:32.835Z",
+  "baseCommit": "c14e42ba",
+  "event": "A broad rg content search included tracked JSON evidence and returned a line containing game outcomes/performance. Output was truncated; exact displayed subset cannot be reconstructed reliably.",
+  "conservativeScope": "All five JSON files matching that search are treated as potentially read. No claim that every file or map was displayed.",
+  "files": [
+    {
+      "path": "docs/evidence/s3-04-draft-target-source-pilot.json",
+      "sha256": "54a549fd6e410c58efcc36b9bdb0d22c67e5e8d8dcdb84c1e877fdf85a7769b3"
+    },
+    {
+      "path": "docs/evidence/s3-04-h3-1win-spectral.json",
+      "sha256": "2db1083686dbda6ba58937dbdd5507cbd87c8455d7ec54423f8cb9cd64d179cb"
+    },
+    {
+      "path": "docs/evidence/s3-04-h3-ti-build-sensitivity.json",
+      "sha256": "0128d1816006a5761778213e5af1380bacbd1c1ad2344318665cf98945435c1a"
+    },
+    {
+      "path": "docs/evidence/s3-04-h3-wallachia-development-delta.json",
+      "sha256": "e2626f2fe4ac29c10b41b66a2b527c0379a1fe2d0f5e498ac98de5ff1ad293d8"
+    },
+    {
+      "path": "docs/evidence/s3-09-bo3-premier-map-details.json",
+      "sha256": "ff24189b9c8c900268109cffc81f61303314a46109b7355669c2647224b2da6b"
+    }
+  ],
+  "safety": {
+    "mayCountAsUntouched": false,
+    "usedForTraining": false,
+    "usedForEvaluation": false,
+    "centralExposureReconciled": false,
+    "productionAccessChanged": false
+  },
+  "nextAction": "Metadata-only inventory/reconcile file SHA and map/series IDs with shared exposure before any independence claim or rollout. Do not reopen results for reconciliation."
+}

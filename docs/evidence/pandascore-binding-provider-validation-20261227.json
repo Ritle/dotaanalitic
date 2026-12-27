@@ -1,0 +1,112 @@
+{
+  "format": "pandascore-binding-contract-audit-v1",
+  "status": "blocked",
+  "publicationAllowed": false,
+  "liveCoverageVerified": false,
+  "reason": "native_dota_map_link_not_documented",
+  "documents": {
+    "match": {
+      "url": "https://developers.pandascore.co/reference/get_matches_matchidorslug.md",
+      "sha256": "9a7f7c952138ab5bb84df8444b26cd920d23d48fb72cd06c249045b3a0e86c73"
+    },
+    "game": {
+      "url": "https://developers.pandascore.co/reference/get_dota2_games_dota2gameid.md",
+      "sha256": "c8f7bc18935a2fade11fe3c3d887b1fbf0e8572abb29aa9b3a854e2be780b5f3"
+    }
+  },
+  "inspectedScope": "documented root game identity and parent meeting fields",
+  "identifiers": {
+    "gameIdTitle": "Dota2GameID",
+    "parentMatchIdTitle": "MatchID",
+    "embeddedMatchIdTitle": "MatchID",
+    "summaryParentMatchIdTitle": "MatchID"
+  },
+  "matchMetadataFields": [
+    "id",
+    "begin_at",
+    "end_at",
+    "status",
+    "number_of_games",
+    "match_type",
+    "forfeit",
+    "draw",
+    "game_advantage",
+    "games"
+  ],
+  "summaryMetadataFields": [
+    "id",
+    "match_id",
+    "position",
+    "status",
+    "begin_at",
+    "end_at",
+    "forfeit"
+  ],
+  "detailFields": [
+    "begin_at",
+    "complete",
+    "detailed_stats",
+    "end_at",
+    "finished",
+    "first_blood",
+    "forfeit",
+    "id",
+    "length",
+    "match",
+    "match_id",
+    "players",
+    "position",
+    "status",
+    "teams",
+    "winner",
+    "winner_type"
+  ],
+  "unreviewedDetailFields": [],
+  "summaryGameStatuses": [
+    "finished",
+    "not_played",
+    "not_started",
+    "running"
+  ],
+  "unsupportedInternalStatuses": [
+    "not_played",
+    "running"
+  ],
+  "requiredExternalEvidence": [
+    "native_dota_map_link",
+    "complete_played_map_set",
+    "source_observation_clocks"
+  ],
+  "realMeetingSampleSize": 0,
+  "checkedAt": "2026-12-27T09:29:32.852Z",
+  "baseCommit": "c14e42ba",
+  "checks": {
+    "passed": 33,
+    "newTests": 6,
+    "failed": 0,
+    "skipped": 0,
+    "liveGameRequests": 0,
+    "authenticatedProviderRequests": 0,
+    "vpsWrites": 0
+  },
+  "code": [
+    {
+      "path": "tools/preparation/history-access/provider-contract-audit.mjs",
+      "sha256": "df2a5b42e09bf9b8da098a43faa6b893a86a8ea2465e4072865c08543dd0ec5f"
+    },
+    {
+      "path": "tools/preparation/history-access/provider-contract-audit.test.mjs",
+      "sha256": "0cde1138005a4aba380f02024a35ed56fe3ebe6128501139709579e9a64600c9"
+    }
+  ],
+  "priorEmpiricalEvidence": {
+    "path": "docs/S3_04_DRAFT_TARGET_SOURCE_PILOT.md",
+    "capturedOn": "2026-11-14",
+    "meetings": 3,
+    "gameSummaries": 8,
+    "nativeBindings": 0,
+    "gameDetailsStatus": 403,
+    "replayedThisTurn": false
+  },
+  "readIncident": "provider-validation-read-incident-20261227.json"
+}
