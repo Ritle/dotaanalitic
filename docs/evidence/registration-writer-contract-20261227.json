@@ -1,0 +1,78 @@
+{
+    "format":  "history-registration-writer-contract-review-v1",
+    "reviewedAt":  "2026-12-27T07:08:27.7282130Z",
+    "baseCommit":  "86cd3836",
+    "scope":  "local synthetic writer/admission integration and implementation review",
+    "files":  [
+                  {
+                      "sha256":  "856da5701a2cf4e0f63b484c8889b2130232a42a85f3f4ae45b24a8ae6370a09",
+                      "path":  "tools/preparation/history-access/registration-contract.integration.test.mjs"
+                  },
+                  {
+                      "sha256":  "aa982ddad05642def36c9f39fa4131a99cd2cf17ed19f797f6684c874a3eee5a",
+                      "path":  "tools/research/register-unrevealed-cohort.mjs"
+                  },
+                  {
+                      "sha256":  "093db5c5dc92f385f9e89f84661b5ee1ed2346801b0c405717f85ded5f8ba01d",
+                      "path":  "tools/preparation/history-access/admit.mjs"
+                  },
+                  {
+                      "sha256":  "d17efdb2e1bd0c9b0076ed310574f59c30ae9c08902095d3ef2ccf096dd4a853",
+                      "path":  "tools/preparation/history-access/policy.mjs"
+                  },
+                  {
+                      "sha256":  "0b60164f07bd6ff7233efd1b617df397097aea3a0f91d94adb2d155827a438b2",
+                      "path":  "tools/preparation/history-access/schema.sql"
+                  },
+                  {
+                      "sha256":  "153e2d2d2faa4da81744bc2e321c6cfba4b6c05375d7681f4ec60a325fb40e5a",
+                      "path":  "packages/db/migrations/104_unrevealed_cohort_receipts.sql"
+                  },
+                  {
+                      "sha256":  "4f2a7c9d10cf96fc62ae040b3a1d3ab98f3eee37ab7588ffbd6b6038dbb0f849",
+                      "path":  "tools/research/dl30-playoff-bo3.mjs"
+                  },
+                  {
+                      "sha256":  "69d8f2366808158a9089ef77b853d3cc391ce2c4480feea085eec8274d527b61",
+                      "path":  "tools/research/register-dl30.mjs"
+                  },
+                  {
+                      "sha256":  "7f9ebbbdb52bb023194de2bad1dbaf0563121b7d88df1d52b14f321c8d02dd6e",
+                      "path":  "tools/research/register-dl31.mjs"
+                  },
+                  {
+                      "sha256":  "cf89b84d062f088e8d5faa8b0f5997f9892af5c020a228714a241965b84888e1",
+                      "path":  "tools/research/register-dl30-swiss.mjs"
+                  },
+                  {
+                      "sha256":  "cf7e7cfd27e5916fddcd384b197c1f191afc025c0e36e80460b6c6e944c67aa1",
+                      "path":  "tools/research/conditional-registration-storage.mjs"
+                  }
+              ],
+    "checks":  {
+                   "pureCohort":  5,
+                   "purePolicy":  8,
+                   "isolatedLoopbackOnly":  true,
+                   "passed":  22,
+                   "newIntegration":  4,
+                   "skipped":  0,
+                   "postgresMajor":  16,
+                   "testDatabasesAndRolesRemoved":  true,
+                   "temporaryServerStopped":  true,
+                   "failed":  0,
+                   "existingAdmission":  5
+               },
+    "productionWrites":  0,
+    "providerCalls":  0,
+    "frozenWritersChanged":  false,
+    "centralEntryPointImplemented":  false,
+    "registryDeploymentPerformed":  false,
+    "legacyProtectionComplete":  false,
+    "currentLimitations":  [
+                               "registrar_has_no_target_identity_or_role_guard",
+                               "any_meeting_claim_holds_even_disjoint_series",
+                               "missing_protected_map_membership_holds",
+                               "legacy_and_pc2_inventory_incomplete"
+                           ],
+    "nextTask":  "S2-01/history-registration-central-entrypoint"
+}
